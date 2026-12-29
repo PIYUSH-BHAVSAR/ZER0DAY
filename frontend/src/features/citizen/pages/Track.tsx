@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { getGrievance } from "../api/citizenApi";
 import { useMockApi } from "../api/config";
 import { demoAccess } from "../api/demoCases";
@@ -11,6 +11,7 @@ import type { Grievance } from "../api/contracts";
 
 const english = translator("en");
 function demoLabel(value: string | null, t: ReturnType<typeof translator>) {
+  if (value === "Demo service desk") return t("desk");
   if (value === "submitted" || value === "progress" || value === "assigned")
     return t(value);
   for (const key of ["water", "light", "waterDept", "lightDept"] as const) {
@@ -20,7 +21,12 @@ function demoLabel(value: string | null, t: ReturnType<typeof translator>) {
 }
 export function GrievanceCard({ item }: { item: Grievance }) {
   const { t } = useCitizen();
-  const icon = item.category === "Water Supply" ? "water" : "light";
+  const icon =
+    item.category === "Water Supply"
+      ? "water"
+      : item.category === "Lighting"
+        ? "light"
+        : "draft";
   return (
     <>
       <span className={"cc-icon " + icon}>
@@ -38,12 +44,37 @@ export function GrievanceCard({ item }: { item: Grievance }) {
 }
 
 export function Track() {
-  const { t } = useCitizen();
+  const { t, chat } = useCitizen();
+  const fromReceipt = useLocation().state?.fromReceipt
+    ? chat.receipt
+    : undefined;
   const [reference, setReference] = useState("");
   const [code, setCode] = useState("");
   const [item, setItem] = useState<Grievance>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  useEffect(() => {
+    if (!useMockApi || !fromReceipt?.demo_recovery_code) return;
+    let current = true;
+    setReference(fromReceipt.grievance_id);
+    setLoading(true);
+    getGrievance(fromReceipt.grievance_id, {
+      method: "recovery_code",
+      recovery_code: fromReceipt.demo_recovery_code,
+    })
+      .then((record) => {
+        if (current) setItem(record);
+      })
+      .catch(() => {
+        if (current) setError(true);
+      })
+      .finally(() => {
+        if (current) setLoading(false);
+      });
+    return () => {
+      current = false;
+    };
+  }, [fromReceipt]);
   async function lookup() {
     if (!useMockApi || loading) return;
     setCode("");

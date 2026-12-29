@@ -1,3 +1,6 @@
+import { ContactCollection } from "../components/ContactCollection";
+import { GrievanceReceipt } from "../components/GrievanceReceipt";
+import { GrievanceReview, fieldLabel } from "../components/GrievanceReview";
 import { useEffect, useRef } from "react";
 import { useCitizen } from "../components/CitizenLayout";
 import { Icon } from "../components/Icon";
@@ -9,63 +12,106 @@ export function Chat() {
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [chat.turns]);
+  const { stage, session } = chat;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (stage === "contact" || stage === "review" || stage === "registered")
+      heading.current?.focus();
+  }, [stage]);
+  const field = chat.editing || session?.missing_fields[0];
+  const label = session?.review_fields?.find((f) => f.key === field)?.label;
   return (
     <section className="cc-panel cc-card cc-chat">
-      <h1>{t("assistant")}</h1>
-      <div role="log" ref={log} aria-label={t("assistant")} tabIndex={0}>
-        <p>{t(useMockApi ? "hello" : "auth")}</p>
-        {chat.turns.map(({ message, reply }) => (
-          <div key={message.message_id} lang={message.language}>
-            <p className="cc-mine">
-              <span className="sr-only">{t("you")} </span>
-              {message.text}
-            </p>
-            {reply && (
-              <p>
-                <span className="sr-only">{t("assistant")} </span>
-                {reply}
+      <h1 tabIndex={-1} ref={heading}>
+        {t(stage === "registered" ? "receipt" : "assistant")}
+      </h1>
+      {stage !== "registered" && (
+        <div
+          className={stage === "collecting" ? "" : "cc-short"}
+          role="log"
+          ref={log}
+          aria-label={t("assistant")}
+          tabIndex={0}
+        >
+          <p>{t(useMockApi ? "hello" : "auth")}</p>
+          {chat.turns.map(({ message, reply }) => (
+            <div key={message.message_id} lang={message.language}>
+              <p className="cc-mine">
+                <span className="sr-only">{t("you")} </span>
+                {message.text}
               </p>
-            )}
-          </div>
-        ))}
-      </div>
+              {reply && (
+                <p>
+                  <span className="sr-only">{t("assistant")} </span>
+                  {reply}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      {chat.warning && <p role="alert">{t(chat.warning)}</p>}
       {chat.loading && <p role="status">{t("loading")}</p>}
       {chat.failed && <p role="alert">{t("failed")}</p>}
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          void chat.send();
-        }}
-      >
-        <input
-          aria-label={t("type")}
-          placeholder={t("type")}
-          autoComplete="off"
-          disabled={!useMockApi || chat.loading}
-          value={chat.text}
-          onChange={(e) => chat.setText(e.target.value)}
-        />
-        <div className="flex flex-wrap items-center">
-          {(["mic", "camera", "clip"] as const).map((icon) => (
-            <button
-              type="button"
-              disabled
-              key={icon}
-              aria-label={t(icon) + " · " + t("pending")}
+      {chat.warning === "refreshFailed" ? (
+        <button disabled={chat.loading} onClick={chat.retryRefresh}>
+          {t("retry")}
+        </button>
+      ) : (
+        <>
+          {stage === "contact" && <ContactCollection />}
+          {(stage === "review" || stage === "submitting") && (
+            <GrievanceReview />
+          )}
+          {stage === "registered" && <GrievanceReceipt />}
+          {stage === "collecting" && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void chat.send();
+              }}
             >
-              <Icon name={icon} />
-            </button>
-          ))}
-          <button
-            className="cc-primary ml-auto"
-            disabled={!useMockApi || chat.loading || !chat.text.trim()}
-          >
-            {t(chat.failed?.text === chat.text ? "retry" : "send")}
-            <Icon name="send" />
-          </button>
-        </div>
-      </form>
+              {field && (
+                <label htmlFor="reply">
+                  {chat.editing ? t("edit") : t("needed")} ·{" "}
+                  {fieldLabel(field, label ?? field, t)}
+                </label>
+              )}
+              <input
+                id="reply"
+                aria-label={field ? undefined : t("type")}
+                placeholder={
+                  field ? fieldLabel(field, label ?? field, t) : t("type")
+                }
+                autoComplete="off"
+                disabled={!useMockApi || chat.loading}
+                value={chat.text}
+                onChange={(e) => chat.setText(e.target.value)}
+              />
+              <div className="flex flex-wrap items-center">
+                {(["mic", "camera", "clip"] as const).map((icon) => (
+                  <button
+                    type="button"
+                    disabled
+                    key={icon}
+                    aria-label={t(icon) + " · " + t("pending")}
+                  >
+                    <Icon name={icon} />
+                  </button>
+                ))}
+                <button
+                  className="cc-primary ml-auto"
+                  disabled={!useMockApi || chat.loading || !chat.text.trim()}
+                >
+                  {t(chat.failed?.text === chat.text ? "retry" : "send")}
+                  <Icon name="send" />
+                </button>
+              </div>
+            </form>
+          )}
+        </>
+      )}
     </section>
   );
 }

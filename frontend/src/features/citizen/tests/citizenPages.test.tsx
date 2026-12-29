@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter, useRoutes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { citizenRoutes } from "../routes";
-import { validMobile } from "../pages/Account";
+import { validMobile } from "../contact";
 import { createMockCitizenApi } from "../api/mockCitizenApi";
 import manifest from "../pwa/citizen.webmanifest?raw";
 

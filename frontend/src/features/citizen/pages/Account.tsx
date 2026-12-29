@@ -4,11 +4,7 @@ import { useMockApi } from "../api/config";
 import { LanguageSelector, useCitizen } from "../components/CitizenLayout";
 import { InstallApp } from "../pwa/InstallApp";
 
-export function validMobile(number: string) {
-  return /^[6-9][0-9]{9}$/.test(
-    number.trim().replace(/[०-९]/g, (n) => String(n.charCodeAt(0) - 2406)),
-  );
-}
+import { validMobile } from "../contact";
 export function Login() {
   const { t } = useCitizen();
   const [result, setResult] = useState<"invalid" | "otp">();

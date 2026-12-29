@@ -6,6 +6,9 @@ export type Message = {
   language: "en" | "hi" | "mr";
   text: string;
   attachments: string[];
+  update?: { revision: number; schema_version: string } & (
+    { field: string } | { contact: ContactPreferences }
+  );
 };
 
 // Proposed guest and consent contracts. Only the backend can verify a contact.
@@ -37,6 +40,15 @@ export type Session = Result & {
   session_id: string;
   response_text: string;
   draft: Record<string, unknown>;
+  // Only these fields are approved for display and correction by intake.
+  review_fields?: {
+    key: string;
+    label: string;
+    editable: boolean;
+    display_value?: string;
+  }[];
+  contact?: ContactPreferences;
+  verification?: ContactVerification;
   missing_fields: string[];
   schema_version: string;
   revision: number;
@@ -52,6 +64,7 @@ export type Confirmation = {
 };
 export type Receipt = Result & {
   demo_recovery_code?: string;
+  submitted_at?: string;
   grievance_id: string;
   status: string;
   message: string;

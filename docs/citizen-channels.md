@@ -1,12 +1,46 @@
 # Citizen channels | Arjan
 
+## Phase 03 | Conversational intake
+
+This is a development simulation. The only published FastAPI route is still GET /api/health. The guest UI does not call private HTTP endpoints and never falls back to fixtures in real mode. No municipal report, OTP or external notification is sent.
+
+### Try the journey
+
+Use the local setup below and open /citizen/chat. Use synthetic examples only. The language selector supports English, Hindi and Marathi.
+
+| First message | First reply from citizen | Next reply |
+| --- | --- | --- |
+| No water supply | Demo Square | Two days |
+| Damaged road | Near the demo library | Deep pothole |
+| Garbage collection missed | Example Colony | Since Monday |
+
+The mock chooses deterministic scenarios from keywords. Other descriptions ask for a locality. These fixtures do not represent municipal policy or language understanding. The client follows the returned draft, prompts and readiness.
+
+1. **Collecting** — answer the current question. Return Home and choose Resume draft to continue in the same runtime. Start conversation asks before discarding unfinished work. Abandoned responses cannot replace the new draft.
+2. **Contact** — skip for manual tracking or choose mobile (WhatsApp, SMS, voice) or email. Indian mobile numbers accept ten digits with optional +91. Validation checks format only. Consent starts unchecked and resets on destination or channel changes. Without consent the saved preference is manual with no phone or email. With consent the mock marks the chosen destination unverified. The profile selector is a separate preview.
+3. **Review** — check the listed fields and masked preference. Edit information offers individual corrections or a new contact choice. Try changing a water description to road damage to trigger new questions. Each saved change advances the mock revision and requires review again.
+4. **Submitting** — only Confirm and submit grievance calls confirmGrievance. The request binds the reviewed revision and schema to one submission UUID. While the outcome is uncertain the UI blocks edits and replacement submissions. Retry sends the identical payload. Identical replays return the original receipt. Changed session, revision or schema under an accepted key is a conflict.
+5. **Registered** — the simulated receipt displays the API reference, status, timestamp and recovery code. Copy tracking details only on a trusted device because this explicitly writes to the system clipboard. Track grievance opens /citizen/track and uses the current runtime receipt. Only a navigation flag passes through browser history. To test manual access, enter the reference and code separately. Save both before starting another report. Reloading destroys the mock data, including newly created records, even if the code was copied.
+
+### Failure scenarios
+
+- Send `/network-error` to fail a text turn. Retry the same message or edit it.
+- Begin with `/retry No water` to simulate losing the first response after the mock creates the case. Retry to receive the original reference and recovery code.
+- Begin with `/stale No water` to change the mock schema at first confirmation. The app retrieves the latest session and requires another explicit confirmation. The v2 label is a synthetic test value only.
+
+### Proposed changes for Piyush
+
+- Authorize guest creation, resumption and private access server-side. Publish the canonical citizen-safe draft and dynamic display fields. The local Session.review_fields list contains key, localized label, optional display_value and editability. Hidden internal fields are never enumerated for review.
+- Agree on revision-checked sendMessage updates. The proposal adds optional update with revision, schema_version and either field (the corrected value is in text) or contact (a separate ContactPreferences object with a fixed text marker). Contact values are excluded from the conversation transcript and description. Session.contact and Session.verification are separate from draft. Define consent recording, withdrawal, contact verification and retention rules before enabling real collection.
+- Atomically revalidate readiness, schema, versioned preferences and revision, deduplicate by submission UUID and return a stable receipt with submitted_at and secure access. Agree on stale conflicts, retry outcomes, credential issuance and private tracking authorization. No backend schemas changed.
+
 ## Phase 02.1 | Guest-first access
 
 Open /citizen/ and choose Report a grievance or Start conversation. A guest needs no registration, phone or email. The optional account route offers Continue as guest. Staff authentication remains mandatory and outside this feature.
 
 - **Conversation** — send a first message with `session_id: null`. The mock returns an opaque runtime ID. Reuse it for later turns. Unknown session IDs fail. UUIDs identify sessions, messages and retries and grant no production authority. Resume draft works within the mounted citizen layout. Reloading clears the mock session.
 - **Identity** — Piyush must issue and authorize real guest sessions, check ownership on every private operation and approve optional verified-account linking. A phone number or email alone proves no identity. Future WhatsApp and IVR channel identities need provider verification and explicit linking before cross-channel access.
-- **Communication** — contact details are voluntary. Require separate consent and a verified destination before sending notifications. Default to manual tracking without outbound messages. Selecting a preview channel does not grant consent. Conversational contact collection is deferred.
+- **Communication** — contact details are voluntary. Require separate consent and a verified destination before sending notifications. Default to manual tracking without outbound messages. Selecting a preview channel does not grant consent.
 
 ### Proposed local types
 
@@ -24,7 +58,7 @@ See [contracts.ts](../frontend/src/features/citizen/api/contracts.ts). These are
 
 A reference identifies a record. Access requires a separate credential or verified ownership. Home shows no case details. In development only, expand the examples on /citizen/track and try `DEMO-1042` with `SAMPLE-42` or `DEMO-1038` with `SAMPLE-38`. These public synthetic pairs simulate the interaction and provide no real security. Entering a mismatched pair, missing code, unsupported method or unknown reference fails with the same mock API error, INVALID_TRACKING_ACCESS. The form clears codes on submission and clears previous details on edits. Codes stay out of URLs, logs and persistent browser storage.
 
-Mock confirmations return a separate demo_recovery_code, stable on identical retries. Pass it to `getGrievance(id, {method: "recovery_code", recovery_code: code})`. The UI does not submit grievances in this phase. The secure link and verified account variants await backend support. HTTP tracking rejects with TRACKING_UNAVAILABLE before sending any request, including when passed a demo code.
+Mock confirmations return a separate demo_recovery_code, stable on identical retries. Pass it to `getGrievance(id, {method: "recovery_code", recovery_code: code})`. The secure link and verified account variants await backend support. HTTP tracking rejects with TRACKING_UNAVAILABLE before sending any request, including when passed a demo code.
 
 Agree with Piyush on server-issued recovery codes and secure links, credential exchange, expiry, revocation, retry limits, authorized account access, consent recording and withdrawal, and contact verification. Real guest chat and private tracking remain unavailable in the UI until those interfaces exist.
 
@@ -41,7 +75,7 @@ Arjan owns citizen input, draft review, private tracking, feedback and channel d
 | sendMessage(payload) | POST /api/intake/messages | Session below |
 | getSession(id) | GET /api/intake/sessions/{id} | Latest session |
 | confirmGrievance(id, payload) | POST /api/intake/sessions/{id}/confirm | Receipt below |
-| getCategories() | GET /api/categories | `{"items":["Water Supply"],"page":1,"page_size":1,"total":1,"simulated":true}` |
+| getCategories() | GET /api/categories | `{"items":["Water Supply","Road damage","Garbage collection","Other"],"page":1,"page_size":4,"total":4,"simulated":true}` |
 | getGrievance(id, access) | GET /api/grievances/{id} after backend authorization (blocked) | Private detail below |
 | submitEvidence(id, payload) | POST /api/grievances/{id}/evidence with `{"attachment_id":"demo-file"}` | `{"accepted":true,"simulated":true}` |
 | submitFeedback(token, payload) | POST /api/feedback/{token} with `{"resolved":false,"comment":"Still dry"}` | `{"accepted":true,"simulated":true}` |
@@ -67,30 +101,16 @@ Use en (English), hi (Hindi) or mr (Marathi) and web, ivr or whatsapp. The Phase
 {"session_id":null,"message_id":"19a5a791-394c-49ce-b5d8-b0ba9e41c11b","channel":"web","language":"en","text":"No water","attachments":[]}
 ```
 
-The first turn returns a recoverable draft.
+The first response includes a session ID, a description, a suggested category and missing_fields containing location and duration. Answer both prompts with new message IDs and the returned session ID. Choosing manual tracking advances the example to revision 4. Confirm only after review using the actual values returned.
 
 ```json
-{"session_id":"SESSION-DEMO-1","response_text":"Simulation: please provide your locality or nearest landmark.","draft":{"description":"No water","category":"Water Supply","location":null},"missing_fields":["location"],"schema_version":"v1","revision":1,"ready_for_confirmation":false,"correlation_id":"demo-request-1","simulated":true}
+{"confirmed":true,"revision":4,"schema_version":"v1","client_submission_id":"b86d1398-e4b6-490d-b81a-69b221daf4ee"}
 ```
 
-Send “Demo Square” with the returned session ID and a fresh message UUID. The fixture treats subsequent messages as location updates. Revision 2 has an empty missing_fields array and ready_for_confirmation set to true. Only the fixture assumes a water issue and asks for location. FastAPI controls real categories, draft fields, questions, schema versions and readiness.
-
-After explicit review, confirm the exact revision and schema. Generate a submission UUID once and reuse the identical body for retries.
+A simulated receipt includes grievance_id, submitted_at, demo_recovery_code, status, message and simulated. Tracking returns a citizen-safe case, for example the following synthetic record.
 
 ```json
-{"confirmed":true,"revision":2,"schema_version":"v1","client_submission_id":"b86d1398-e4b6-490d-b81a-69b221daf4ee"}
-```
-
-An identical retry returns the same receipt. Reusing a successful key with changed input causes IDEMPOTENCY_CONFLICT. On STALE_DRAFT, retrieve and review the updated session and obtain fresh consent.
-
-```json
-{"grievance_id":"DEMO-GRV-001","status":"submitted","message":"Simulation only. No municipal registration occurred.","simulated":true}
-```
-
-Use the returned reference and separate mock recovery code for tracking. Only FastAPI can issue real IDs.
-
-```json
-{"grievance_id":"DEMO-GRV-001","description":"No water","category":"Water Supply","department":"Demo Water Department","status":"assigned","timeline":[],"simulated":true}
+{"grievance_id":"DEMO-GRV-001","description":"No water","category":"Water Supply","department":"Demo service desk","status":"assigned","timeline":["submitted","assigned"],"simulated":true}
 ```
 
 ## Errors and access
@@ -118,7 +138,7 @@ This is an unofficial HackFusion prototype. The existing shared router mounts th
 | --- | --- |
 | /citizen or /citizen/ | Open quick services, resume the current draft, open secure tracking or get help. |
 | /citizen/login | Choose Continue as guest, or try a synthetic 10-digit Indian mobile number in development mock mode. Input validation runs locally. No number is submitted, no OTP is issued and no identity is established. The phone form is development-only. |
-| /citizen/chat | Send synthetic text, return home and resume. Use /network-error to test failure and Retry. An unchanged retry reuses the message UUID. A new grievance clears the current chat. Microphone, camera and files are disabled. No confirmation action is available. |
+| /citizen/chat | Send synthetic text, return home and resume. Use /network-error to test failure and Retry. An unchanged retry reuses the message UUID. A new grievance prompts before discarding unfinished work. Microphone, camera and files are disabled. |
 | /citizen/track | Use a simulated reference and matching recovery code from the examples above. |
 | /citizen/profile | Change language, preview notification choices, read privacy and help information, or access the sign-in foundation. No notification is sent. |
 

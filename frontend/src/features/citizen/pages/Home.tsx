@@ -20,7 +20,13 @@ export function Home() {
         <p>
           {t("intro")} <strong>{t("registration")}</strong>
         </p>
-        <Link className="cc-primary" to="/citizen/chat">
+        <Link
+          className="cc-primary"
+          to="/citizen/chat"
+          onClick={() => {
+            if (chat.receipt) chat.reset();
+          }}
+        >
           <Icon name="plus" />
           {t("cta")}
         </Link>
@@ -36,17 +42,18 @@ export function Home() {
             key={icon}
             to={"/citizen/" + path}
             onClick={(e) => {
-              if (icon === "draft" && !chat.turns.length && !chat.text) {
+              if (icon === "draft" && !chat.active) {
                 e.preventDefault();
                 setNotice(true);
               }
-              if (icon === "report") chat.reset();
+              if (icon === "report" && !chat.locked && !chat.reset())
+                e.preventDefault();
             }}
           >
             <span className={"cc-icon " + icon}>
               <Icon name={icon} />
             </span>
-            {t(label)}
+            {t(icon === "draft" && chat.receipt ? "receipt" : label)}
             <Icon name="arrow" />
           </Link>
         ))}

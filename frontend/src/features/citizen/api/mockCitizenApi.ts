@@ -7,7 +7,7 @@ import {
   type Grievance,
 } from "./contracts";
 
-const category = "Water Supply";
+import { mockDraft, categories } from "./mockDraft";
 
 export function createMockCitizenApi(): CitizenApi {
   const sessions = new Map<string, Session>();
@@ -49,6 +49,7 @@ export function createMockCitizenApi(): CitizenApi {
         channel,
         language,
         attachments,
+        payload.update,
       ]);
       const previous = messages.get(message_id);
       if (previous) {
@@ -59,29 +60,7 @@ export function createMockCitizenApi(): CitizenApi {
       const id = session_id ?? crypto.randomUUID();
       if (submitted.has(id)) fail("ALREADY_SUBMITTED");
       const prior = sessions.get(id);
-      const result: Session = {
-        simulated: true,
-        session_id: id,
-        response_text: prior
-          ? {
-              en: "Simulation: draft ready. Submission is unavailable in this prototype.",
-              hi: "डेमो: मसौदा तैयार है। अभी जमा नहीं कर सकते।",
-              mr: "नमुना: मसुदा तयार आहे. सध्या सादर करता येणार नाही.",
-            }[language]
-          : {
-              en: "Simulation: please provide your locality or nearest landmark.",
-              hi: "डेमो: अपना इलाका या पास की कोई पहचान बताएं।",
-              mr: "नमुना: तुमचा परिसर किंवा जवळची खूण सांगा.",
-            }[language],
-        draft: prior
-          ? { ...prior.draft, location: text }
-          : { description: text, category, location: null },
-        missing_fields: prior ? [] : ["location"],
-        ready_for_confirmation: !!prior,
-        revision: (prior?.revision ?? 0) + 1,
-        schema_version: "v1",
-        correlation_id: "demo-request-" + (messages.size + 1),
-      };
+      const result = mockDraft(payload, id, prior, messages.size + 1);
       sessions.set(id, result);
       messages.set(message_id, { input, result });
       return structuredClone(result);
@@ -93,6 +72,7 @@ export function createMockCitizenApi(): CitizenApi {
       id,
       { confirmed, revision, schema_version, client_submission_id },
     ) {
+      await new Promise((resolve) => setTimeout(resolve, 200));
       if (confirmed !== true || !client_submission_id?.trim())
         fail("VALIDATION_ERROR");
       const input = JSON.stringify([id, revision, schema_version]);
@@ -110,12 +90,23 @@ export function createMockCitizenApi(): CitizenApi {
         session.schema_version !== schema_version
       )
         fail("STALE_DRAFT");
+      // Opt-in simulations exercise stale schemas and lost receipts in development.
+      const description = String(session.draft.description);
+      if (description.startsWith("/stale ") && schema_version === "v1") {
+        sessions.set(id, {
+          ...session,
+          schema_version: "v2",
+          revision: revision + 1,
+        });
+        fail("STALE_DRAFT");
+      }
       const grievance_id =
         "DEMO-GRV-" + String(submissions.size + 1).padStart(3, "0");
       const result = {
         simulated: true,
         grievance_id,
         status: "submitted",
+        submitted_at: new Date().toISOString(),
         demo_recovery_code: "SIM-" + crypto.randomUUID(),
         message: "Simulation only. No municipal registration occurred.",
       };
@@ -123,11 +114,11 @@ export function createMockCitizenApi(): CitizenApi {
       cases.set(grievance_id, {
         simulated: true,
         grievance_id,
-        description: String(session.draft.description),
-        category,
-        department: "Demo Water Department",
+        description,
+        category: String(session.draft.category),
+        department: "Demo service desk",
         status: "assigned",
-        timeline: [],
+        timeline: ["submitted", "assigned"],
       });
       submissions.set(client_submission_id, { input, result });
       submitted.add(id);
@@ -136,15 +127,16 @@ export function createMockCitizenApi(): CitizenApi {
         ready_for_confirmation: false,
         response_text: result.message,
       });
+      if (description.startsWith("/retry ")) fail("NETWORK_ERROR");
       return { ...result };
     },
     async getCategories() {
       return {
         simulated: true,
-        items: [category],
-        total: 1,
+        items: [...categories],
+        total: categories.length,
         page: 1,
-        page_size: 1,
+        page_size: categories.length,
       };
     },
     async getGrievance(id, access) {

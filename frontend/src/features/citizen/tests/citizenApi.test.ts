@@ -11,7 +11,7 @@ const message: Message = {
   attachments: [],
 };
 const confirmation: Confirmation = {
-  revision: 2,
+  revision: 3,
   schema_version: "v1",
   confirmed: true,
   client_submission_id: crypto.randomUUID(),
@@ -37,7 +37,7 @@ it("recovers a draft, checks review and returns one simulated case per submissio
   expect(first).toMatchObject({
     simulated: true,
     revision: 1,
-    missing_fields: ["location"],
+    missing_fields: ["location", "duration"],
     ready_for_confirmation: false,
     draft: { description: message.text, location: null },
   });
@@ -48,16 +48,26 @@ it("recovers a draft, checks review and returns one simulated case per submissio
   first.ready_for_confirmation = true;
   await expect(
     api.confirmGrievance(id, { ...confirmation, revision: 1 }),
-  ).rejects.toMatchObject({ code: "DRAFT_INCOMPLETE", fields: ["location"] });
-  const ready = await api.sendMessage({
+  ).rejects.toMatchObject({
+    code: "DRAFT_INCOMPLETE",
+    fields: ["location", "duration"],
+  });
+  const located = await api.sendMessage({
     ...message,
     session_id: id,
     message_id: crypto.randomUUID(),
     text: "Demo Square",
   });
+  expect(located.missing_fields).toEqual(["duration"]);
+  const ready = await api.sendMessage({
+    ...message,
+    session_id: id,
+    message_id: crypto.randomUUID(),
+    text: "Two days",
+  });
   expect(ready).toMatchObject({
     draft: { description: message.text, location: "Demo Square" },
-    revision: 2,
+    revision: 3,
     missing_fields: [],
     ready_for_confirmation: true,
   });
@@ -102,7 +112,7 @@ it("recovers a draft, checks review and returns one simulated case per submissio
   });
   expect(await api.getCategories()).toMatchObject({
     simulated: true,
-    items: ["Water Supply"],
+    items: ["Water Supply", "Road damage", "Garbage collection", "Other"],
   });
   const ack = { simulated: true, accepted: true };
   expect(
