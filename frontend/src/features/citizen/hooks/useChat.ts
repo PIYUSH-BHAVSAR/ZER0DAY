@@ -5,6 +5,8 @@ import {
   type Confirmation,
   type ContactPreferences,
   type Message,
+  type AttachmentRef,
+  type DeviceLocation,
   type Receipt,
   type Session,
 } from "../api/contracts";
@@ -22,6 +24,8 @@ export function useChat(language: Language) {
   const [stage, setStage] = useState<Stage>("collecting");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [text, setText] = useState("");
+  const [attachments, setAttachments] = useState<AttachmentRef[]>([]);
+  const [location, setLocation] = useState<DeviceLocation>();
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState<Message>();
   const [editing, setEditing] = useState("");
@@ -43,6 +47,8 @@ export function useChat(language: Language) {
     setSession(undefined);
     setChoice(manual);
     setText("");
+    setAttachments([]);
+    setLocation(undefined);
     setFailed(undefined);
     setTurns([]);
     setEditing("");
@@ -57,6 +63,8 @@ export function useChat(language: Language) {
     setEditing("");
     setFailed(undefined);
     setText("");
+    setAttachments([]);
+    setLocation(undefined);
     setStage(
       !next.ready_for_confirmation
         ? "collecting"
@@ -101,7 +109,9 @@ export function useChat(language: Language) {
       busy.current ||
       locked ||
       receipt ||
-      (!contact && !text.trim())
+      (!contact &&
+        !text.trim() &&
+        !(editing === "media" && (attachments.length || location)))
     )
       return;
     const token = generation.current;
@@ -122,9 +132,14 @@ export function useChat(language: Language) {
             language,
             channel: "web",
             attachments: [],
+            location: undefined,
             text: contact ? "contact_preferences" : text,
             update,
           };
+    if (!contact && !failed) {
+      message.attachments = attachments;
+      message.location = location;
+    }
     busy.current = true;
     setLoading(true);
     setWarning(undefined);
@@ -204,6 +219,10 @@ export function useChat(language: Language) {
     retryRefresh,
     turns,
     text,
+    attachments,
+    setAttachments,
+    location,
+    setLocation,
     setText,
     loading,
     failed,

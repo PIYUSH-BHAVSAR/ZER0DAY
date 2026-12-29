@@ -112,6 +112,12 @@ export function GrievanceReview() {
               >
                 {t("changeContact")}
               </button>
+              <button
+                className="cc-secondary"
+                onClick={() => chat.edit("media")}
+              >
+                {t("addEvidence")}
+              </button>
             </div>
           )}
         </>

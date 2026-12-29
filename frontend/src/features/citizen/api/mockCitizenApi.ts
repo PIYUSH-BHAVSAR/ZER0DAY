@@ -49,6 +49,7 @@ export function createMockCitizenApi(): CitizenApi {
         channel,
         language,
         attachments,
+        payload.location,
         payload.update,
       ]);
       const previous = messages.get(message_id);

@@ -1,14 +1,28 @@
 import { ContactCollection } from "../components/ContactCollection";
 import { GrievanceReceipt } from "../components/GrievanceReceipt";
 import { GrievanceReview, fieldLabel } from "../components/GrievanceReview";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCitizen } from "../components/CitizenLayout";
 import { Icon } from "../components/Icon";
+import { MediaInput } from "../components/MediaInput";
+import {
+  speechErrorMessage,
+  synthesizeSpeech,
+  stopSpeech,
+} from "../api/speech";
 import { useMockApi } from "../api/config";
 
 export function Chat() {
-  const { t, chat } = useCitizen();
+  const { t, chat, language } = useCitizen();
   const log = useRef<HTMLDivElement>(null);
+  const [speechError, setSpeechError] = useState("");
+  const [speaking, setSpeaking] = useState(false);
+  useEffect(
+    () => () => {
+      stopSpeech();
+    },
+    [],
+  );
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [chat.turns]);
@@ -44,6 +58,24 @@ export function Chat() {
                 <p>
                   <span className="sr-only">{t("assistant")} </span>
                   {reply}
+                  <button
+                    type="button"
+                    aria-label={t("speak")}
+                    onClick={async () => {
+                      try {
+                        setSpeaking(true);
+                        setSpeechError("");
+                        await synthesizeSpeech(reply, language, () =>
+                          setSpeaking(false),
+                        );
+                      } catch (error) {
+                        setSpeechError(await speechErrorMessage(error));
+                        setSpeaking(false);
+                      }
+                    }}
+                  >
+                    {t("speak")}
+                  </button>
                 </p>
               )}
             </div>
@@ -51,6 +83,18 @@ export function Chat() {
         </div>
       )}
       {chat.warning && <p role="alert">{t(chat.warning)}</p>}
+      {speechError && <p role="alert">{speechError}</p>}
+      {speaking && (
+        <button
+          type="button"
+          onClick={() => {
+            stopSpeech();
+            setSpeaking(false);
+          }}
+        >
+          {t("stopSpeech")}
+        </button>
+      )}
       {chat.loading && <p role="status">{t("loading")}</p>}
       {chat.failed && <p role="alert">{t("failed")}</p>}
 
@@ -89,20 +133,19 @@ export function Chat() {
                 value={chat.text}
                 onChange={(e) => chat.setText(e.target.value)}
               />
+              {useMockApi && <MediaInput />}
               <div className="flex flex-wrap items-center">
-                {(["mic", "camera", "clip"] as const).map((icon) => (
-                  <button
-                    type="button"
-                    disabled
-                    key={icon}
-                    aria-label={t(icon) + " · " + t("pending")}
-                  >
-                    <Icon name={icon} />
-                  </button>
-                ))}
                 <button
                   className="cc-primary ml-auto"
-                  disabled={!useMockApi || chat.loading || !chat.text.trim()}
+                  disabled={
+                    !useMockApi ||
+                    chat.loading ||
+                    (!chat.text.trim() &&
+                      !(
+                        chat.editing === "media" &&
+                        (chat.attachments.length > 0 || !!chat.location)
+                      ))
+                  }
                 >
                   {t(chat.failed?.text === chat.text ? "retry" : "send")}
                   <Icon name="send" />

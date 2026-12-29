@@ -5,10 +5,25 @@ export type Message = {
   channel: "web" | "ivr" | "whatsapp";
   language: "en" | "hi" | "mr";
   text: string;
-  attachments: string[];
+  attachments: AttachmentRef[];
+  location?: DeviceLocation;
   update?: { revision: number; schema_version: string } & (
     { field: string } | { contact: ContactPreferences }
   );
+};
+export type DeviceLocation = {
+  latitude: number;
+  longitude: number;
+  accuracy_m: number;
+  device_timestamp: string;
+};
+export type AttachmentRef = {
+  attachment_id: string;
+  file_name: string;
+  mime_type: string;
+  size_bytes: number;
+  device_timestamp: string;
+  simulated?: boolean;
 };
 
 // Proposed guest and consent contracts. Only the backend can verify a contact.

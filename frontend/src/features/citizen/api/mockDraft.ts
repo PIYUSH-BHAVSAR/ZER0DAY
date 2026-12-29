@@ -33,6 +33,12 @@ export function mockDraft(
   )
     throw new CitizenApiError("STALE_DRAFT", "Refresh the demo draft.");
   const draft: Session["draft"] = { ...prior?.draft };
+  if (message.attachments.length)
+    draft.attachments = [
+      ...(Array.isArray(draft.attachments) ? draft.attachments : []),
+      ...message.attachments,
+    ];
+  if (message.location) draft.device_location = message.location;
   let contact = prior?.contact;
   if (update && "contact" in update) {
     if (!prior?.ready_for_confirmation) throw invalid();
@@ -60,10 +66,11 @@ export function mockDraft(
     if (
       !field ||
       (prior &&
+        field !== "media" &&
         !prior.review_fields?.some((f) => f.key === field && f.editable))
     )
       throw invalid();
-    draft[field] = text;
+    if (field !== "media") draft[field] = text;
   }
   const kind = scenario(String(draft.description));
   draft.category = categories[kind];
@@ -85,7 +92,12 @@ export function mockDraft(
         : (["location", "duration"] as const);
   const fields = ["description", "category", ...required] as const;
   for (const key of Object.keys(draft))
-    if (!fields.some((f) => f === key)) delete draft[key];
+    if (
+      !fields.some((f) => f === key) &&
+      key !== "attachments" &&
+      key !== "device_location"
+    )
+      delete draft[key];
   for (const key of required) draft[key] ??= null;
   const missing = required.filter((key) => !draft[key]);
   const questions = {
@@ -110,12 +122,34 @@ export function mockDraft(
     draft,
     missing_fields: missing,
     ready_for_confirmation: !missing.length,
-    review_fields: fields.map((key) => ({
-      key,
-      label: t(key),
-      display_value: key === "category" ? categoryLabel : undefined,
-      editable: key !== "category",
-    })),
+    review_fields: [
+      ...fields.map((key) => ({
+        key,
+        label: t(key),
+        display_value: key === "category" ? categoryLabel : undefined,
+        editable: key !== "category",
+      })),
+      ...(draft.attachments
+        ? [
+            {
+              key: "attachments",
+              label: t("photos"),
+              editable: false,
+              display_value: String((draft.attachments as unknown[]).length),
+            },
+          ]
+        : []),
+      ...(draft.device_location
+        ? [
+            {
+              key: "device_location",
+              label: t("location"),
+              editable: false,
+              display_value: t("gpsAttached"),
+            },
+          ]
+        : []),
+    ],
     contact,
     verification: contact?.phone
       ? { phone: "unverified" }

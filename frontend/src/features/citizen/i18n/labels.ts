@@ -2,6 +2,54 @@ import type { Message } from "../api/contracts";
 export type Language = Message["language"];
 export const languages = { en: "English", hi: "हिन्दी", mr: "मराठी" };
 const labels = {
+  record: ["Record", "रिकॉर्ड करें", "रेकॉर्ड करा"],
+  stopRecording: ["Stop recording", "रिकॉर्डिंग रोकें", "रेकॉर्डिंग थांबवा"],
+  cancelRecording: ["Cancel recording", "रिकॉर्डिंग रद्द करें", "रेकॉर्डिंग रद्द करा"],
+  audioPreview: ["Audio preview", "ऑडियो सुनें", "ऑडिओ ऐका"],
+  transcribe: ["Transcribe", "लिखें", "लिखाण करा"],
+  remove: ["Remove", "हटाएँ", "काढा"],
+  photos: ["Photos", "फ़ोटो", "फोटो"],
+  choosePhotos: ["Choose files", "फ़ाइल चुनें", "फाइल निवडा"],
+  photoPreview: ["Selected photo", "चुना हुआ फ़ोटो", "निवडलेला फोटो"],
+  photoLimit: ["Up to three photos", "अधिकतम तीन फ़ोटो", "जास्तीत जास्त तीन फोटो"],
+  photoInvalid: [
+    "Use a valid JPEG, PNG or WebP under 5 MB.",
+    "5 MB से छोटी मान्य फ़ोटो चुनें।",
+    "५ MB पेक्षा कमी वैध फोटो निवडा.",
+  ],
+  shareLocation: ["Share location", "स्थान साझा करें", "स्थान शेअर करा"],
+  gpsAttached: [
+    "Device location shared",
+    "डिवाइस स्थान जोड़ा",
+    "डिव्हाइस स्थान जोडले",
+  ],
+  gpsError: [
+    "Location unavailable. Enter a locality instead.",
+    "स्थान उपलब्ध नहीं। इलाका लिखें।",
+    "स्थान उपलब्ध नाही. परिसर लिहा.",
+  ],
+  micError: [
+    "Microphone unavailable. You can type instead.",
+    "माइक्रोफ़ोन उपलब्ध नहीं। लिख सकते हैं।",
+    "मायक्रोफोन उपलब्ध नाही. तुम्ही लिहू शकता.",
+  ],
+  mediaError: [
+    "Speech unavailable. You can type instead.",
+    "आवाज़ सुविधा उपलब्ध नहीं। लिख सकते हैं।",
+    "आवाज सुविधा उपलब्ध नाही. लिहू शकता.",
+  ],
+  simTranscript: [
+    "Simulated transcript. Review and correct before sending.",
+    "नमूना लिखित पाठ है। भेजने से पहले सुधारें।",
+    "हे नमुना लिखाण आहे. पाठवण्यापूर्वी दुरुस्त करा.",
+  ],
+  speak: ["Speak", "बोलें", "बोला"],
+  stopSpeech: ["Stop speech", "बोलना रोकें", "बोलणे थांबवा"],
+  addEvidence: [
+    "Add photo or location",
+    "फ़ोटो या स्थान जोड़ें",
+    "फोटो किंवा स्थान जोडा",
+  ],
   detailsReady: [
     "Your draft is ready. Updates are optional.",
     "मसौदा तैयार है। सूचनाएँ पाना वैकल्पिक है।",
