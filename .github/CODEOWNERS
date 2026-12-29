@@ -1,0 +1,5 @@
+# No verified GitHub handles supplied. Review manually under contract section 2.
+# Piyush Bhavsar: backend except channels, contracts, data, infrastructure and CI
+# Arjan Pathan: backend/app/{api,integrations}/channels, backend/tests/channels, frontend/src/features/citizen
+# Shweta Kidile: remaining frontend including shared shell and transport
+# Shared docs, contracts and integration tests need affected owners.
