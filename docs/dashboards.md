@@ -1,3 +1,230 @@
-# Staff and public routes | Shweta
+# Dashboard Foundation — Phase 01
 
-The route modules render development placeholders. Agree server-provided permissions, work order versions and allowed actions before building boards. Use distinct anonymous projections for transparency. Coordinate shared navigation with Arjan.
+**Owner:** Shweta Kidile  
+**Branch:** `feature/shweta`  
+**Status:** Phase 01 complete — mock data only, no real backend integration yet
+
+---
+
+## Phase 01 Scope
+
+Establishes the modular frontend foundation for four application areas:
+
+1. **Department Dashboard** — work order management for department officers
+2. **Admin Dashboard** — grievance analytics for administrative staff
+3. **Super Admin Dashboard** — system health and AI agent monitoring
+4. **Public Transparency Website** — anonymised civic issue data for the public
+
+All areas have working routes, layouts, navigation, reusable UI components, typed API contracts, and mock data fixtures. No real backend calls are made in Phase 01.
+
+---
+
+## Folder Structure
+
+```
+frontend/src/
+├── app/
+│   └── routes.ts                     # Top-level route assembly (do not modify)
+├── features/
+│   ├── citizen/                      # ARJAN — do not modify
+│   ├── department/
+│   │   ├── api/contracts.ts          # TypeScript types for Department API
+│   │   ├── api/mock.ts               # Mock adapter (400ms simulated delay)
+│   │   ├── api/real.ts               # Real adapter stub (throws, pending backend)
+│   │   ├── api/index.ts              # Selects mock or real based on env var
+│   │   ├── fixtures/department.fixtures.ts
+│   │   ├── hooks/useDepartmentOverview.ts
+│   │   ├── pages/DepartmentDashboard.tsx
+│   │   ├── pages/WorkOrdersPage.tsx
+│   │   ├── pages/WorkOrderDetailPage.tsx
+│   │   ├── pages/DepartmentReviewPage.tsx  # PlannedFeature → Phase 02
+│   │   └── routes.tsx
+│   ├── admin/
+│   │   ├── api/contracts.ts
+│   │   ├── api/mock.ts
+│   │   ├── api/real.ts
+│   │   ├── api/index.ts
+│   │   ├── fixtures/admin.fixtures.ts
+│   │   ├── hooks/useAdminAnalytics.ts
+│   │   ├── pages/AdminDashboard.tsx
+│   │   ├── pages/ReviewsPage.tsx           # PlannedFeature → Phase 02
+│   │   ├── pages/PoliciesPage.tsx          # PlannedFeature → Phase 02
+│   │   ├── pages/HotspotsPage.tsx          # PlannedFeature → Phase 02
+│   │   ├── pages/EscalationsPage.tsx       # PlannedFeature → Phase 02
+│   │   ├── pages/SLAConfigPage.tsx         # PlannedFeature → Phase 02
+│   │   └── routes.tsx
+│   ├── super-admin/
+│   │   ├── api/contracts.ts
+│   │   ├── api/mock.ts
+│   │   ├── api/real.ts
+│   │   ├── api/index.ts
+│   │   ├── fixtures/superadmin.fixtures.ts
+│   │   ├── hooks/useSystemHealth.ts
+│   │   ├── pages/SuperAdminDashboard.tsx
+│   │   ├── pages/ObservabilityPage.tsx     # PlannedFeature → Phase 02
+│   │   ├── pages/JobsPage.tsx              # PlannedFeature → Phase 02
+│   │   ├── pages/AuditLogsPage.tsx         # PlannedFeature → Phase 02
+│   │   ├── pages/DemoClockPage.tsx         # PlannedFeature → Phase 02
+│   │   └── routes.tsx
+│   └── public/
+│       ├── api/contracts.ts
+│       ├── api/mock.ts
+│       ├── api/real.ts
+│       ├── api/index.ts
+│       ├── fixtures/public.fixtures.ts
+│       ├── hooks/usePublicIssues.ts
+│       ├── components/PublicLayout.tsx
+│       ├── pages/LandingPage.tsx
+│       ├── pages/TransparencyPage.tsx
+│       ├── pages/PublicIssuesPage.tsx
+│       ├── pages/NotFoundPage.tsx
+│       └── routes.tsx
+└── shared/
+    ├── auth/DevRoleContext.tsx           # DevRole context + floating selector (dev only)
+    ├── components/
+    │   ├── Pending.tsx                   # Used by citizen routes — do not remove
+    │   └── dashboard/
+    │       ├── layout/
+    │       │   ├── DashboardLayout.tsx   # Sidebar + header + Outlet wrapper
+    │       │   ├── DashboardSidebar.tsx  # Collapsible nav sidebar
+    │       │   ├── DashboardHeader.tsx   # Title + role badge
+    │       │   └── MobileNav.tsx         # Hamburger drawer (Phase 01 foundation)
+    │       └── common/
+    │           ├── MetricCard.tsx        # KPI tile with loading skeleton
+    │           ├── StatusBadge.tsx       # Work-order and grievance status pills
+    │           ├── PriorityBadge.tsx     # Priority level pill
+    │           ├── PageHeader.tsx        # Page title + optional back link
+    │           ├── SectionCard.tsx       # Titled card container
+    │           ├── DataTable.tsx         # Generic typed table with loading/error/empty
+    │           ├── FilterBar.tsx         # Controlled filter inputs
+    │           ├── LoadingState.tsx      # Spinner with ARIA role=status
+    │           ├── EmptyState.tsx        # Empty data message
+    │           ├── ErrorState.tsx        # Error with optional retry button
+    │           ├── ConfirmDialog.tsx     # Modal dialog with focus trap
+    │           ├── DemoModeBanner.tsx    # Yellow banner in mock mode
+    │           ├── SLACountdown.tsx      # Pure-render deadline display
+    │           ├── EventTimeline.tsx     # Vertical event timeline
+    │           └── PlannedFeature.tsx    # Placeholder for unimplemented features
+    ├── styles/global.css                 # @import tailwindcss + CSS custom properties
+    └── utils/format.ts                   # formatISTDateTime, formatISTDate, timeAgo
+```
+
+---
+
+## Ownership Boundaries
+
+| Path | Owner |
+|------|-------|
+| `frontend/src/features/citizen/` | Arjan — do NOT modify |
+| `frontend/src/features/department/` | Shweta |
+| `frontend/src/features/admin/` | Shweta |
+| `frontend/src/features/super-admin/` | Shweta |
+| `frontend/src/features/public/` | Shweta |
+| `frontend/src/shared/` | Shweta (additive changes only; Arjan imports `Pending.tsx`) |
+| `frontend/src/app/routes.ts` | Shweta (assembles all routes) |
+| `backend/` | Piyush — do NOT modify |
+
+---
+
+## Routes and Required Roles
+
+| Route | Component | Role |
+|-------|-----------|------|
+| `/` | LandingPage | PUBLIC |
+| `/transparency` | TransparencyPage | PUBLIC |
+| `/public/issues` | PublicIssuesPage | PUBLIC |
+| `/citizen` | Pending (Arjan) | PUBLIC |
+| `/department` | DepartmentDashboard | DEPARTMENT_OFFICER |
+| `/department/work-orders` | WorkOrdersPage | DEPARTMENT_OFFICER |
+| `/department/work-orders/:id` | WorkOrderDetailPage | DEPARTMENT_OFFICER |
+| `/department/review` | DepartmentReviewPage | DEPARTMENT_OFFICER |
+| `/admin` | AdminDashboard | ADMIN |
+| `/admin/reviews` | ReviewsPage | ADMIN |
+| `/admin/policies` | PoliciesPage | ADMIN |
+| `/admin/hotspots` | HotspotsPage | ADMIN |
+| `/admin/escalations` | EscalationsPage | ADMIN |
+| `/admin/sla-config` | SLAConfigPage | ADMIN |
+| `/super-admin` | SuperAdminDashboard | SUPER_ADMIN |
+| `/super-admin/observability` | ObservabilityPage | SUPER_ADMIN |
+| `/super-admin/jobs` | JobsPage | SUPER_ADMIN |
+| `/super-admin/audit-logs` | AuditLogsPage | SUPER_ADMIN |
+| `/super-admin/demo-clock` | DemoClockPage | SUPER_ADMIN |
+| `*` | NotFoundPage | PUBLIC |
+
+> **Phase 01 note:** Route-level authentication guards are not enforced. Any path is reachable. Guards will be added in Phase 02 when the backend auth contract is confirmed.
+
+---
+
+## Mock and Real API Mode
+
+Set `VITE_DASHBOARD_API_MODE` in `frontend/.env`:
+
+| Value | Behaviour |
+|-------|-----------|
+| `mock` (default) | All APIs use fixture data with 400ms simulated delay. DemoModeBanner shown. |
+| `real` | All APIs call real backend endpoints. Real adapters currently throw "not implemented" until backend contracts are confirmed. |
+
+If the variable is unset, mock mode is used.
+
+---
+
+## Development Startup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The dev server starts at `http://localhost:5173` (strict port).
+
+A floating **DEV ROLE PREVIEW** widget appears in the bottom-right corner in dev/mock mode. Use it to simulate different user roles without authentication.
+
+---
+
+## Running Tests
+
+```bash
+cd frontend
+npx vitest run
+```
+
+Tests use `renderToStaticMarkup` from `react-dom/server` (SSR-compatible, no jsdom required).
+
+---
+
+## Pending Backend API Contracts
+
+The following endpoints are needed to switch to real mode. All are currently stubs in `api/real.ts`:
+
+| Feature | Endpoint | Real adapter file |
+|---------|----------|-------------------|
+| Department overview | `GET /api/department/overview` | `features/department/api/real.ts` |
+| Department work orders | `GET /api/department/work-orders` | `features/department/api/real.ts` |
+| Admin analytics | `GET /api/admin/analytics` | `features/admin/api/real.ts` |
+| System health | `GET /api/super-admin/health` | `features/super-admin/api/real.ts` |
+| Public issues | `GET /api/public/issues` | `features/public/api/real.ts` |
+| Public statistics | `GET /api/public/statistics` | `features/public/api/real.ts` |
+
+---
+
+## Known Limitations (Phase 01)
+
+- No authentication or session management. Role selection is a dev-only widget.
+- No real-time updates. Data refreshes only on page load or manual refetch.
+- Mobile sidebar not fully responsive — sidebar always visible in Phase 01.
+- SLACountdown is display-only; no live countdown timer (use `setInterval` in parent in Phase 02).
+- DataTable has no server-side pagination. All fixture data loads in one page.
+- Real API adapters throw immediately — switching `VITE_DASHBOARD_API_MODE=real` will show error states for all dashboard pages until Piyush's backend is integrated.
+
+---
+
+## Phase 02 Readiness
+
+All infrastructure is in place to implement Phase 02 features:
+
+- API contracts defined and versioned in each `api/contracts.ts`
+- Mock fixtures cover the data shape; real adapters ready to be filled in
+- PlannedFeature placeholders mark every Phase 02 screen
+- Shared component library covers the UI primitives needed for Kanban boards, evidence upload workflows, map hotspots, escalation tables, and audit logs
+- DevRoleContext ready to be replaced with real session context from Arjan's auth flow

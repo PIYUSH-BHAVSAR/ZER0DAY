@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+:root {
+  --color-primary: #1D4ED8;
+  --color-sidebar-bg: #0F172A;
+  --color-page-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-border: #E2E8F0;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --color-info: #2563EB;
+}
