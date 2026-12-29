@@ -1,0 +1,76 @@
+// Local proposals only. Replace with shared generated DTOs once published.
+export type Message = {
+  session_id: string | null;
+  message_id: string;
+  channel: "web" | "ivr" | "whatsapp";
+  language: "en" | "hi" | "mr";
+  text: string;
+  attachments: string[];
+};
+
+type Result = { simulated?: boolean };
+export type Session = Result & {
+  session_id: string;
+  response_text: string;
+  draft: Record<string, unknown>;
+  missing_fields: string[];
+  schema_version: string;
+  revision: number;
+  ready_for_confirmation: boolean;
+  correlation_id: string;
+};
+
+export type Confirmation = {
+  confirmed: true;
+  revision: number;
+  schema_version: string;
+  client_submission_id: string;
+};
+export type Receipt = Result & {
+  grievance_id: string;
+  status: string;
+  message: string;
+};
+export type Grievance = Result & {
+  grievance_id: string;
+  status: string;
+  description: string;
+  category: string | null;
+  department: string | null;
+  timeline: unknown[];
+};
+export type Categories = Result & {
+  items: string[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+export type Acknowledgement = Result & { accepted: boolean };
+export interface CitizenApi {
+  sendMessage(payload: Message): Promise<Session>;
+  getSession(sessionId: string): Promise<Session>;
+  confirmGrievance(sessionId: string, payload: Confirmation): Promise<Receipt>;
+  getCategories(): Promise<Categories>;
+  getGrievance(grievanceId: string): Promise<Grievance>;
+  submitEvidence(
+    grievanceId: string,
+    payload: { attachment_id: string },
+  ): Promise<Acknowledgement>;
+  submitFeedback(
+    token: string,
+    payload: { resolved: boolean; comment?: string },
+  ): Promise<Acknowledgement>;
+}
+
+export class CitizenApiError extends Error {
+  constructor(
+    public code: string,
+    message: string,
+    public retryable = false,
+    public fields: string[] | Record<string, string> = [],
+    public correlation_id?: string,
+    public status?: number,
+  ) {
+    super(message);
+  }
+}
