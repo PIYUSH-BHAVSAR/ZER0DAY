@@ -1,3 +1,6 @@
 from fastapi import APIRouter
 
-router = APIRouter(prefix="/channels")
+from app.api.channels.speech import router as speech_router
+
+router = APIRouter()
+router.include_router(speech_router)
