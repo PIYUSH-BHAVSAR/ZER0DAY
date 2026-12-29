@@ -88,7 +88,15 @@ it("recovers a draft, checks review and returns one simulated case per submissio
       client_submission_id: crypto.randomUUID(),
     }),
   ).rejects.toMatchObject({ code: "ALREADY_SUBMITTED" });
-  expect(await api.getGrievance(receipt.grievance_id)).toMatchObject({
+  await expect(api.getGrievance(receipt.grievance_id)).rejects.toMatchObject({
+    code: "INVALID_TRACKING_ACCESS",
+  });
+  expect(
+    await api.getGrievance(receipt.grievance_id, {
+      method: "recovery_code",
+      recovery_code: receipt.demo_recovery_code!,
+    }),
+  ).toMatchObject({
     simulated: true,
     status: "assigned",
   });
@@ -116,11 +124,11 @@ it("simulates failures without persisting data", async () => {
     code: "NOT_FOUND",
   });
   await expect(api.getGrievance("unknown")).rejects.toMatchObject({
-    code: "NOT_FOUND",
+    code: "INVALID_TRACKING_ACCESS",
   });
 });
 
-it("uses the configured shared transport for all seven proposed routes", async () => {
+it("uses the configured shared transport for the six remaining HTTP routes", async () => {
   const api = await load(false);
   const fetch = vi.fn();
   vi.stubGlobal("fetch", fetch);
@@ -149,18 +157,6 @@ it("uses the configured shared transport for all seven proposed routes", async (
       "categories",
       { items: [], total: 0, page: 1, page_size: 10 },
       api.getCategories,
-    ],
-    [
-      "grievances/g",
-      {
-        grievance_id: "g",
-        description: "Example",
-        status: "pending",
-        category: null,
-        department: null,
-        timeline: [],
-      },
-      () => api.getGrievance("g"),
     ],
     [
       "grievances/g/evidence",
@@ -232,4 +228,63 @@ it("rejects malformed replies and preserves structured errors without falling ba
   await expect(api.getCategories()).rejects.toMatchObject({
     code: "CONFIG_ERROR",
   });
+});
+
+it("rejects reference-only, incorrect, mismatched and unverified tracking access uniformly", async () => {
+  const api = await load(true);
+  const denied = { code: "INVALID_TRACKING_ACCESS", retryable: false };
+  const access = {
+    method: "recovery_code",
+    recovery_code: "SAMPLE-42",
+  } as const;
+  await expect(api.getGrievance("DEMO-1042")).rejects.toMatchObject(denied);
+  await expect(
+    api.getGrievance("DEMO-1042", { ...access, recovery_code: "wrong" }),
+  ).rejects.toMatchObject(denied);
+  await expect(api.getGrievance("DEMO-1038", access)).rejects.toMatchObject(
+    denied,
+  );
+  await expect(api.getGrievance("unknown", access)).rejects.toMatchObject(
+    denied,
+  );
+  await expect(
+    api.getGrievance("DEMO-1042", { method: "verified_account" }),
+  ).rejects.toMatchObject(denied);
+  const result = await api.getGrievance("DEMO-1042", access);
+  expect(result.grievance_id).toBe("DEMO-1042");
+  expect(JSON.stringify(result)).not.toContain(access.recovery_code);
+});
+it("blocks HTTP tracking until backend authorization exists", async () => {
+  const api = await load(false);
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  const blocked = { code: "TRACKING_UNAVAILABLE" };
+  await expect(api.getGrievance("g")).rejects.toMatchObject(blocked);
+  await expect(
+    api.getGrievance("g", {
+      method: "recovery_code",
+      recovery_code: "SAMPLE-42",
+    }),
+  ).rejects.toMatchObject(blocked);
+  await expect(
+    api.getGrievance("g", { method: "verified_account" }),
+  ).rejects.toMatchObject(blocked);
+  expect(fetch).not.toHaveBeenCalled();
+});
+it("creates distinct guest sessions and rejects invented session IDs", async () => {
+  const api = await load(true);
+  const first = await api.sendMessage(message);
+  const second = await api.sendMessage({
+    ...message,
+    message_id: crypto.randomUUID(),
+  });
+  expect(first.session_id).not.toBe(second.session_id);
+  expect(await api.getSession(first.session_id)).toEqual(first);
+  await expect(
+    api.sendMessage({
+      ...message,
+      message_id: crypto.randomUUID(),
+      session_id: "made-up",
+    }),
+  ).rejects.toMatchObject({ code: "NOT_FOUND" });
 });

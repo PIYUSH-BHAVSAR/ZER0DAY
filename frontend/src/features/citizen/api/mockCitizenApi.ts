@@ -1,3 +1,4 @@
+import { demoCases, demoAccess } from "./demoCases";
 import {
   CitizenApiError,
   type CitizenApi,
@@ -13,7 +14,13 @@ export function createMockCitizenApi(): CitizenApi {
   const messages = new Map<string, { input: string; result: Session }>();
   const submissions = new Map<string, { input: string; result: Receipt }>();
   const submitted = new Set<string>();
+  const recoveryCodes = new Map(
+    demoAccess.map(({ reference, code }) => [reference, code]),
+  );
   const cases = new Map<string, Grievance>();
+
+  for (const item of demoCases)
+    cases.set(item.grievance_id, { ...item, timeline: [...item.timeline] });
 
   function fail(code: string, fields: string[] = []): never {
     throw new CitizenApiError(
@@ -30,6 +37,7 @@ export function createMockCitizenApi(): CitizenApi {
 
   return {
     async sendMessage(payload) {
+      await new Promise((resolve) => setTimeout(resolve, 250));
       const { message_id, session_id, text, channel, language, attachments } =
         payload;
       if (!text?.trim() || !message_id?.trim() || session_id === "")
@@ -47,15 +55,24 @@ export function createMockCitizenApi(): CitizenApi {
         if (previous.input !== input) fail("IDEMPOTENCY_CONFLICT");
         return structuredClone(previous.result);
       }
-      const id = session_id ?? "DEMO-SESSION-" + crypto.randomUUID();
+      if (session_id !== null && !sessions.has(session_id)) fail("NOT_FOUND");
+      const id = session_id ?? crypto.randomUUID();
       if (submitted.has(id)) fail("ALREADY_SUBMITTED");
       const prior = sessions.get(id);
       const result: Session = {
         simulated: true,
         session_id: id,
         response_text: prior
-          ? "Simulation: review and confirm your draft."
-          : "Simulation: please provide your locality or nearest landmark.",
+          ? {
+              en: "Simulation: draft ready. Submission is unavailable in this prototype.",
+              hi: "डेमो: मसौदा तैयार है। अभी जमा नहीं कर सकते।",
+              mr: "नमुना: मसुदा तयार आहे. सध्या सादर करता येणार नाही.",
+            }[language]
+          : {
+              en: "Simulation: please provide your locality or nearest landmark.",
+              hi: "डेमो: अपना इलाका या पास की कोई पहचान बताएं।",
+              mr: "नमुना: तुमचा परिसर किंवा जवळची खूण सांगा.",
+            }[language],
         draft: prior
           ? { ...prior.draft, location: text }
           : { description: text, category, location: null },
@@ -94,13 +111,15 @@ export function createMockCitizenApi(): CitizenApi {
       )
         fail("STALE_DRAFT");
       const grievance_id =
-        "DEMO-GRV-" + String(cases.size + 1).padStart(3, "0");
+        "DEMO-GRV-" + String(submissions.size + 1).padStart(3, "0");
       const result = {
         simulated: true,
         grievance_id,
         status: "submitted",
+        demo_recovery_code: "SIM-" + crypto.randomUUID(),
         message: "Simulation only. No municipal registration occurred.",
       };
+      recoveryCodes.set(grievance_id, result.demo_recovery_code);
       cases.set(grievance_id, {
         simulated: true,
         grievance_id,
@@ -128,7 +147,15 @@ export function createMockCitizenApi(): CitizenApi {
         page_size: 1,
       };
     },
-    async getGrievance(id) {
+    async getGrievance(id, access) {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      if (
+        access?.method !== "recovery_code" ||
+        !access.recovery_code ||
+        recoveryCodes.get(id) !== access.recovery_code
+      ) {
+        fail("INVALID_TRACKING_ACCESS");
+      }
       return structuredClone(find(cases, id));
     },
     async submitEvidence(id, payload) {

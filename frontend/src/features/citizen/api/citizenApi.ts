@@ -118,16 +118,11 @@ const realApi: CitizenApi = {
         strings(data.items) &&
         [data.page, data.page_size, data.total].every(Number.isSafeInteger),
     ),
-  async getGrievance(id) {
-    return call(
-      "grievances/" + segment(id),
-      (data) =>
-        data.grievance_id === id &&
-        text(data.status) &&
-        typeof data.description === "string" &&
-        (data.category === null || text(data.category)) &&
-        (data.department === null || text(data.department)) &&
-        Array.isArray(data.timeline),
+  async getGrievance() {
+    // No approved way to exchange a credential or establish ownership yet.
+    throw new CitizenApiError(
+      "TRACKING_UNAVAILABLE",
+      "Private tracking is unavailable.",
     );
   },
   async submitEvidence(id, payload) {

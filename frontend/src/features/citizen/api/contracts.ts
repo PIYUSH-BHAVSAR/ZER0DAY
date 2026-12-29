@@ -8,6 +8,30 @@ export type Message = {
   attachments: string[];
 };
 
+// Proposed guest and consent contracts. Only the backend can verify a contact.
+export type NotificationChannel =
+  "whatsapp" | "sms" | "email" | "voice" | "manual";
+export type ContactPreferences = {
+  phone?: string;
+  email?: string;
+  preferred_language: Message["language"];
+  preferred_channel: NotificationChannel;
+  notification_consent: boolean;
+};
+export type ContactVerification = Partial<
+  Record<"phone" | "email", "unverified" | "pending" | "verified">
+>;
+export type GuestSession = {
+  session_id: string;
+  channel: Message["channel"];
+  contact?: ContactPreferences;
+  verification?: ContactVerification;
+};
+export type TrackingAccess =
+  | { method: "recovery_code"; recovery_code: string }
+  | { method: "secure_link"; token: string }
+  | { method: "verified_account" };
+
 type Result = { simulated?: boolean };
 export type Session = Result & {
   session_id: string;
@@ -27,6 +51,7 @@ export type Confirmation = {
   client_submission_id: string;
 };
 export type Receipt = Result & {
+  demo_recovery_code?: string;
   grievance_id: string;
   status: string;
   message: string;
@@ -51,7 +76,10 @@ export interface CitizenApi {
   getSession(sessionId: string): Promise<Session>;
   confirmGrievance(sessionId: string, payload: Confirmation): Promise<Receipt>;
   getCategories(): Promise<Categories>;
-  getGrievance(grievanceId: string): Promise<Grievance>;
+  getGrievance(
+    grievanceId: string,
+    access?: TrackingAccess,
+  ): Promise<Grievance>;
   submitEvidence(
     grievanceId: string,
     payload: { attachment_id: string },
