@@ -27,7 +27,11 @@ def request(origin="http://localhost:5173", client="127.0.0.1", server="127.0.0.
 
 
 def test_local_gate_and_rate_limit(monkeypatch):
-    for changed in (request(client="8.8.8.8"), request(server="0.0.0.0"), request(origin="https://evil.test")):
+    for changed in (
+        request(client="8.8.8.8"),
+        request(server="0.0.0.0"),
+        request(origin="https://evil.test"),
+    ):
         with pytest.raises(HTTPException) as exc:
             speech._authorize(changed)
         assert exc.value.status_code == 403
@@ -63,12 +67,19 @@ def test_route_upload_checks_and_response(monkeypatch):
 
     monkeypatch.setattr(speech.sarvam, "transcribe", fake_transcribe)
     upload = Upload()
-    assert asyncio.run(speech.transcribe(upload)) == {"transcript": "hello", "language_code": "en-IN"}
+    assert asyncio.run(speech.transcribe(upload)) == {
+        "transcript": "hello",
+        "language_code": "en-IN",
+    }
     upload.headers = {**upload.headers, "x-audio-duration-seconds": "31"}
     with pytest.raises(HTTPException) as exc:
         asyncio.run(speech.transcribe(upload))
     assert exc.value.status_code == 422
-    upload.headers = {**upload.headers, "x-audio-duration-seconds": "2", "content-type": "image/png"}
+    upload.headers = {
+        **upload.headers,
+        "x-audio-duration-seconds": "2",
+        "content-type": "image/png",
+    }
     with pytest.raises(HTTPException) as exc:
         asyncio.run(speech.transcribe(upload))
     assert exc.value.status_code == 415
@@ -82,8 +93,10 @@ def test_provider_requests_and_audio_decoding(monkeypatch):
         seen.append(req)
         assert req.headers["api-subscription-key"] == "test-secret"
         if req.url.path == "/speech-to-text":
-            assert b'saaras:v4' in req.content and b'name="file"' in req.content
-            return httpx.Response(200, json={"transcript": " नमस्ते ", "language_code": "hi-IN"})
+            assert b"saaras:v4" in req.content and b'name="file"' in req.content
+            return httpx.Response(
+                200, json={"transcript": " नमस्ते ", "language_code": "hi-IN"}
+            )
         assert req.url.path == "/text-to-speech"
         assert req.headers["content-type"] == "application/json"
         assert b'"language_code":"mr-IN"' in req.content
@@ -91,15 +104,28 @@ def test_provider_requests_and_audio_decoding(monkeypatch):
         return httpx.Response(200, json={"audios": [base64.b64encode(wav).decode()]})
 
     actual = httpx.AsyncClient
-    monkeypatch.setattr(sarvam.httpx, "AsyncClient", lambda **kw: actual(transport=httpx.MockTransport(respond)))
-    assert asyncio.run(sarvam.transcribe(b"audio", "audio/webm", "hi-IN")) == ("नमस्ते", "hi-IN")
+    monkeypatch.setattr(
+        sarvam.httpx,
+        "AsyncClient",
+        lambda **kw: actual(transport=httpx.MockTransport(respond)),
+    )
+    assert asyncio.run(sarvam.transcribe(b"audio", "audio/webm", "hi-IN")) == (
+        "नमस्ते",
+        "hi-IN",
+    )
     assert asyncio.run(sarvam.synthesize("नमस्कार", "mr-IN")) == wav
     assert len(seen) == 2
 
 
 def test_provider_failures(monkeypatch):
     actual = httpx.AsyncClient
-    monkeypatch.setattr(sarvam.httpx, "AsyncClient", lambda **kw: actual(transport=httpx.MockTransport(lambda req: httpx.Response(403))))
+    monkeypatch.setattr(
+        sarvam.httpx,
+        "AsyncClient",
+        lambda **kw: actual(
+            transport=httpx.MockTransport(lambda req: httpx.Response(403))
+        ),
+    )
     with pytest.raises(sarvam.SpeechError) as exc:
         asyncio.run(sarvam.transcribe(b"x", "audio/webm", "en-IN"))
     assert exc.value.code == "SPEECH_CREDENTIALS"
@@ -111,7 +137,15 @@ def test_provider_failures(monkeypatch):
 
 def test_rejects_invalid_audio_response_and_language(monkeypatch):
     actual = httpx.AsyncClient
-    monkeypatch.setattr(sarvam.httpx, "AsyncClient", lambda **kw: actual(transport=httpx.MockTransport(lambda req: httpx.Response(200, json={"audios": ["bad"]}))))
+    monkeypatch.setattr(
+        sarvam.httpx,
+        "AsyncClient",
+        lambda **kw: actual(
+            transport=httpx.MockTransport(
+                lambda req: httpx.Response(200, json={"audios": ["bad"]})
+            )
+        ),
+    )
     with pytest.raises(sarvam.SpeechError) as exc:
         asyncio.run(sarvam.synthesize("Hi", "en-IN"))
     assert exc.value.code == "SPEECH_PROVIDER_ERROR"

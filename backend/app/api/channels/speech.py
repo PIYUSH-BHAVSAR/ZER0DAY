@@ -36,7 +36,10 @@ def _authorize(request: Request) -> None:
         or not _loopback(server[0])
         or not request.client
         or not _loopback(request.client.host)
-        or (request.headers.get("origin") not in _origins and request.headers.get("origin") is not None)
+        or (
+            request.headers.get("origin") not in _origins
+            and request.headers.get("origin") is not None
+        )
     ):
         raise HTTPException(403, detail="SPEECH_UNAUTHORIZED")
     now = time.monotonic()
@@ -104,4 +107,6 @@ async def synthesize(payload: SynthesisRequest, request: Request) -> Response:
         audio = await sarvam.synthesize(payload.text, payload.language_code)
     except SpeechError as exc:
         raise _provider_error(exc) from exc
-    return Response(audio, media_type="audio/wav", headers={"Cache-Control": "no-store"})
+    return Response(
+        audio, media_type="audio/wav", headers={"Cache-Control": "no-store"}
+    )

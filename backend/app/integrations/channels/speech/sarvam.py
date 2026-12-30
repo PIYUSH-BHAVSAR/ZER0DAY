@@ -37,7 +37,9 @@ def _check(response: httpx.Response) -> None:
 
 async def _post(path: str, **kwargs) -> httpx.Response:
     try:
-        async with httpx.AsyncClient(timeout=httpx.Timeout(30.0, connect=5.0)) as client:
+        async with httpx.AsyncClient(
+            timeout=httpx.Timeout(30.0, connect=5.0)
+        ) as client:
             response = await client.post(
                 BASE + path,
                 headers={"api-subscription-key": _key()},
@@ -62,11 +64,20 @@ def _json(response: httpx.Response) -> dict:
 async def transcribe(audio: bytes, mime: str, language_code: str) -> tuple[str, str]:
     if language_code not in LANGUAGES:
         raise SpeechError("INVALID_LANGUAGE", 422)
-    extension = {"audio/webm": "webm", "audio/mp4": "mp4", "audio/wav": "wav", "audio/ogg": "ogg"}[mime]
+    extension = {
+        "audio/webm": "webm",
+        "audio/mp4": "mp4",
+        "audio/wav": "wav",
+        "audio/ogg": "ogg",
+    }[mime]
     response = await _post(
         "/speech-to-text",
         files={"file": ("recording." + extension, audio, mime)},
-        data={"model": "saaras:v4", "mode": "transcribe", "language_code": language_code},
+        data={
+            "model": "saaras:v4",
+            "mode": "transcribe",
+            "language_code": language_code,
+        },
     )
     data = _json(response)
     transcript = data.get("transcript")
@@ -85,16 +96,28 @@ async def synthesize(text: str, language_code: str) -> bytes:
         raise SpeechError("INVALID_TEXT", 422)
     response = await _post(
         "/text-to-speech",
-        json={"text": text, "language_code": language_code,
-              "model": "bulbul:v4-flash", "output_audio_codec": "wav"},
+        json={
+            "text": text,
+            "language_code": language_code,
+            "model": "bulbul:v4-flash",
+            "output_audio_codec": "wav",
+        },
     )
     audios = _json(response).get("audios")
-    if not isinstance(audios, list) or len(audios) != 1 or not isinstance(audios[0], str):
+    if (
+        not isinstance(audios, list)
+        or len(audios) != 1
+        or not isinstance(audios[0], str)
+    ):
         raise SpeechError("SPEECH_PROVIDER_ERROR", 502)
     try:
         audio = base64.b64decode(audios[0], validate=True)
     except (ValueError, binascii.Error) as exc:
         raise SpeechError("SPEECH_PROVIDER_ERROR", 502) from exc
-    if not audio.startswith(b"RIFF") or audio[8:12] != b"WAVE" or len(audio) > 5_000_000:
+    if (
+        not audio.startswith(b"RIFF")
+        or audio[8:12] != b"WAVE"
+        or len(audio) > 5_000_000
+    ):
         raise SpeechError("SPEECH_PROVIDER_ERROR", 502)
     return audio
