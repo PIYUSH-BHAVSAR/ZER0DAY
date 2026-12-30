@@ -370,3 +370,45 @@ Not performed in this Kiro session (no physical device or browser with camera/GP
 - `npx vitest run` — 8 test files, 91/91 tests passed (58 prior phases preserved + 33 new Phase 04 tests), 0 failed.
 - `npx vite build` — success (chunk-size warning is a performance advisory only, not an error).
 - Protected paths unchanged vs commit `c93696d` — 0 diff lines on citizen, admin, super-admin, public features, backend, contracts, shared components, package.json, lockfile and configs.
+
+
+---
+
+## Phase 05 — Super Admin, agent observability and simulated clock (Shweta, feature/shweta)
+
+### Functionality and routes
+- **`/super-admin`** — extended: system overview MetricCards (invocations, success/failure, human reviews, avg latency, input/output tokens, reported API cost [Unknown when no provider], pending/failed jobs, notification failures), all infrastructure component cards using `ServiceHealthCard` (HEALTHY/DEGRADED/UNAVAILABLE/NOT_CONFIGURED/UNKNOWN/MOCK with text labels, never color-only), AI agent summary cards with token counts and quick-links to sub-pages.
+- **`/super-admin/observability`** — three-agent metrics with purpose, model/provider, invocation counts, success/failure, latency, token counts, cost [Unknown], human-review referrals, last executed; filterable execution trace table (agent, status, trace ID, grievance ref); trace detail rendering only backend-reported stages with AI_SYSTEM/HUMAN labels (no raw prompts, no chain-of-thought, no citizen content); accessible SVG token usage bar + table alternative; API cost breakdown distinguishing actual/estimated/unknown/zero classifications with per-currency separation; communication service usage for STT/TTS/IVR/WhatsApp/Email/SMS with provider health guard.
+- **`/super-admin/jobs`** — scheduler status card (heartbeat, effective time, active/pending/failed/retry counts, real and effective system times); job execution table with COMPLETED/FAILED/RETRY_SCHEDULED statuses, sanitized error messages, next retry timestamps, job type filtering; job detail on row click; tool execution table distinguishing PROPOSED (not yet executed), INVOKED, COMPLETED, FAILED, SIMULATED (not real operations); notification delivery table with channel/status filtering (no phone numbers, emails or message bodies exposed).
+- **`/super-admin/audit-logs`** — filterable audit log (actor type, action, outcome, date range, entity ref, correlation ID; read-only); audit event detail; sanitized security events (no raw payloads, no citizen data; suspicious evidence signals explicitly not confirmed fraud); masked configuration overview (never shows API keys, passwords, tokens or env vars — boolean configured/not-configured per provider); external observability integration card (shows "Not configured" for mock mode; real links validated against HTTPS origins).
+- **`/super-admin/demo`** — demo clock controls visible and enabled only when `demoEnabled === true`; AdvanceClockDialog shows current→proposed time (labeled "preview — not yet applied"), escalation warning, explicit confirmation, pending lock (duplicate-click prevention); escalation result table after each advancement (original submission date preserved, previous/new deadlines, previous/new owners, trigger ref, outcome); demo clock history table; DemoModeNotice always shown; development-only reset button (IST timestamps throughout).
+
+### Demo clock escalation demonstration
+Starting state: `effectiveNow = "2026-12-15T07:00:00Z"`, grievance GRV-101 / WO-001, submission date `2026-12-01T05:30:00Z` preserved throughout all scenarios. Advance +1 day → officer→supervisor escalation; replay same trigger → no-op (1 skipped trigger, 0 new escalations); advance +3 days (fresh trigger) → supervisor→senior officer escalation + mandatory human intervention HUMAN_INTERVENTION_REQUIRED. All three are deterministic and have full unit test coverage.
+
+### Agent observability features
+Three agents (Intake, Decision, Verification) with per-agent execution metrics, purpose and model. Execution traces show only backend-reported stage names and outcomes — no raw prompts, private chain-of-thought, credentials or unredacted citizen content. PROPOSED tool actions are explicitly distinct from executed webhooks and SIMULATED records.
+
+### Scheduler and audit
+Scheduler status reflects the current effective system time. Job statuses include QUEUED/RUNNING/COMPLETED/FAILED/RETRY_SCHEDULED/SKIPPED/NO_OP. Audit log is read-only. Security events are sanitized — the word "suspicious" is advisory (not confirmed fraud), and prompt-injection blocking notes include "injection instruction discarded" but never the raw payload.
+
+### Cost and token classification
+Four cost classifications: `actual` (provider-reported), `estimated` (demonstration rate — not actual billed amount), `unknown` (no billing configured), `zero` (free tier). Different currencies (USD/INR) are displayed per record and never combined. Backend token counts are authoritative — the frontend never infers token counts from string length.
+
+### New dependencies
+None — no chart library added; SVG/CSS visualizations used throughout (consistent with Phase 03).
+
+### Mock scenarios (A–X): all implemented and covered by tests.
+
+### Cross-feature synchronization limitations
+Department SLA countdowns and admin escalation queues remain isolated mock stores. The Super Admin demo clock advances only the super-admin mock store state. In real mode, all three features would refetch authoritative backend state. This is explicitly documented and not silently synchronized.
+
+### Pending backend contracts
+`GET /api/super-admin/health` (Phase 01 stub), plus 12 proposed: `GET /api/super-admin/agents/executions`, `/agents/metrics`, `/traces/{id}`, `/usage`, `/costs`, `/jobs`, `/tools`, `/notifications`, `/security-events`, `/configuration`, `/demo/clock`, `/demo/clock/history`, and `POST /api/demo/clock/advance`. Real adapters throw pending-contract errors for all endpoints.
+
+### Phase 05 verification record
+- `npx tsc --noEmit` — exit 0.
+- `npx eslint src tests` — exit 0.
+- `npx vitest run` — 9 test files, **125/125 passed** (91 prior phases preserved + 34 new Phase 05), 0 failed.
+- `npx vite build` — success (chunk-size advisory is a performance note, not an error).
+- Protected paths vs `9979d61` — 0 diff lines on citizen, department, admin, public, shared components, backend, contracts, package.json, lockfile and configs.

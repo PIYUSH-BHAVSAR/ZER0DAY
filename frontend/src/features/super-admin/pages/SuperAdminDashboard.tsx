@@ -1,96 +1,20 @@
+import { Link } from "react-router-dom";
 import { useSystemHealth } from "../hooks/useSystemHealth";
+import { useSystemOverview } from "../hooks/useSuperAdminData";
 import { DemoModeBanner } from "../../../shared/components/dashboard/common/DemoModeBanner";
 import { PageHeader } from "../../../shared/components/dashboard/common/PageHeader";
+import { MetricCard } from "../../../shared/components/dashboard/common/MetricCard";
+import { SectionCard } from "../../../shared/components/dashboard/common/SectionCard";
 import { ErrorState } from "../../../shared/components/dashboard/common/ErrorState";
 import { LoadingState } from "../../../shared/components/dashboard/common/LoadingState";
-import type {
-  ComponentHealth,
-  AgentMetrics,
-  ComponentStatus,
-} from "../api/contracts";
-
-const STATUS_STYLES: Record<ComponentStatus, { bg: string; color: string }> = {
-  HEALTHY: { bg: "#DCFCE7", color: "#166534" },
-  DEGRADED: { bg: "#FEF3C7", color: "#92400E" },
-  UNAVAILABLE: { bg: "#FEE2E2", color: "#991B1B" },
-  UNKNOWN: { bg: "#F1F5F9", color: "#475569" },
-  MOCK: { bg: "#EDE9FE", color: "#5B21B6" },
-};
-
-function ComponentCard({ component }: { component: ComponentHealth }) {
-  const style = STATUS_STYLES[component.status];
-  return (
-    <div
-      style={{
-        background: "#FFFFFF",
-        border: "1px solid var(--color-border)",
-        borderRadius: "0.5rem",
-        padding: "1rem",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          gap: "0.5rem",
-        }}
-      >
-        <span
-          style={{
-            fontWeight: 600,
-            fontSize: "0.9375rem",
-            color: "var(--color-text-primary)",
-          }}
-        >
-          {component.name}
-        </span>
-        <span
-          style={{
-            fontSize: "0.7rem",
-            fontWeight: 700,
-            padding: "0.2rem 0.5rem",
-            borderRadius: "9999px",
-            background: style.bg,
-            color: style.color,
-            whiteSpace: "nowrap",
-          }}
-        >
-          {component.status}
-        </span>
-      </div>
-      {component.latencyMs !== undefined && (
-        <p
-          style={{
-            margin: "0.375rem 0 0",
-            fontSize: "0.8125rem",
-            color: "var(--color-text-secondary)",
-          }}
-        >
-          Latency: {component.latencyMs} ms
-        </p>
-      )}
-      {component.message && (
-        <p
-          style={{
-            margin: "0.25rem 0 0",
-            fontSize: "0.8125rem",
-            color: "var(--color-text-secondary)",
-          }}
-        >
-          {component.message}
-        </p>
-      )}
-    </div>
-  );
-}
+import { ServiceHealthCard } from "../components/health/ServiceHealthCard";
+import type { AgentMetrics } from "../api/contracts";
 
 function AgentCard({ agent }: { agent: AgentMetrics }) {
   const successRate =
     agent.invocations > 0
       ? Math.round((agent.successful / agent.invocations) * 100)
       : 0;
-
   return (
     <div
       style={{
@@ -104,114 +28,220 @@ function AgentCard({ agent }: { agent: AgentMetrics }) {
         style={{
           fontWeight: 600,
           fontSize: "0.9375rem",
-          color: "var(--color-text-primary)",
           marginBottom: "0.5rem",
         }}
       >
         {agent.agentName}
       </p>
-      <div
+      {agent.purpose && (
+        <p
+          style={{
+            margin: "0 0 0.5rem",
+            fontSize: "0.75rem",
+            color: "var(--color-text-secondary)",
+          }}
+        >
+          {agent.purpose}
+        </p>
+      )}
+      <dl
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gap: "0.25rem",
           fontSize: "0.8125rem",
           color: "var(--color-text-secondary)",
+          margin: 0,
         }}
       >
-        <span>Invocations:</span>
-        <span style={{ fontWeight: 600, color: "var(--color-text-primary)" }}>
-          {agent.invocations}
-        </span>
-        <span>Successful:</span>
-        <span style={{ fontWeight: 600, color: "#16A34A" }}>
+        <dt>Invocations:</dt>
+        <dd style={{ margin: 0, fontWeight: 600 }}>{agent.invocations}</dd>
+        <dt>Successful:</dt>
+        <dd style={{ margin: 0, fontWeight: 600, color: "#16A34A" }}>
           {agent.successful}
-        </span>
-        <span>Failed:</span>
-        <span style={{ fontWeight: 600, color: "#DC2626" }}>
+        </dd>
+        <dt>Failed:</dt>
+        <dd style={{ margin: 0, fontWeight: 600, color: "#DC2626" }}>
           {agent.failed}
-        </span>
-        <span>Success rate:</span>
-        <span style={{ fontWeight: 600, color: "var(--color-text-primary)" }}>
-          {successRate}%
-        </span>
+        </dd>
+        <dt>Success rate:</dt>
+        <dd style={{ margin: 0, fontWeight: 600 }}>{successRate}%</dd>
         {agent.avgLatencyMs !== undefined && (
           <>
-            <span>Avg latency:</span>
-            <span
-              style={{ fontWeight: 600, color: "var(--color-text-primary)" }}
-            >
+            <dt>Avg latency:</dt>
+            <dd style={{ margin: 0, fontWeight: 600 }}>
               {agent.avgLatencyMs} ms
-            </span>
+            </dd>
           </>
         )}
-      </div>
+        {agent.inputTokens !== undefined && (
+          <>
+            <dt>Input tokens:</dt>
+            <dd style={{ margin: 0, fontWeight: 600 }}>
+              {agent.inputTokens.toLocaleString()}
+            </dd>
+          </>
+        )}
+      </dl>
     </div>
   );
 }
 
 export function SuperAdminDashboard() {
   const { data, loading, error, refetch } = useSystemHealth();
+  const overview = useSystemOverview({});
 
   return (
     <div>
       <PageHeader
         title="System Health"
-        subtitle="Super Admin — infrastructure and agent monitoring"
+        subtitle="Super Admin — infrastructure, agent monitoring and system overview"
       />
       <DemoModeBanner />
 
       {error && <ErrorState message={error} onRetry={refetch} />}
+
+      <SectionCard title="System overview metrics">
+        {overview.loading && !overview.data ? (
+          <LoadingState />
+        ) : overview.error ? (
+          <ErrorState message={overview.error} onRetry={overview.refetch} />
+        ) : (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))",
+              gap: "1rem",
+            }}
+          >
+            <MetricCard
+              label="Total invocations"
+              value={overview.data?.totalInvocations}
+              loading={overview.loading}
+            />
+            <MetricCard
+              label="Successful"
+              value={overview.data?.successfulInvocations}
+              loading={overview.loading}
+            />
+            <MetricCard
+              label="Failed"
+              value={overview.data?.failedInvocations}
+              loading={overview.loading}
+            />
+            <MetricCard
+              label="Human reviews"
+              value={overview.data?.humanReviewReferrals}
+              loading={overview.loading}
+            />
+            <MetricCard
+              label="Avg latency (ms)"
+              value={overview.data?.avgAgentLatencyMs}
+              loading={overview.loading}
+            />
+            <MetricCard
+              label="Input tokens"
+              value={overview.data?.totalInputTokens?.toLocaleString()}
+              loading={overview.loading}
+            />
+            <MetricCard
+              label="Output tokens"
+              value={overview.data?.totalOutputTokens?.toLocaleString()}
+              loading={overview.loading}
+            />
+            <MetricCard
+              label="Reported API cost"
+              value={overview.data?.reportedApiCost ?? undefined}
+              unit={overview.data?.reportedApiCostCurrency}
+              loading={overview.loading}
+              description="Unknown if no provider configured"
+            />
+            <MetricCard
+              label="Pending jobs"
+              value={overview.data?.pendingJobs}
+              loading={overview.loading}
+            />
+            <MetricCard
+              label="Failed jobs"
+              value={overview.data?.failedJobs}
+              loading={overview.loading}
+            />
+            <MetricCard
+              label="Notification failures"
+              value={overview.data?.notificationFailures}
+              loading={overview.loading}
+            />
+          </div>
+        )}
+      </SectionCard>
+
       {loading && <LoadingState />}
 
       {data && (
         <>
-          <h2
-            style={{
-              fontSize: "1rem",
-              fontWeight: 600,
-              color: "var(--color-text-primary)",
-              margin: "1rem 0 0.75rem",
-            }}
-          >
-            Infrastructure Components
-          </h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(14rem, 1fr))",
-              gap: "1rem",
-              marginBottom: "1.5rem",
-            }}
-          >
-            {data.components.map((comp) => (
-              <ComponentCard key={comp.name} component={comp} />
-            ))}
-          </div>
+          <SectionCard title="Infrastructure components">
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(14rem, 1fr))",
+                gap: "1rem",
+              }}
+            >
+              {data.components.map((comp) => (
+                <ServiceHealthCard key={comp.name} component={comp} />
+              ))}
+            </div>
+          </SectionCard>
 
-          <h2
-            style={{
-              fontSize: "1rem",
-              fontWeight: 600,
-              color: "var(--color-text-primary)",
-              margin: "1rem 0 0.75rem",
-            }}
-          >
-            AI Agent Metrics
-          </h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(14rem, 1fr))",
-              gap: "1rem",
-            }}
-          >
-            {data.agents.map((agent) => (
-              <AgentCard key={agent.agentName} agent={agent} />
-            ))}
-          </div>
+          <SectionCard title="AI agent metrics">
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(16rem, 1fr))",
+                gap: "1rem",
+                marginBottom: "0.75rem",
+              }}
+            >
+              {data.agents.map((agent) => (
+                <AgentCard key={agent.agentName} agent={agent} />
+              ))}
+            </div>
+            <Link
+              to="/super-admin/observability"
+              style={{ fontSize: "0.875rem", color: "var(--color-primary)" }}
+            >
+              View execution traces and token usage →
+            </Link>
+          </SectionCard>
         </>
       )}
+
+      <SectionCard title="Quick links">
+        <ul
+          style={{
+            margin: 0,
+            padding: 0,
+            listStyle: "none",
+            display: "flex",
+            gap: "1rem",
+            flexWrap: "wrap",
+            fontSize: "0.875rem",
+          }}
+        >
+          {[
+            ["/super-admin/observability", "AI Observability"],
+            ["/super-admin/jobs", "Scheduler and Jobs"],
+            ["/super-admin/audit-logs", "Audit Logs and Security"],
+            ["/super-admin/demo", "Demo Clock"],
+          ].map(([path, label]) => (
+            <li key={path}>
+              <Link to={path} style={{ color: "var(--color-primary)" }}>
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </SectionCard>
     </div>
   );
 }
