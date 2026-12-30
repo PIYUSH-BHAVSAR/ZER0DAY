@@ -168,10 +168,16 @@ export function createMockCitizenApi(): CitizenApi {
     async submitFeedback(token, payload) {
       const grant = feedbackTokens.get(token);
       const record = grant && cases.get(grant.id);
-      if (!grant || grant.used || !record || typeof payload.resolved !== "boolean")
+      if (
+        !grant ||
+        grant.used ||
+        !record ||
+        typeof payload.resolved !== "boolean"
+      )
         fail("INVALID_FEEDBACK_TOKEN");
       if (record.status !== "resolved") fail("FEEDBACK_NOT_ELIGIBLE");
-      if (!payload.resolved && !payload.comment?.trim()) fail("VALIDATION_ERROR");
+      if (!payload.resolved && !payload.comment?.trim())
+        fail("VALIDATION_ERROR");
       grant.used = true;
       const eventAt = new Date().toISOString();
       record.status = payload.resolved ? "resolved" : "in progress";
@@ -179,15 +185,20 @@ export function createMockCitizenApi(): CitizenApi {
         event_id: "feedback-" + crypto.randomUUID(),
         occurred_at: eventAt,
         status: payload.resolved ? "resolved" : "reopened",
-        note: payload.resolved ? "Feedback accepted (simulation)." : "Dispute received (simulation).",
+        note: payload.resolved
+          ? "Feedback accepted (simulation)."
+          : "Dispute received (simulation).",
       });
       if (!payload.resolved) {
         record.escalation_level = (record.escalation_level ?? 0) + 1;
-        record.department_updates = [...(record.department_updates ?? []), {
-          update_id: "feedback-update-" + crypto.randomUUID(),
-          occurred_at: eventAt,
-          text: "Dispute received for review (simulation).",
-        }];
+        record.department_updates = [
+          ...(record.department_updates ?? []),
+          {
+            update_id: "feedback-update-" + crypto.randomUUID(),
+            occurred_at: eventAt,
+            text: "Dispute received for review (simulation).",
+          },
+        ];
       }
       return { simulated: true, accepted: true };
     },
