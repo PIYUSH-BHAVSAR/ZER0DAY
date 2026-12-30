@@ -277,3 +277,41 @@ Mock mutations are simulated only; frontend SLA displays never compute deadlines
 - `npx eslint src tests` — exit 0.
 - `npx vitest run` — 6 test files, 42/42 tests passed (23 Phase 01 + 19 Phase 02).
 - `npx vite build` — production build succeeded.
+
+
+---
+
+## Phase 03 — Admin governance workspace (Shweta, feature/shweta)
+
+### Functionality and routes
+- **`/admin` — analytics dashboard:** metrics with scope/unit/denominator notes (total grievances, distinct incidents, open, pending, resolved, closed, reopened, human-review, escalated, predicted SLA risk, actual breaches, average valid resolution duration with unknown handling, SLA compliance with an explicit denominator note, resolution-reported-awaiting-confirmation kept separate from closed). Filters (date range, department, category, priority, grievance status, clear-all) drive metrics, tables and charts from one dataset. Visualizations are dependency-free accessible SVG bars with table alternatives: department workload/comparison (sortable), category distribution, status distribution, registration/closure trend, at-risk versus overdue, plus an advisory bottleneck panel with uncertainty notes. Cross-department case drill-down is explicitly unavailable pending a backend permission contract.
+- **`/admin/reviews` — central review management:** reason-coded queue (sensitive, identity-hiding, low confidence, uncertain classification/routing/duplicates, evidence review, transfer loop, silent citizen, reopened, missed SLA, senior intervention). Restricted items render redacted with no actions; unauthorized roles see no action buttons; consequential actions require explicit confirmation in a dialog; rejecting an AI proposal never rejects the grievance; refetch happens after successful decisions.
+- **`/admin/policies` — policy management:** active policy card (version, effective timestamp, checksum, category count); category master table with search and dynamic intake field definitions (schema-driven, so V2–V4 fields render without frontend changes); upload records file metadata only with a remove/replace action; a separate Validate action returns schema errors (missing fields, duplicate categories, invalid SLA values), unknown department/category references and warnings; failed validation preserves the active policy and cannot be applied; a valid validation yields an old→new change preview (added/removed/modified categories, department, SLA, priority, safety-rule, auto-resolution and field changes) plus backend-style impact counts (open grievances, incidents, work orders, reassignments, recalculated baseline deadlines, cases needing information or human review); an explicit apply dialog requires the preview reference, locks while pending and reports success/no-op/stale/partial reconciliation outcomes; after application the category master and dynamic fields reflect policy-v2 on refetch without a restart; history lists versions with actor, checksum, affected/reassignment/SLA-recalculation counts and reconciliation records preserving grievance IDs, original submission dates and deadline histories. Rollback is intentionally absent (no backend contract).
+- **`/admin/sla-config`:** category-level initial SLA plus supervisor and senior officer escalation durations with unit, effective timestamp, scope, policy version, actor and history; positive-number client validation with a shared ConfirmDialog; the effect on existing versus future cases is shown as pending the backend contract rather than assumed.
+- **`/admin/escalations`:** queue filter across predicted risk, actual breach, supervisor, senior officer, urgent silent citizen, reopened dispute and mandatory human intervention; records expose grievance/work-order references, department, previous→current ownership, escalation level, original submission date, baseline/previous/current deadlines, effective system time, reason, trigger reference and processed timestamp; duplicate triggers display the backend no-op replay note; senior-level breaches show the mandatory human-intervention state; no escalation is ever triggered from the frontend.
+- **`/admin/hotspots`:** map/table toggle with filters (category, department, locality, recurrence severity). The map is an accessible SVG broad-locality cluster grid using synthetic ward cells — no tile provider, no private coordinates, sensitive locations never plotted — and the table view is the always-available fallback carrying the full data. Hotspot detail distinguishes duplicate reports (10 complaints → 1 incident) from independent recurrences (a second incident 28 days after repair), lists historical incident dates, previous repairs, authorized grievance references, and renders the root-cause hypothesis, supporting evidence, uncertainty and an admin-approval-gated preventive recommendation labeled advisory.
+
+### Policy update workflow and mock file format
+Upload (metadata only) → separate Validate (`payloadKind` discriminator: `valid-v2`, `invalid-schema`, `unknown-department`; real mode sends the actual file to the backend) → change + impact preview → explicit Apply → refetched active policy, category master, dynamic fields and history with reconciliation. The mock importer format is a demonstration discriminator, not an assumed official V2–V4 format; the backend owns parsing and interpretation, and no uploaded content is executed in the frontend.
+
+### Simulated administrative actions (all labeled `[Simulated]`)
+Review decisions (permission-checked, backend-error scenario on REV-A5), policy application (stale/no-op handling), SLA configuration updates. Real adapters throw pending-contract errors naming each proposed endpoint and never fall back to mock data. Mock admin and department stores are isolated; real mode has a single backend source of truth.
+
+### GIS setup and attribution
+No map dependency was installed: Leaflet was deliberately skipped (React 19 compatibility risk, plus the lockfile is a coordinated shared file). `HotspotMap` renders an inline SVG cluster map with `role="img"` labels and a table fallback, so no tile provider, attribution obligation or paid API credential is involved. Swapping in Leaflet later only affects `HotspotMap`/`HotspotsPage`.
+
+### Mock scenarios
+A department comparison dataset; B workload/blocked bottleneck; C low-confidence review; D sensitive/identity-hiding redacted review; E valid v1→v2 policy; F invalid schema; G unknown department reference; H newly required `affected_households` field; I SLA 7→5 days and Drainage→Sanitation reassignment; J repeat-apply no-op; K stale-preview rejection; L supervisor escalation with new deadline; M senior breach requiring human intervention; N ten duplicate complaints grouped to one incident; O two independent post-repair recurrences; P tile-unavailable fallback; Q review mutation BACKEND_ERROR; R empty hotspot/analytics filter results.
+
+### Pending backend contracts
+`GET /api/admin/analytics`, `GET /api/admin/hotspots`, `GET /api/categories`, `GET /api/departments`, `POST /api/admin/policies/validate`, `POST /api/admin/policies/apply`, plus proposed: `GET /api/admin/reviews`, `POST /api/admin/reviews/{id}/decision`, `GET /api/admin/policies/active`, `GET /api/admin/policies/history`, `GET/PATCH /api/admin/sla-config`, `GET /api/admin/escalations`, `GET /api/admin/hotspots/{id}`. Only `GET /api/health` exists in the backend OpenAPI today.
+
+### Security limitations and known gaps
+Frontend permission checks are UX-only; restricted review content stays redacted in fixtures and UI; hotspot root causes are advisory hypotheses; SLA configuration effect on existing cases is pending; mock policy application mutates only the in-memory admin store and resets on reload; rollback is unsupported.
+
+### Phase 03 verification record
+- `npx tsc --noEmit` — exit 0.
+- `npx eslint src tests` — exit 0.
+- `npx vitest run` — 7 test files, 58/58 tests passed (42 Phase 01–02 preserved, 16 Phase 03 added), 0 failed.
+- `npx vite build` — production build succeeded.
+- Protected paths (`frontend/src/features/citizen`, department, super-admin, public features, backend, contracts, package.json, lockfile, configs) unchanged versus commit `633cf06`.
