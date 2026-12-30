@@ -1,43 +1,79 @@
+import React from "react";
 import { useParams } from "react-router-dom";
-import { mockWorkOrders } from "../fixtures/department.fixtures";
+import type { ActionResult, WorkOrderStatus } from "../api/contracts";
+import { departmentApi } from "../api/index";
+import {
+  useDepartmentDirectory,
+  useWorkOrderDetail,
+} from "../hooks/useDepartmentData";
 import { PageHeader } from "../../../shared/components/dashboard/common/PageHeader";
 import { SectionCard } from "../../../shared/components/dashboard/common/SectionCard";
 import { StatusBadge } from "../../../shared/components/dashboard/common/StatusBadge";
 import { PriorityBadge } from "../../../shared/components/dashboard/common/PriorityBadge";
 import { SLACountdown } from "../../../shared/components/dashboard/common/SLACountdown";
 import { EventTimeline } from "../../../shared/components/dashboard/common/EventTimeline";
-import { PlannedFeature } from "../../../shared/components/dashboard/common/PlannedFeature";
+import { LoadingState } from "../../../shared/components/dashboard/common/LoadingState";
+import { ErrorState } from "../../../shared/components/dashboard/common/ErrorState";
 import type { TimelineEvent } from "../../../shared/components/dashboard/common/EventTimeline";
+import { GrievanceSummary } from "../components/details/GrievanceSummary";
+import { AIDecisionPanel } from "../components/details/AIDecisionPanel";
+import { HistoricalRAGPanel } from "../components/details/HistoricalRAGPanel";
+import { MunicipalRAGPanel } from "../components/details/MunicipalRAGPanel";
+import { ResolutionPlan } from "../components/details/ResolutionPlan";
+import { DependencyPanel } from "../components/details/DependencyPanel";
+import { SLADetailsPanel } from "../components/details/SLADetailsPanel";
+import { IncidentPanel } from "../components/details/IncidentPanel";
+import { TransferHistory } from "../components/details/TransferHistory";
+import { WorkOrderActions } from "../components/actions/WorkOrderActions";
+import { TransferDialog } from "../components/actions/TransferDialog";
+import { ProgressUpdateDialog } from "../components/actions/ProgressUpdateDialog";
 
-const FIXTURE_EVENTS: TimelineEvent[] = [
-  {
-    id: "evt-1",
-    title: "Work Order Created",
-    actor: "System (AI Intake Agent)",
-    timestamp: "2026-12-01T05:30:00Z",
-    description: "Work order generated from grievance via AI classification.",
-  },
-  {
-    id: "evt-2",
-    title: "Assigned to Officer",
-    actor: "Admin System",
-    timestamp: "2026-12-01T07:00:00Z",
-    description: "Automatically assigned to department officer.",
-  },
-  {
-    id: "evt-3",
-    title: "Status Updated to In Progress",
-    actor: "Demo Officer",
-    timestamp: "2026-12-02T09:00:00Z",
-    description: "Officer began field inspection.",
-  },
-];
+const PROGRESS_OPTIONS: Record<string, WorkOrderStatus[]> = {
+  IN_PROGRESS: ["EVIDENCE_REVIEW", "COMPLETED"],
+  READY: ["IN_PROGRESS"],
+};
 
 export function WorkOrderDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const workOrder = mockWorkOrders.find((wo) => wo.id === id);
+  const { data, loading, error, refetch } = useWorkOrderDetail(id);
+  const departments = useDepartmentDirectory();
 
-  if (!workOrder) {
+  const [actionPending, setActionPending] = React.useState(false);
+  const [actionResult, setActionResult] = React.useState<ActionResult | null>(
+    null,
+  );
+  const [transferOpen, setTransferOpen] = React.useState(false);
+  const [transferResult, setTransferResult] =
+    React.useState<ActionResult | null>(null);
+  const [progressOpen, setProgressOpen] = React.useState(false);
+  const [progressResult, setProgressResult] =
+    React.useState<ActionResult | null>(null);
+
+  if (loading) {
+    return (
+      <div>
+        <PageHeader
+          title={`Work Order ${id ?? ""}`}
+          backPath="/department/work-orders"
+        />
+        <LoadingState />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div>
+        <PageHeader
+          title={`Work Order ${id ?? ""}`}
+          backPath="/department/work-orders"
+        />
+        <ErrorState message={error} onRetry={refetch} />
+      </div>
+    );
+  }
+
+  if (!data) {
     return (
       <div>
         <PageHeader
@@ -51,193 +87,183 @@ export function WorkOrderDetailPage() {
     );
   }
 
+  const wo = data.workOrder;
+
+  async function runAction(fn: () => Promise<ActionResult>): Promise<void> {
+    setActionPending(true);
+    setActionResult(null);
+    try {
+      const result = await fn();
+      setActionResult(result);
+      if (result.success) refetch();
+    } catch (err: unknown) {
+      setActionResult({
+        simulated: true,
+        success: false,
+        message:
+          err instanceof Error ? err.message : "Unexpected action failure",
+      });
+    } finally {
+      setActionPending(false);
+    }
+  }
+
+  const timelineEvents: TimelineEvent[] = data.activity.map((event) => ({
+    id: event.id,
+    title:
+      event.actorType === "AI_SYSTEM"
+        ? `${event.title} (AI_SYSTEM)`
+        : event.title,
+    actor:
+      event.actorName ??
+      (event.actorType === "AI_SYSTEM" ? "AI System" : "Human"),
+    timestamp: event.timestamp,
+    description: event.description,
+  }));
+
+  const progressOptions = PROGRESS_OPTIONS[wo.status] ?? [];
+
   return (
     <div>
       <PageHeader
-        title={`Work Order ${workOrder.id}`}
-        subtitle={workOrder.title}
+        title={`Work Order ${wo.id}`}
+        subtitle={wo.title}
         backPath="/department/work-orders"
       />
 
-      <SectionCard title="Work Order Details">
-        <dl
+      <SectionCard title="Status and allowed actions">
+        <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(14rem, 1fr))",
-            gap: "1rem",
+            display: "flex",
+            gap: "0.75rem",
+            flexWrap: "wrap",
+            alignItems: "center",
+            marginBottom: "1rem",
           }}
         >
-          <div>
-            <dt
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                color: "var(--color-text-secondary)",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              }}
-            >
-              ID
-            </dt>
-            <dd style={{ marginTop: "0.25rem", fontWeight: 600 }}>
-              {workOrder.id}
-            </dd>
-          </div>
-          <div>
-            <dt
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                color: "var(--color-text-secondary)",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              }}
-            >
-              Status
-            </dt>
-            <dd style={{ marginTop: "0.25rem" }}>
-              <StatusBadge type="work-order" status={workOrder.status} />
-            </dd>
-          </div>
-          <div>
-            <dt
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                color: "var(--color-text-secondary)",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              }}
-            >
-              Priority
-            </dt>
-            <dd style={{ marginTop: "0.25rem" }}>
-              <PriorityBadge priority={workOrder.priority} />
-            </dd>
-          </div>
-          <div>
-            <dt
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                color: "var(--color-text-secondary)",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              }}
-            >
-              Category
-            </dt>
-            <dd style={{ marginTop: "0.25rem" }}>{workOrder.category}</dd>
-          </div>
-          <div>
-            <dt
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                color: "var(--color-text-secondary)",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              }}
-            >
-              Department
-            </dt>
-            <dd style={{ marginTop: "0.25rem" }}>{workOrder.departmentName}</dd>
-          </div>
-          <div>
-            <dt
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                color: "var(--color-text-secondary)",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              }}
-            >
-              Broad Location
-            </dt>
-            <dd style={{ marginTop: "0.25rem" }}>
-              {workOrder.broadLocation ?? "—"}
-            </dd>
-          </div>
-          <div>
-            <dt
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                color: "var(--color-text-secondary)",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              }}
-            >
-              Owner
-            </dt>
-            <dd style={{ marginTop: "0.25rem" }}>
-              {workOrder.ownerName ?? "—"}
-            </dd>
-          </div>
-          <div>
-            <dt
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                color: "var(--color-text-secondary)",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              }}
-            >
-              Deadline
-            </dt>
-            <dd style={{ marginTop: "0.25rem" }}>
-              <SLACountdown
-                deadlineAt={workOrder.deadlineAt}
-                slaRisk={workOrder.slaRisk}
-              />
-            </dd>
-          </div>
-          {workOrder.incidentId && (
-            <div>
-              <dt
-                style={{
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  color: "var(--color-text-secondary)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.04em",
-                }}
-              >
-                Incident
-              </dt>
-              <dd style={{ marginTop: "0.25rem" }}>{workOrder.incidentId}</dd>
-            </div>
-          )}
-          {workOrder.dependencyIds.length > 0 && (
-            <div>
-              <dt
-                style={{
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  color: "var(--color-text-secondary)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.04em",
-                }}
-              >
-                Blocked By
-              </dt>
-              <dd style={{ marginTop: "0.25rem" }}>
-                {workOrder.dependencyIds.join(", ")}
-              </dd>
-            </div>
-          )}
-        </dl>
+          <StatusBadge type="work-order" status={wo.status} />
+          <PriorityBadge priority={wo.priority} />
+          <SLACountdown deadlineAt={wo.deadlineAt} slaRisk={wo.slaRisk} />
+        </div>
+        <WorkOrderActions
+          workOrder={wo}
+          pending={actionPending}
+          lastResult={actionResult}
+          onStart={() =>
+            void runAction(() => departmentApi.startWorkOrder(wo.id))
+          }
+          onProgress={() => {
+            setProgressResult(null);
+            setProgressOpen(true);
+          }}
+          onTransfer={() => {
+            setTransferResult(null);
+            setTransferOpen(true);
+          }}
+          onRequestReview={() =>
+            void runAction(() =>
+              departmentApi.requestHumanReview(
+                wo.id,
+                "Officer requested manual confirmation.",
+              ),
+            )
+          }
+        />
       </SectionCard>
 
-      <SectionCard title="Activity Timeline">
-        <EventTimeline events={FIXTURE_EVENTS} />
-      </SectionCard>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)",
+          gap: "1.5rem",
+          alignItems: "start",
+        }}
+      >
+        <div style={{ minWidth: 0 }}>
+          <SectionCard title="Grievance summary (authorized)">
+            <GrievanceSummary grievance={data.grievance} />
+          </SectionCard>
+          <SectionCard title="AI decision and policy gates">
+            <AIDecisionPanel decision={data.aiDecision} />
+          </SectionCard>
+          <SectionCard title="Historical case evidence (RAG)">
+            <HistoricalRAGPanel evidence={data.historicalEvidence} />
+          </SectionCard>
+          <SectionCard title="Municipal document evidence (RAG)">
+            <MunicipalRAGPanel citations={data.municipalEvidence} />
+          </SectionCard>
+          <SectionCard title="Resolution plan">
+            <ResolutionPlan steps={data.resolutionPlan} />
+          </SectionCard>
+          <SectionCard title="Activity timeline">
+            <EventTimeline events={timelineEvents} />
+          </SectionCard>
+        </div>
+        <div style={{ minWidth: 0 }}>
+          <SectionCard title="SLA and escalation">
+            <SLADetailsPanel sla={data.sla} />
+          </SectionCard>
+          <SectionCard title="Dependencies">
+            <DependencyPanel dependencies={data.dependencies} />
+          </SectionCard>
+          {data.incident && (
+            <SectionCard title="Incident grouping">
+              <IncidentPanel incident={data.incident} />
+            </SectionCard>
+          )}
+          <SectionCard title="Transfer history">
+            <TransferHistory transfers={data.transfers} />
+          </SectionCard>
+        </div>
+      </div>
 
-      <PlannedFeature
-        title="Kanban Board and Evidence Workflow"
-        phase="Phase 02"
+      <TransferDialog
+        open={transferOpen}
+        currentDepartment={wo.departmentName}
+        departments={departments.data ?? []}
+        pending={actionPending}
+        result={transferResult}
+        onSubmit={(destinationDepartmentId, reason, note) => {
+          void (async () => {
+            setActionPending(true);
+            const result = await departmentApi.transferWorkOrder(wo.id, {
+              destinationDepartmentId,
+              reason,
+              note,
+            });
+            setTransferResult(result);
+            setActionPending(false);
+            if (result.success) {
+              setTransferOpen(false);
+              refetch();
+            }
+          })();
+        }}
+        onCancel={() => setTransferOpen(false)}
+      />
+
+      <ProgressUpdateDialog
+        open={progressOpen}
+        currentStatus={wo.status}
+        allowedStatuses={progressOptions}
+        pending={actionPending}
+        result={progressResult}
+        onSubmit={(status, note) => {
+          void (async () => {
+            setActionPending(true);
+            const result = await departmentApi.updateWorkOrderProgress(wo.id, {
+              note,
+              status,
+            });
+            setProgressResult(result);
+            setActionPending(false);
+            if (result.success) {
+              setProgressOpen(false);
+              refetch();
+            }
+          })();
+        }}
+        onCancel={() => setProgressOpen(false)}
       />
     </div>
   );

@@ -250,3 +250,30 @@ Review fixes applied after the first semantic review:
 - Shweta-owned source files were formatted with Prettier.
 
 Known limitation: `npm run lint` runs `prettier --check src tests`, which still fails on pre-existing files owned by other developers (`src/features/citizen/routes.tsx`, `src/shared/components/Pending.tsx`, `src/shared/api/client.ts`) that were not formatted on `main` either. Those files were intentionally left untouched per ownership boundaries; formatting them is a cross-owner change requiring Arjan's or shared approval.
+
+
+---
+
+## Phase 02 — Department workspace (Shweta, feature/shweta)
+
+### Functionality
+- **Work Orders page** (`/department/work-orders`) is now an operational Kanban board with the five work-order columns (READY, BLOCKED, IN_PROGRESS, EVIDENCE_REVIEW, COMPLETED), a Kanban/table view toggle, and filters for search (ID/title), status, priority, category, assigned officer, SLA risk and overdue-only. Cards open `/department/work-orders/:id`. No drag-and-drop; all transitions remain governed by backend-supplied `allowedActions`.
+- **Work-order detail page** is a full operational workspace: grievance summary (authorized redaction, attachments metadata), AI decision panel (recommendation vs executed decision, confidence labeled "not guaranteed accuracy", policy rules, duplicate outcome), historical RAG panel (retrieval-similarity labeling, expandable `<details>` cards, explicit empty state), municipal RAG panel (synthetic citations, AI suggestion shown separately), resolution plan (per-step status distinguishing proposed/approved/dispatched/in-progress/completed/failed), dependency panel (prerequisites/dependents with blocking reasons and parallel tasks), SLA details panel (original submission date preserved, predicted risk separate from actual breach, previous deadlines, escalation history, backend effective time), incident panel (grouped complaints vs linked work orders), transfer history and an activity timeline distinguishing AI_SYSTEM from human actors.
+- **Simulated actions** (mock mode only, every result labeled `[Simulated]`): start work (with NOT_PERMITTED / BLOCKED-dependency / deterministic BACKEND_ERROR rejections), progress update (validated transitions + required note; completion never closes the grievance), transfer (validated destination/reason; seeded A → B → A loop rejection for WO-002), human-review request (queues an item; rejecting an AI recommendation never rejects the grievance). Evidence submission renders an explicit planned-for-Phase-04 state. Real-mode adapters throw pending-contract errors for every endpoint and never fall back to mock data.
+- **Department dashboard** adds evidence-review, grievance-count and incident-count metrics (kept separate from work-order counts) plus sections for urgent work, upcoming deadlines, recently assigned work, blocked dependencies and a pending-review link to the queue.
+- **Human Review Queue** (`/department/review`) lists reason-coded review items (low confidence, reopened dispute, restricted sensitive evidence, and mock-generated items) with permission-aware action buttons; restricted items and unauthorized roles see no action buttons.
+
+### Mock scenarios
+A WO-001 water leakage with RAG evidence + plan; B incident INC-001 grouping three grievances; C parallel water/electricity work with road restoration blocked on WO-001; D WO-003 predicted AT_RISK without breach; E WO-001 overdue with escalation history and updated deadline; F transfer-loop rejection (WO-002); G low-confidence review (WO-004); H reopened grievance (WO-005); I sensitive grievance with redacted content (WO-006); J missing RAG evidence and unknown metrics (WO-007); K simulated mutation failure (start WO-008); L empty filter results exercise empty states.
+
+### API contracts (frontend-side; pending Piyush)
+Proposed endpoints the real adapter awaits: `GET /api/department/work-orders`, `GET /api/work-orders/{id}`, `GET /api/grievances/{id}`, `GET /api/incidents/{id}`, `GET /api/grievances/history`, `PATCH /api/work-orders/{id}/status`, `POST /api/work-orders/{id}/transfer`, `GET /api/categories`, `GET /api/departments`, plus a proposed department review-queue endpoint. All throw explicit pending-contract errors in real mode.
+
+### Security limitations
+Mock mutations are simulated only; frontend SLA displays never compute deadlines or trigger escalations; sensitive grievance text/attachments stay undefined in fixtures and render a restriction notice; public/private data separation from Phase 01 is unchanged; review actions require an authorized role and remain backend-authorized in production.
+
+### Phase 02 verification record
+- `npx tsc --noEmit` — exit 0.
+- `npx eslint src tests` — exit 0.
+- `npx vitest run` — 6 test files, 42/42 tests passed (23 Phase 01 + 19 Phase 02).
+- `npx vite build` — production build succeeded.

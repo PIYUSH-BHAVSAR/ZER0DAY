@@ -5,6 +5,48 @@ export type Priority = "URGENT" | "HIGH" | "MEDIUM" | "LOW";
 
 export type SLARisk = "ON_TRACK" | "AT_RISK" | "OVERDUE";
 
+export type GrievanceStatus =
+  | "REGISTERED"
+  | "ASSIGNED"
+  | "HUMAN_REVIEW"
+  | "IN_PROGRESS"
+  | "EVIDENCE_REVIEW"
+  | "RESOLUTION_REPORTED"
+  | "AWAITING_CITIZEN_CONFIRMATION"
+  | "REOPENED"
+  | "ESCALATED"
+  | "CLOSED";
+
+export type EscalationLevel =
+  "OFFICER" | "SUPERVISOR" | "SENIOR_OFFICER" | "HUMAN_INTERVENTION_REQUIRED";
+
+export type PlanStepStatus =
+  | "PROPOSED"
+  | "APPROVED"
+  | "DISPATCHED"
+  | "IN_PROGRESS"
+  | "COMPLETED"
+  | "FAILED";
+
+export type WorkOrderAction =
+  | "START"
+  | "UPDATE_PROGRESS"
+  | "TRANSFER"
+  | "SUBMIT_EVIDENCE"
+  | "REQUEST_HUMAN_REVIEW"
+  | "VIEW_RELATED";
+
+export type ReviewReasonCode =
+  | "LOW_CONFIDENCE"
+  | "CATEGORY_UNCERTAIN"
+  | "ROUTING_UNCERTAIN"
+  | "DUPLICATE_UNCERTAIN"
+  | "DEPENDENCY_CONFLICT"
+  | "TRANSFER_LOOP"
+  | "EVIDENCE_REVIEW"
+  | "REOPENED_DISPUTE"
+  | "SLA_ESCALATION";
+
 export interface WorkOrderSummary {
   id: string;
   grievanceId?: string;
@@ -24,6 +66,197 @@ export interface WorkOrderSummary {
   allowedActions: string[];
 }
 
+export interface AttachmentMeta {
+  name: string;
+  mediaType: string;
+  stage?: "BEFORE" | "CITIZEN_VERIFICATION";
+  sizeKb?: number;
+}
+
+export interface GrievanceDetail {
+  grievanceId?: string;
+  workOrderId: string;
+  incidentId?: string;
+  /** Authorized, already-redacted complaint text. Undefined when restricted. */
+  originalDescription?: string;
+  translatedDescription?: string;
+  language?: string;
+  channel?: string;
+  submittedAt?: string;
+  category?: string;
+  subcategory?: string;
+  departmentName: string;
+  broadLocation?: string;
+  grievanceStatus?: GrievanceStatus;
+  assignedOfficer?: string;
+  attachments: AttachmentMeta[];
+  sensitive: boolean;
+  redactionNote?: string;
+}
+
+export interface AIDecision {
+  summary?: string;
+  detectedCategory?: string;
+  recommendedDepartment?: string;
+  recommendedPriority?: Priority;
+  sentimentSignal?: string;
+  /** Retrieval confidence 0–1. Undefined means unknown — never render 0. */
+  confidence?: number;
+  rationale?: string;
+  policyVersion?: string;
+  triggeredPolicyRules: string[];
+  sensitivityFlags: string[];
+  humanReviewRequired: boolean;
+  duplicateDetection?: {
+    outcome: "UNIQUE" | "DUPLICATE_OF_INCIDENT";
+    matchedIncidentId?: string;
+    note?: string;
+  };
+  decidedAt?: string;
+  /** False while this is still a recommendation, not an executed decision. */
+  accepted: boolean;
+}
+
+export interface HistoricalRAGEvidence {
+  caseRef: string;
+  category: string;
+  sanitizedSummary: string;
+  /** Retrieval similarity 0–1 — not a resolution probability. */
+  similarity: number;
+  previousDepartment?: string;
+  previousResolution?: string;
+  resolutionDays?: number;
+  outcome?: string;
+  sourceRef?: string;
+}
+
+export interface MunicipalRAGEvidence {
+  documentTitle: string;
+  documentVersion?: string;
+  sectionRef?: string;
+  excerpt: string;
+  retrievalScore?: number;
+  sourceLink?: string;
+  applicableRule?: string;
+  /** AI-generated suggestion — displayed separately from the document excerpt. */
+  suggestedResolution?: string;
+}
+
+export interface ResolutionPlanStep {
+  stepNumber: number;
+  actionTitle: string;
+  description: string;
+  departmentId: string;
+  departmentName: string;
+  dependencyStepNumbers: number[];
+  estimatedDurationDays?: number;
+  status: PlanStepStatus;
+  relatedWorkOrderId?: string;
+  requiresApproval?: boolean;
+}
+
+export interface WorkOrderDependency {
+  workOrderId: string;
+  direction: "PREREQUISITE" | "DEPENDENT";
+  title?: string;
+  departmentName?: string;
+  status?: WorkOrderStatus;
+  blockingReason?: string;
+  parallel?: boolean;
+}
+
+export interface EscalationEvent {
+  id: string;
+  level: EscalationLevel;
+  actor?: string;
+  reason?: string;
+  occurredAt?: string;
+  newDeadlineAt?: string;
+}
+
+export interface TransferEvent {
+  id: string;
+  fromDepartment: string;
+  toDepartment: string;
+  actor?: string;
+  reason?: string;
+  occurredAt?: string;
+  outcome: "COMPLETED" | "REJECTED";
+  rejectionCode?:
+    | "UNAUTHORIZED"
+    | "INVALID_DESTINATION"
+    | "MISSING_REASON"
+    | "TRANSFER_LOOP_DETECTED"
+    | "STALE_STATE";
+}
+
+export interface SLADetails {
+  /** Original grievance submission date — never overwritten. */
+  submittedAt?: string;
+  initialDeadlineAt?: string;
+  currentDeadlineAt?: string;
+  /** Backend/demo-clock effective time. */
+  effectiveNow?: string;
+  slaRisk?: SLARisk;
+  breached: boolean;
+  escalationLevel?: EscalationLevel;
+  assignedOfficer?: string;
+  previousDeadlines: {
+    deadlineAt: string;
+    changedAt?: string;
+    reason?: string;
+  }[];
+  escalationHistory: EscalationEvent[];
+}
+
+export interface IncidentSummary {
+  incidentId: string;
+  category: string;
+  sharedSummary?: string;
+  broadLocality?: string;
+  relatedGrievanceRefs: string[];
+  linkedWorkOrderIds: string[];
+  incidentStatus?: string;
+}
+
+export interface ActivityEvent {
+  id: string;
+  title: string;
+  actorType: "AI_SYSTEM" | "HUMAN";
+  actorName?: string;
+  timestamp: string;
+  description?: string;
+}
+
+export interface HumanReviewItem {
+  reviewId: string;
+  workOrderId?: string;
+  grievanceRef?: string;
+  reasonCode: ReviewReasonCode;
+  reason: string;
+  priority: Priority;
+  aiRecommendation?: string;
+  evidenceNote?: string;
+  requestedAt?: string;
+  assignedReviewer?: string;
+  allowedReviewActions: string[];
+  restricted?: boolean;
+}
+
+export interface WorkOrderDetail {
+  workOrder: WorkOrderSummary;
+  grievance: GrievanceDetail;
+  aiDecision: AIDecision;
+  historicalEvidence: HistoricalRAGEvidence[];
+  municipalEvidence: MunicipalRAGEvidence[];
+  resolutionPlan: ResolutionPlanStep[];
+  dependencies: WorkOrderDependency[];
+  sla: SLADetails;
+  transfers: TransferEvent[];
+  incident?: IncidentSummary;
+  activity: ActivityEvent[];
+}
+
 export interface DepartmentOverview {
   departmentId: string;
   departmentName: string;
@@ -35,6 +268,14 @@ export interface DepartmentOverview {
   completed: number;
   atRisk: number;
   overdue: number;
+  evidenceReview: number;
+  grievanceCount: number;
+  incidentCount: number;
+  urgentWorkOrders: WorkOrderSummary[];
+  upcomingDeadlines: WorkOrderSummary[];
+  recentlyAssigned: WorkOrderSummary[];
+  blockedWorkOrders: WorkOrderSummary[];
+  pendingReviewCount: number;
   recentWorkOrders: WorkOrderSummary[];
 }
 
@@ -42,6 +283,10 @@ export interface WorkOrderFilters {
   status?: WorkOrderStatus;
   priority?: Priority;
   search?: string;
+  category?: string;
+  officer?: string;
+  slaRisk?: SLARisk;
+  overdueOnly?: boolean;
   page?: number;
   pageSize?: number;
 }
@@ -59,9 +304,47 @@ export interface ApiError {
   correlationId?: string;
 }
 
+export interface ActionResult {
+  /** True whenever the outcome was produced by the mock adapter. */
+  simulated: boolean;
+  success: boolean;
+  message: string;
+  correlationId?: string;
+  errorCode?: string;
+}
+
+export interface TransferRequest {
+  destinationDepartmentId: string;
+  reason: string;
+  note?: string;
+}
+
+export interface ProgressUpdateRequest {
+  note: string;
+  status: WorkOrderStatus;
+}
+
+export interface DepartmentDirectoryItem {
+  departmentId: string;
+  departmentName: string;
+}
+
 export interface DepartmentApi {
   getDepartmentOverview(): Promise<DepartmentOverview>;
   getWorkOrders(
     filters?: WorkOrderFilters,
   ): Promise<PaginatedResponse<WorkOrderSummary>>;
+  getWorkOrderDetail(id: string): Promise<WorkOrderDetail>;
+  getDepartments(): Promise<DepartmentDirectoryItem[]>;
+  getHumanReviewQueue(): Promise<HumanReviewItem[]>;
+  startWorkOrder(id: string): Promise<ActionResult>;
+  updateWorkOrderProgress(
+    id: string,
+    request: ProgressUpdateRequest,
+  ): Promise<ActionResult>;
+  transferWorkOrder(
+    id: string,
+    request: TransferRequest,
+  ): Promise<ActionResult>;
+  requestHumanReview(id: string, reason: string): Promise<ActionResult>;
 }
