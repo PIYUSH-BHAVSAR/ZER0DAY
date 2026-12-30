@@ -1,11 +1,16 @@
 import React from "react";
-import { publicApi } from "../api/index";
-import type { PublicIssue } from "../api/contracts";
+import type { PublicIssueFilters } from "../api/contracts";
+import { usePublicIssues } from "../hooks/usePublicData";
 import { FilterBar } from "../../../shared/components/dashboard/common/FilterBar";
 import { DataTable } from "../../../shared/components/dashboard/common/DataTable";
+import { DemoModeBanner } from "../../../shared/components/dashboard/common/DemoModeBanner";
+import { ErrorState } from "../../../shared/components/dashboard/common/ErrorState";
 import type { FilterField } from "../../../shared/components/dashboard/common/FilterBar";
+import type { PublicIssue } from "../api/contracts";
+import { useTranslation } from "../utils/i18n";
 
 const FILTER_CONFIG: FilterField[] = [
+  { key: "search", label: "Search", type: "search" },
   {
     key: "category",
     label: "Category",
@@ -18,8 +23,19 @@ const FILTER_CONFIG: FilterField[] = [
     ],
   },
   {
+    key: "departmentName",
+    label: "Department",
+    type: "select",
+    options: [
+      { value: "Water Supply", label: "Water Supply" },
+      { value: "Roads", label: "Roads" },
+      { value: "Electricity", label: "Electricity" },
+      { value: "Sanitation", label: "Sanitation" },
+    ],
+  },
+  {
     key: "broadArea",
-    label: "Area",
+    label: "Broad Area",
     type: "select",
     options: [
       { value: "North Nanded", label: "North Nanded" },
@@ -42,8 +58,9 @@ const FILTER_CONFIG: FilterField[] = [
 ];
 
 const COLUMNS = [
+  { key: "id", header: "Public Ref" },
   { key: "category", header: "Category" },
-  { key: "broadArea", header: "Area" },
+  { key: "broadArea", header: "Broad Area" },
   { key: "status", header: "Status" },
   { key: "reportedMonth", header: "Month Reported" },
   { key: "departmentName", header: "Department" },
@@ -53,40 +70,29 @@ const COLUMNS = [
     render: (item: PublicIssue) =>
       item.resolutionDays !== undefined ? String(item.resolutionDays) : "—",
   },
+  {
+    key: "relatedComplaintCount",
+    header: "Related Complaints",
+    render: (item: PublicIssue) =>
+      item.relatedComplaintCount !== undefined
+        ? String(item.relatedComplaintCount)
+        : "—",
+  },
 ];
 
 export function PublicIssuesPage() {
-  const [data, setData] = React.useState<PublicIssue[]>([]);
-  const [loading, setLoading] = React.useState(true);
-  const [error, setError] = React.useState<string | null>(null);
-  const [filters, setFilters] = React.useState<Record<string, string>>({});
-
-  React.useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    setError(null);
-
-    publicApi
-      .getPublicIssues(filters)
-      .then((res) => {
-        if (!cancelled) {
-          setData(res.items);
-          setLoading(false);
-        }
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Failed to load issues",
-          );
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [filters]);
+  const { t } = useTranslation();
+  const [rawFilters, setRawFilters] = React.useState<Record<string, string>>(
+    {},
+  );
+  const filters: PublicIssueFilters = {
+    search: rawFilters.search || undefined,
+    category: rawFilters.category || undefined,
+    departmentName: rawFilters.departmentName || undefined,
+    broadArea: rawFilters.broadArea || undefined,
+    status: rawFilters.status as PublicIssueFilters["status"],
+  };
+  const { data, loading, error, refetch } = usePublicIssues(filters);
 
   return (
     <div
@@ -105,21 +111,37 @@ export function PublicIssuesPage() {
       <p
         style={{ color: "var(--color-text-secondary)", marginBottom: "1.5rem" }}
       >
-        Anonymised civic issues — no personal information is shown.
+        Anonymised civic issues — no personal information is shown. Issue
+        references cannot be used for private complaint tracking.
       </p>
+      <DemoModeBanner />
+      {error && <ErrorState message={error} onRetry={refetch} />}
       <FilterBar
         config={FILTER_CONFIG}
-        values={filters}
-        onChange={(key, value) => setFilters((f) => ({ ...f, [key]: value }))}
-        onClear={() => setFilters({})}
+        values={rawFilters}
+        onChange={(key, value) =>
+          setRawFilters((f) => ({ ...f, [key]: value }))
+        }
+        onClear={() => setRawFilters({})}
       />
       <DataTable<PublicIssue>
         columns={COLUMNS}
-        data={data}
+        data={data?.items ?? []}
         loading={loading}
-        error={error}
-        emptyMessage="No issues match your filters."
+        error={null}
+        emptyMessage={t("empty.issues")}
       />
+      {data && (
+        <p
+          style={{
+            marginTop: "0.75rem",
+            fontSize: "0.75rem",
+            color: "var(--color-text-secondary)",
+          }}
+        >
+          Showing {data.items.length} of {data.total} public issues.
+        </p>
+      )}
     </div>
   );
 }

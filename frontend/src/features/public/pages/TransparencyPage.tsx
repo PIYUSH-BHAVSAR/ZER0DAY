@@ -1,58 +1,24 @@
-import React from "react";
-import { publicApi } from "../api/index";
-import type { PublicIssue, PublicStatistics } from "../api/contracts";
 import { DemoModeBanner } from "../../../shared/components/dashboard/common/DemoModeBanner";
-import { MetricCard } from "../../../shared/components/dashboard/common/MetricCard";
-import { DataTable } from "../../../shared/components/dashboard/common/DataTable";
-
-const COLUMNS = [
-  { key: "category", header: "Category" },
-  {
-    key: "subcategory",
-    header: "Subcategory",
-    render: (item: PublicIssue) => item.subcategory ?? "—",
-  },
-  { key: "broadArea", header: "Area" },
-  { key: "status", header: "Status" },
-  { key: "reportedMonth", header: "Month Reported" },
-  { key: "departmentName", header: "Department" },
-  {
-    key: "resolutionDays",
-    header: "Resolution Days",
-    render: (item: PublicIssue) =>
-      item.resolutionDays !== undefined ? String(item.resolutionDays) : "—",
-  },
-];
+import { LoadingState } from "../../../shared/components/dashboard/common/LoadingState";
+import { ErrorState } from "../../../shared/components/dashboard/common/ErrorState";
+import { SectionCard } from "../../../shared/components/dashboard/common/SectionCard";
+import {
+  usePublicStats,
+  usePublicDepartmentPerformance,
+  usePublicTrends,
+  usePublicHotspots,
+} from "../hooks/usePublicData";
+import { PublicMetrics } from "../components/transparency/PublicMetrics";
+import { DepartmentPerformance } from "../components/transparency/DepartmentPerformance";
+import { ResolutionTrends } from "../components/transparency/ResolutionTrends";
+import { PublicHotspotMap } from "../components/transparency/PublicHotspotMap";
+import { EmptyState } from "../../../shared/components/dashboard/common/EmptyState";
 
 export function TransparencyPage() {
-  const [stats, setStats] = React.useState<PublicStatistics | null>(null);
-  const [issues, setIssues] = React.useState<PublicIssue[]>([]);
-  const [loading, setLoading] = React.useState(true);
-  const [error, setError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-
-    Promise.all([publicApi.getPublicStatistics(), publicApi.getPublicIssues()])
-      .then(([s, p]) => {
-        if (!cancelled) {
-          setStats(s);
-          setIssues(p.items);
-          setLoading(false);
-        }
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load data");
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const stats = usePublicStats();
+  const deptPerf = usePublicDepartmentPerformance();
+  const trends = usePublicTrends();
+  const hotspots = usePublicHotspots();
 
   return (
     <div
@@ -66,69 +32,57 @@ export function TransparencyPage() {
           marginBottom: "0.5rem",
         }}
       >
-        Transparency Dashboard
+        Public Transparency Dashboard
       </h1>
       <p style={{ color: "var(--color-text-secondary)", marginBottom: "1rem" }}>
-        Anonymised, aggregated civic issue data for public accountability.
+        Anonymised, aggregate civic issue data for public accountability. No
+        private citizen information is included.
       </p>
       <DemoModeBanner />
 
-      {error && (
-        <div
-          role="alert"
-          style={{
-            color: "var(--color-danger)",
-            padding: "1rem 0",
-            fontSize: "0.875rem",
-          }}
-        >
-          {error}
-        </div>
-      )}
+      <SectionCard title="Aggregate statistics">
+        {stats.error ? (
+          <ErrorState message={stats.error} onRetry={stats.refetch} />
+        ) : (
+          <PublicMetrics stats={stats.data} loading={stats.loading} />
+        )}
+      </SectionCard>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))",
-          gap: "1rem",
-          margin: "1.5rem 0",
-        }}
-      >
-        <MetricCard
-          label="Total Resolved"
-          value={stats?.totalResolved}
-          loading={loading}
-        />
-        <MetricCard
-          label="Avg Resolution"
-          value={stats?.avgResolutionDays}
-          unit="days"
-          loading={loading}
-        />
-        <MetricCard
-          label="Departments"
-          value={stats?.departmentCount}
-          loading={loading}
-        />
-      </div>
+      <SectionCard title="Department performance">
+        {deptPerf.loading ? (
+          <LoadingState />
+        ) : deptPerf.error ? (
+          <ErrorState message={deptPerf.error} onRetry={deptPerf.refetch} />
+        ) : deptPerf.data && deptPerf.data.length > 0 ? (
+          <DepartmentPerformance rows={deptPerf.data} />
+        ) : (
+          <EmptyState message="No department data available." />
+        )}
+      </SectionCard>
 
-      <h2
-        style={{
-          fontSize: "1rem",
-          fontWeight: 600,
-          color: "var(--color-text-primary)",
-          margin: "1.5rem 0 0.75rem",
-        }}
-      >
-        Public Issues
-      </h2>
-      <DataTable<PublicIssue>
-        columns={COLUMNS}
-        data={issues}
-        loading={loading}
-        error={error}
-        emptyMessage="No public issues available."
-      />
+      <SectionCard title="Registration and resolution trends">
+        {trends.loading ? (
+          <LoadingState />
+        ) : trends.error ? (
+          <ErrorState message={trends.error} onRetry={trends.refetch} />
+        ) : trends.data && trends.data.length > 0 ? (
+          <ResolutionTrends points={trends.data} />
+        ) : (
+          <EmptyState message="No trend data available." />
+        )}
+      </SectionCard>
+
+      <SectionCard title="Broad-area issue clusters (schematic)">
+        {hotspots.loading ? (
+          <LoadingState />
+        ) : hotspots.error ? (
+          <ErrorState message={hotspots.error} onRetry={hotspots.refetch} />
+        ) : hotspots.data && hotspots.data.length > 0 ? (
+          <PublicHotspotMap hotspots={hotspots.data} />
+        ) : (
+          <EmptyState message="No hotspot data available." />
+        )}
+      </SectionCard>
     </div>
   );
 }

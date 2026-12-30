@@ -412,3 +412,35 @@ Department SLA countdowns and admin escalation queues remain isolated mock store
 - `npx vitest run` — 9 test files, **125/125 passed** (91 prior phases preserved + 34 new Phase 05), 0 failed.
 - `npx vite build` — success (chunk-size advisory is a performance note, not an error).
 - Protected paths vs `9979d61` — 0 diff lines on citizen, department, admin, public, shared components, backend, contracts, package.json, lockfile and configs.
+
+
+---
+
+## Phase 06 — Public website and transparency dashboard (Shweta, feature/shweta)
+
+### Functionality and routes
+- **`/`** — full landing page: dark-navy hero ("Your concerns. Our collective responsibility.") with File Grievance, Track Grievance, Explore Transparency CTAs → `/citizen` and `/transparency`; How It Works (5 steps); Platform Features (8 citizen-friendly capabilities); Communication Channels (web AVAILABLE → `/citizen`, voice DEMONSTRATION_ONLY, WhatsApp DEMONSTRATION_ONLY, IVR NOT_CONFIGURED — no fake phone numbers); AI and Human Oversight section; FAQ (9 questions reflecting prototype reality); responsive header with mobile hamburger drawer and EN/हि/म language selector; full footer with privacy statement, quick links and prototype disclaimer.
+- **`/transparency`** — full transparency dashboard: `PublicMetrics` (total public grievances ≠ distinct incidents ≠ work orders; open/inProgress/resolved/closed as distinct states; avg resolution days; SLA compliance with denominator or "—"; reporting period; last updated; synthetic data notice); `DepartmentPerformance` table (resolved ≠ closed labeled explicitly; "—" for unknown metrics); `ResolutionTrends` SVG bar chart (registered/resolved/closed per period) with table alternative; `PublicHotspotMap` SVG schematic ward grid (no Leaflet, no exact coordinates, sensitive locations excluded, duplicate reports ≠ recurrences) with accessible list fallback.
+- **`/public/issues`** — enhanced directory: search + category + department + broadArea + status filters; `sortBy` parameter; pagination; loading/empty/error/retry states; `relatedComplaintCount` aggregate (never individual grievance refs); clear disclaimer that public refs cannot be used for private tracking.
+
+### Multilingual support
+Local i18n: `useTranslation()` hook + `PublicI18nProvider` (localStorage key `hackfusion-lang`); English, Hindi (हिन्दी), Marathi (मराठी) dictionaries covering nav, CTAs, landing, status labels, filters, FAQ, loading/error; English fallback for missing keys; does not modify Arjan's translation files. Language stored in `localStorage["hackfusion-lang"]`.
+
+### Public privacy
+Explicit field allowlist at the TypeScript type level (prohibited fields absent from `PublicIssue` type). `sanitizePublicIssue()` defensive utility strips prohibited fields before render. Prohibited list extended to: `grievanceRef`, `incidentRef`, `workOrderRef`, `privateTrackingId`, `citizenId`, `citizenName`, `phone`, `email`, `exactLat`, `exactLng`, `evidenceUrl`, `officerNote`, `agentTrace`, `rawDescription`, `addressLine`. Privacy regression test verifies that a contaminated payload is fully sanitized before it reaches the DOM.
+
+### Channel configuration limitations
+Web app is the only AVAILABLE channel. Voice reporting is DEMONSTRATION_ONLY (Sarvam AI mock). WhatsApp is DEMONSTRATION_ONLY (no real messages). IVR is NOT_CONFIGURED. No fake phone numbers or WhatsApp links are present anywhere on the public site.
+
+### New dependencies
+None — SVG schematic map, same approach as Phase 03 and Phase 05.
+
+### Pending backend contracts
+`GET /api/public/grievances`, `GET /api/public/stats` (Phase 01 stubs), plus proposed: `GET /api/public/departments`, `/api/public/trends`, `/api/public/hotspots`, `/api/public/channels`. Real adapters throw pending-contract errors.
+
+### Phase 06 verification record
+- `npx tsc --noEmit` — exit 0.
+- `npx eslint src tests` — exit 0.
+- `npx vitest run` — 10 test files, **149/149 passed** (125 prior + 24 new Phase 06), 0 failed.
+- `npx vite build` — success.
+- Protected paths vs `3c5be19` — 0 diff lines on citizen, department, admin, super-admin features, shared components, backend, contracts, package.json, lockfile and configs.
