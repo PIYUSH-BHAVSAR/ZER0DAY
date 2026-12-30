@@ -118,7 +118,9 @@ it("recovers a draft, checks review and returns one simulated case per submissio
   expect(
     await api.submitEvidence(receipt.grievance_id, { attachment_id: "demo" }),
   ).toEqual(ack);
-  expect(await api.submitFeedback("demo", { resolved: false })).toEqual(ack);
+  await expect(
+    api.submitFeedback("demo", { resolved: false }),
+  ).rejects.toMatchObject({ code: "INVALID_FEEDBACK_TOKEN" });
   expect(fetch).not.toHaveBeenCalled();
 });
 
