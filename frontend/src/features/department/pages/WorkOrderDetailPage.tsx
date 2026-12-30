@@ -79,7 +79,9 @@ export function WorkOrderDetailPage() {
             >
               ID
             </dt>
-            <dd style={{ marginTop: "0.25rem", fontWeight: 600 }}>{workOrder.id}</dd>
+            <dd style={{ marginTop: "0.25rem", fontWeight: 600 }}>
+              {workOrder.id}
+            </dd>
           </div>
           <div>
             <dt
@@ -153,7 +155,9 @@ export function WorkOrderDetailPage() {
             >
               Broad Location
             </dt>
-            <dd style={{ marginTop: "0.25rem" }}>{workOrder.broadLocation ?? "—"}</dd>
+            <dd style={{ marginTop: "0.25rem" }}>
+              {workOrder.broadLocation ?? "—"}
+            </dd>
           </div>
           <div>
             <dt
@@ -167,7 +171,9 @@ export function WorkOrderDetailPage() {
             >
               Owner
             </dt>
-            <dd style={{ marginTop: "0.25rem" }}>{workOrder.ownerName ?? "—"}</dd>
+            <dd style={{ marginTop: "0.25rem" }}>
+              {workOrder.ownerName ?? "—"}
+            </dd>
           </div>
           <div>
             <dt

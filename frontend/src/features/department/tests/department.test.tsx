@@ -27,12 +27,15 @@ test("all 10 fixture work orders have valid status and priority", () => {
 });
 
 test("mockDepartmentOverview counts are consistent", () => {
-  const { ready, inProgress, blocked, completed, total } = mockDepartmentOverview;
+  const { ready, inProgress, blocked, completed, total } =
+    mockDepartmentOverview;
   expect(ready + inProgress + blocked + completed).toBeLessThanOrEqual(total);
 });
 
 test("MetricCard renders em dash when value is undefined", () => {
-  const html = renderToStaticMarkup(<MetricCard label="Test" value={undefined} />);
+  const html = renderToStaticMarkup(
+    <MetricCard label="Test" value={undefined} />,
+  );
   expect(html).toContain("\u2014");
 });
 

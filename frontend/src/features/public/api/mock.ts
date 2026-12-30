@@ -4,7 +4,10 @@ import type {
   PublicStatistics,
   PaginatedResponse,
 } from "./contracts";
-import { mockPublicIssues, mockPublicStatistics } from "../fixtures/public.fixtures";
+import {
+  mockPublicIssues,
+  mockPublicStatistics,
+} from "../fixtures/public.fixtures";
 
 const delay = (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));

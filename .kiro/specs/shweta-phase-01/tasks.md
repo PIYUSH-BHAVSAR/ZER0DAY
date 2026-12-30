@@ -220,3 +220,18 @@ The following are explicitly deferred to Phase 02:
 - Mobile-responsive sidebar
 - Push notifications
 - Offline support
+
+
+---
+
+## Post-review fixes (second iteration)
+
+- [x] **T-64** Remove dead `role` prop from `DashboardLayout` and all route call sites (department, admin, super-admin).
+- [x] **T-65** Strengthen citizen route test to assert the exact rendered string `Awaiting implementation.`.
+- [x] **T-66** Strengthen Super Admin `StatusBadge` test to assert visible label text per status variant.
+- [x] **T-67** Confirm `frontend/package-lock.json` matches `main` exactly in the committed state (no lockfile change included).
+- [x] **T-68** Prettier-format all Shweta-owned/new files; leave other owners' unformatted pre-existing files untouched.
+- [x] **T-69** Re-run verification: `tsc --noEmit` exit 0, `eslint src tests` exit 0, `vitest run` 23/23 passing, `vite build` success.
+- [x] **T-70** Append Phase 01 verification record to `docs/dashboards.md`.
+
+Note: the review-fix edits are present in the working tree and verified; they have not been committed (no commit/push/merge without explicit request).

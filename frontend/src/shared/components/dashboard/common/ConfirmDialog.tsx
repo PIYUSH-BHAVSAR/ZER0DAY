@@ -82,7 +82,13 @@ export function ConfirmDialog({
         >
           {message}
         </p>
-        <div style={{ display: "flex", gap: "0.75rem", justifyContent: "flex-end" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "0.75rem",
+            justifyContent: "flex-end",
+          }}
+        >
           <button
             onClick={onCancel}
             style={{

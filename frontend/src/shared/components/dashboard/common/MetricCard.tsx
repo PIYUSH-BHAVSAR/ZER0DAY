@@ -6,7 +6,13 @@ interface MetricCardProps {
   description?: string;
 }
 
-export function MetricCard({ label, value, unit, loading, description }: MetricCardProps) {
+export function MetricCard({
+  label,
+  value,
+  unit,
+  loading,
+  description,
+}: MetricCardProps) {
   const displayValue =
     value === undefined || value === null ? "\u2014" : String(value);
 

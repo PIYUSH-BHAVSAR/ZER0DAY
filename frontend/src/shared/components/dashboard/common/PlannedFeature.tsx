@@ -16,7 +16,13 @@ export function PlannedFeature({ title, phase }: PlannedFeatureProps) {
         color: "var(--color-text-secondary)",
       }}
     >
-      <p style={{ fontWeight: 600, fontSize: "1rem", color: "var(--color-text-primary)" }}>
+      <p
+        style={{
+          fontWeight: 600,
+          fontSize: "1rem",
+          color: "var(--color-text-primary)",
+        }}
+      >
         {title}
       </p>
       <p style={{ marginTop: "0.5rem", fontSize: "0.875rem" }}>

@@ -17,7 +17,12 @@ interface FilterBarProps {
   onClear: () => void;
 }
 
-export function FilterBar({ config, values, onChange, onClear }: FilterBarProps) {
+export function FilterBar({
+  config,
+  values,
+  onChange,
+  onClear,
+}: FilterBarProps) {
   return (
     <div
       style={{
@@ -33,7 +38,10 @@ export function FilterBar({ config, values, onChange, onClear }: FilterBarProps)
       }}
     >
       {config.map((field) => (
-        <div key={field.key} style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
+        <div
+          key={field.key}
+          style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}
+        >
           <label
             htmlFor={`filter-${field.key}`}
             style={{
@@ -71,7 +79,9 @@ export function FilterBar({ config, values, onChange, onClear }: FilterBarProps)
               type={field.type === "dateRange" ? "date" : "search"}
               value={values[field.key] ?? ""}
               onChange={(e) => onChange(field.key, e.target.value)}
-              placeholder={field.type === "search" ? `Search ${field.label}…` : undefined}
+              placeholder={
+                field.type === "search" ? `Search ${field.label}…` : undefined
+              }
               style={{
                 padding: "0.375rem 0.5rem",
                 border: "1px solid var(--color-border)",

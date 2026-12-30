@@ -8,7 +8,7 @@ import { DemoClockPage } from "./pages/DemoClockPage";
 export const superadminRoutes = [
   {
     path: "/super-admin",
-    element: <DashboardLayout role="SUPER_ADMIN" section="super-admin" />,
+    element: <DashboardLayout section="super-admin" />,
     children: [
       { index: true, element: <SuperAdminDashboard /> },
       { path: "observability", element: <ObservabilityPage /> },

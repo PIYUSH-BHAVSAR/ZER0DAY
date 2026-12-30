@@ -1,6 +1,5 @@
 import { Outlet } from "react-router-dom";
 import { useCurrentRole } from "../../../auth/DevRoleContext";
-import type { DevRole } from "../../../auth/DevRoleContext";
 import { DashboardSidebar } from "./DashboardSidebar";
 import { DashboardHeader } from "./DashboardHeader";
 import { DemoModeBanner } from "../common/DemoModeBanner";
@@ -9,7 +8,6 @@ import type { NavItem } from "./DashboardSidebar";
 type DashboardSection = "department" | "admin" | "super-admin";
 
 interface DashboardLayoutProps {
-  role: DevRole;
   section: DashboardSection;
 }
 
@@ -60,7 +58,14 @@ export function DashboardLayout({ section }: DashboardLayoutProps) {
       <DashboardSidebar role={role} navItems={navItems} />
 
       {/* Main area */}
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
+      <div
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          minWidth: 0,
+        }}
+      >
         <DemoModeBanner />
         <DashboardHeader title={title} role={role} />
         <main

@@ -50,8 +50,10 @@ export function WorkOrdersPage() {
     setError(null);
 
     const apiFilters: WorkOrderFilters = {};
-    if (filters.status) apiFilters.status = filters.status as WorkOrderFilters["status"];
-    if (filters.priority) apiFilters.priority = filters.priority as WorkOrderFilters["priority"];
+    if (filters.status)
+      apiFilters.status = filters.status as WorkOrderFilters["status"];
+    if (filters.priority)
+      apiFilters.priority = filters.priority as WorkOrderFilters["priority"];
 
     departmentApi
       .getWorkOrders(apiFilters)
@@ -63,7 +65,9 @@ export function WorkOrdersPage() {
       })
       .catch((err: unknown) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load work orders");
+          setError(
+            err instanceof Error ? err.message : "Failed to load work orders",
+          );
           setLoading(false);
         }
       });
@@ -85,7 +89,9 @@ export function WorkOrdersPage() {
     {
       key: "priority",
       header: "Priority",
-      render: (item: WorkOrderSummary) => <PriorityBadge priority={item.priority} />,
+      render: (item: WorkOrderSummary) => (
+        <PriorityBadge priority={item.priority} />
+      ),
     },
     {
       key: "status",
@@ -110,7 +116,10 @@ export function WorkOrdersPage() {
 
   return (
     <div>
-      <PageHeader title="Work Orders" subtitle="All assigned work orders for your department" />
+      <PageHeader
+        title="Work Orders"
+        subtitle="All assigned work orders for your department"
+      />
       <FilterBar
         config={FILTER_CONFIG}
         values={filters}

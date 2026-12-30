@@ -7,7 +7,7 @@ import { DepartmentReviewPage } from "./pages/DepartmentReviewPage";
 export const departmentRoutes = [
   {
     path: "/department",
-    element: <DashboardLayout role="DEPARTMENT_OFFICER" section="department" />,
+    element: <DashboardLayout section="department" />,
     children: [
       { index: true, element: <DepartmentDashboard /> },
       { path: "work-orders", element: <WorkOrdersPage /> },

@@ -1,7 +1,4 @@
-import type {
-  WorkOrderSummary,
-  DepartmentOverview,
-} from "../api/contracts";
+import type { WorkOrderSummary, DepartmentOverview } from "../api/contracts";
 
 export const mockWorkOrders: WorkOrderSummary[] = [
   {

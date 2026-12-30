@@ -3,7 +3,11 @@ import { DemoModeBanner } from "../../../shared/components/dashboard/common/Demo
 import { PageHeader } from "../../../shared/components/dashboard/common/PageHeader";
 import { ErrorState } from "../../../shared/components/dashboard/common/ErrorState";
 import { LoadingState } from "../../../shared/components/dashboard/common/LoadingState";
-import type { ComponentHealth, AgentMetrics, ComponentStatus } from "../api/contracts";
+import type {
+  ComponentHealth,
+  AgentMetrics,
+  ComponentStatus,
+} from "../api/contracts";
 
 const STATUS_STYLES: Record<ComponentStatus, { bg: string; color: string }> = {
   HEALTHY: { bg: "#DCFCE7", color: "#166534" },
@@ -120,9 +124,13 @@ function AgentCard({ agent }: { agent: AgentMetrics }) {
           {agent.invocations}
         </span>
         <span>Successful:</span>
-        <span style={{ fontWeight: 600, color: "#16A34A" }}>{agent.successful}</span>
+        <span style={{ fontWeight: 600, color: "#16A34A" }}>
+          {agent.successful}
+        </span>
         <span>Failed:</span>
-        <span style={{ fontWeight: 600, color: "#DC2626" }}>{agent.failed}</span>
+        <span style={{ fontWeight: 600, color: "#DC2626" }}>
+          {agent.failed}
+        </span>
         <span>Success rate:</span>
         <span style={{ fontWeight: 600, color: "var(--color-text-primary)" }}>
           {successRate}%
@@ -130,7 +138,9 @@ function AgentCard({ agent }: { agent: AgentMetrics }) {
         {agent.avgLatencyMs !== undefined && (
           <>
             <span>Avg latency:</span>
-            <span style={{ fontWeight: 600, color: "var(--color-text-primary)" }}>
+            <span
+              style={{ fontWeight: 600, color: "var(--color-text-primary)" }}
+            >
               {agent.avgLatencyMs} ms
             </span>
           </>

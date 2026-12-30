@@ -55,7 +55,9 @@ export function DepartmentDashboard() {
     <div>
       <PageHeader
         title="Department Dashboard"
-        subtitle={data ? `${data.departmentName} — ${data.officerName}` : "Department"}
+        subtitle={
+          data ? `${data.departmentName} — ${data.officerName}` : "Department"
+        }
       />
       <DemoModeBanner />
 
@@ -73,9 +75,17 @@ export function DepartmentDashboard() {
       >
         <MetricCard label="Total" value={data?.total} loading={loading} />
         <MetricCard label="Ready" value={data?.ready} loading={loading} />
-        <MetricCard label="In Progress" value={data?.inProgress} loading={loading} />
+        <MetricCard
+          label="In Progress"
+          value={data?.inProgress}
+          loading={loading}
+        />
         <MetricCard label="Blocked" value={data?.blocked} loading={loading} />
-        <MetricCard label="Completed" value={data?.completed} loading={loading} />
+        <MetricCard
+          label="Completed"
+          value={data?.completed}
+          loading={loading}
+        />
         <MetricCard label="At Risk" value={data?.atRisk} loading={loading} />
         <MetricCard label="Overdue" value={data?.overdue} loading={loading} />
       </div>

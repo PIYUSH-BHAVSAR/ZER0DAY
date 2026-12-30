@@ -56,7 +56,9 @@ export function PublicLayout({ children }: PublicLayoutProps) {
               end
               style={({ isActive }) => ({
                 fontSize: "0.9375rem",
-                color: isActive ? "var(--color-primary)" : "var(--color-text-secondary)",
+                color: isActive
+                  ? "var(--color-primary)"
+                  : "var(--color-text-secondary)",
                 textDecoration: "none",
                 fontWeight: isActive ? 600 : 400,
               })}
@@ -67,7 +69,9 @@ export function PublicLayout({ children }: PublicLayoutProps) {
               to="/transparency"
               style={({ isActive }) => ({
                 fontSize: "0.9375rem",
-                color: isActive ? "var(--color-primary)" : "var(--color-text-secondary)",
+                color: isActive
+                  ? "var(--color-primary)"
+                  : "var(--color-text-secondary)",
                 textDecoration: "none",
                 fontWeight: isActive ? 600 : 400,
               })}
@@ -78,7 +82,9 @@ export function PublicLayout({ children }: PublicLayoutProps) {
               to="/public/issues"
               style={({ isActive }) => ({
                 fontSize: "0.9375rem",
-                color: isActive ? "var(--color-primary)" : "var(--color-text-secondary)",
+                color: isActive
+                  ? "var(--color-primary)"
+                  : "var(--color-text-secondary)",
                 textDecoration: "none",
                 fontWeight: isActive ? 600 : 400,
               })}

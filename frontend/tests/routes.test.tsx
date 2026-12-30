@@ -46,12 +46,14 @@ test("/admin renders admin dashboard", () => {
 
 test("/super-admin renders super admin dashboard", () => {
   const html = render("/super-admin");
-  expect(html.toLowerCase()).toMatch(/system health|super.?admin|observability/);
+  expect(html.toLowerCase()).toMatch(
+    /system health|super.?admin|observability/,
+  );
 });
 
 test("/citizen renders awaiting implementation", () => {
   const html = render("/citizen");
-  expect(html).toContain("Awaiting implementation");
+  expect(html).toContain("Awaiting implementation.");
 });
 
 test("/nonexistent-xyz renders 404 page", () => {

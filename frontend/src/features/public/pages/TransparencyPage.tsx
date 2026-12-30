@@ -7,7 +7,11 @@ import { DataTable } from "../../../shared/components/dashboard/common/DataTable
 
 const COLUMNS = [
   { key: "category", header: "Category" },
-  { key: "subcategory", header: "Subcategory", render: (item: PublicIssue) => item.subcategory ?? "—" },
+  {
+    key: "subcategory",
+    header: "Subcategory",
+    render: (item: PublicIssue) => item.subcategory ?? "—",
+  },
   { key: "broadArea", header: "Area" },
   { key: "status", header: "Status" },
   { key: "reportedMonth", header: "Month Reported" },
@@ -51,7 +55,9 @@ export function TransparencyPage() {
   }, []);
 
   return (
-    <div style={{ maxWidth: "72rem", margin: "0 auto", padding: "2rem 1.5rem" }}>
+    <div
+      style={{ maxWidth: "72rem", margin: "0 auto", padding: "2rem 1.5rem" }}
+    >
       <h1
         style={{
           fontSize: "1.75rem",
@@ -70,7 +76,11 @@ export function TransparencyPage() {
       {error && (
         <div
           role="alert"
-          style={{ color: "var(--color-danger)", padding: "1rem 0", fontSize: "0.875rem" }}
+          style={{
+            color: "var(--color-danger)",
+            padding: "1rem 0",
+            fontSize: "0.875rem",
+          }}
         >
           {error}
         </div>

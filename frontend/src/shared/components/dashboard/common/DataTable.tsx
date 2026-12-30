@@ -21,7 +21,14 @@ export interface DataTableProps<T> {
 export function DataTable<T extends object>(
   props: DataTableProps<T>,
 ): React.ReactElement | null {
-  const { columns, data, loading, error, emptyMessage = "No items found.", onRowClick } = props;
+  const {
+    columns,
+    data,
+    loading,
+    error,
+    emptyMessage = "No items found.",
+    onRowClick,
+  } = props;
 
   if (loading) return <LoadingState />;
   if (error) return <ErrorState message={error} />;

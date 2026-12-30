@@ -99,7 +99,9 @@ export function MobileNav({ navItems }: MobileNavProps) {
                       display: "block",
                       padding: "0.75rem 1.25rem",
                       color: isActive ? "#FFFFFF" : "#94A3B8",
-                      background: isActive ? "rgba(255,255,255,0.1)" : "transparent",
+                      background: isActive
+                        ? "rgba(255,255,255,0.1)"
+                        : "transparent",
                       textDecoration: "none",
                       fontSize: "0.9375rem",
                       fontWeight: isActive ? 600 : 400,

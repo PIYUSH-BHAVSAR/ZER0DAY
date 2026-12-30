@@ -9,7 +9,7 @@ import { SLAConfigPage } from "./pages/SLAConfigPage";
 export const adminRoutes = [
   {
     path: "/admin",
-    element: <DashboardLayout role="ADMIN" section="admin" />,
+    element: <DashboardLayout section="admin" />,
     children: [
       { index: true, element: <AdminDashboard /> },
       { path: "reviews", element: <ReviewsPage /> },

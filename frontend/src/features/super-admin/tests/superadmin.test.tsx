@@ -12,20 +12,19 @@ test("mockSystemHealth has correct component statuses", () => {
 });
 
 test("StatusBadge renders all work-order status variants", () => {
-  const statuses = [
-    "READY",
-    "BLOCKED",
-    "IN_PROGRESS",
-    "EVIDENCE_REVIEW",
-    "COMPLETED",
+  const statusLabels: Array<[string, string]> = [
+    ["READY", "READY"],
+    ["BLOCKED", "BLOCKED"],
+    ["IN_PROGRESS", "IN PROGRESS"],
+    ["EVIDENCE_REVIEW", "EVIDENCE REVIEW"],
+    ["COMPLETED", "COMPLETED"],
   ];
-  for (const status of statuses) {
+  for (const [status, expectedLabel] of statusLabels) {
     const html = renderToStaticMarkup(
       <StatusBadge type="work-order" status={status} />,
     );
-    expect(html.toLowerCase()).not.toBe("");
-    // Must render a visible label — status text appears in badge
-    expect(html.length).toBeGreaterThan(0);
+    // Must contain the visible label text — not just a colored dot
+    expect(html).toContain(expectedLabel);
   }
 });
 

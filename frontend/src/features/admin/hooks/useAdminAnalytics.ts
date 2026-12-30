@@ -33,7 +33,9 @@ export function useAdminAnalytics(): UseAdminAnalyticsResult {
       .catch((err: unknown) => {
         if (!cancelled) {
           setError(
-            err instanceof Error ? err.message : "Failed to load admin analytics",
+            err instanceof Error
+              ? err.message
+              : "Failed to load admin analytics",
           );
           setLoading(false);
         }

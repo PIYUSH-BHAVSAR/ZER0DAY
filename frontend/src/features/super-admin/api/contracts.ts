@@ -1,9 +1,5 @@
 export type ComponentStatus =
-  | "HEALTHY"
-  | "DEGRADED"
-  | "UNAVAILABLE"
-  | "UNKNOWN"
-  | "MOCK";
+  "HEALTHY" | "DEGRADED" | "UNAVAILABLE" | "UNKNOWN" | "MOCK";
 
 export interface ComponentHealth {
   name: string;

@@ -76,7 +76,9 @@ export function PublicIssuesPage() {
       })
       .catch((err: unknown) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load issues");
+          setError(
+            err instanceof Error ? err.message : "Failed to load issues",
+          );
           setLoading(false);
         }
       });
@@ -87,7 +89,9 @@ export function PublicIssuesPage() {
   }, [filters]);
 
   return (
-    <div style={{ maxWidth: "72rem", margin: "0 auto", padding: "2rem 1.5rem" }}>
+    <div
+      style={{ maxWidth: "72rem", margin: "0 auto", padding: "2rem 1.5rem" }}
+    >
       <h1
         style={{
           fontSize: "1.75rem",
@@ -98,7 +102,9 @@ export function PublicIssuesPage() {
       >
         Public Issues
       </h1>
-      <p style={{ color: "var(--color-text-secondary)", marginBottom: "1.5rem" }}>
+      <p
+        style={{ color: "var(--color-text-secondary)", marginBottom: "1.5rem" }}
+      >
         Anonymised civic issues — no personal information is shown.
       </p>
       <FilterBar

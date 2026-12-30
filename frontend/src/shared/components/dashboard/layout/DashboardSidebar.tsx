@@ -83,14 +83,14 @@ export function DashboardSidebar({ navItems, onClose }: DashboardSidebarProps) {
                 textDecoration: "none",
                 fontSize: "0.875rem",
                 fontWeight: isActive ? 600 : 400,
-                borderLeft: isActive ? "3px solid var(--color-primary)" : "3px solid transparent",
+                borderLeft: isActive
+                  ? "3px solid var(--color-primary)"
+                  : "3px solid transparent",
                 transition: "background 0.1s, color 0.1s",
               })}
               aria-current={undefined}
             >
-              {collapsed
-                ? item.label.charAt(0).toUpperCase()
-                : item.label}
+              {collapsed ? item.label.charAt(0).toUpperCase() : item.label}
             </NavLink>
           </li>
         ))}

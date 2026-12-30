@@ -4,7 +4,11 @@ interface ErrorStateProps {
   onRetry?: () => void;
 }
 
-export function ErrorState({ message, correlationId, onRetry }: ErrorStateProps) {
+export function ErrorState({
+  message,
+  correlationId,
+  onRetry,
+}: ErrorStateProps) {
   return (
     <div
       role="alert"

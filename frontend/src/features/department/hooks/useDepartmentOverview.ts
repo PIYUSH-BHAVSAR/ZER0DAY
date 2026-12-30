@@ -33,7 +33,9 @@ export function useDepartmentOverview(): UseDepartmentOverviewResult {
       .catch((err: unknown) => {
         if (!cancelled) {
           const msg =
-            err instanceof Error ? err.message : "Failed to load department overview";
+            err instanceof Error
+              ? err.message
+              : "Failed to load department overview";
           setError(msg);
           setLoading(false);
         }

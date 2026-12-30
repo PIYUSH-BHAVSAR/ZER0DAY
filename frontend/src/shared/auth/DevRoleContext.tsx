@@ -1,10 +1,6 @@
 import React from "react";
 
-export type DevRole =
-  | "PUBLIC"
-  | "DEPARTMENT_OFFICER"
-  | "ADMIN"
-  | "SUPER_ADMIN";
+export type DevRole = "PUBLIC" | "DEPARTMENT_OFFICER" | "ADMIN" | "SUPER_ADMIN";
 
 interface DevRoleContextValue {
   role: DevRole;
@@ -31,8 +27,7 @@ const ALL_ROLES: DevRole[] = [
 
 export function DevRoleProvider({ children }: DevRoleProviderProps) {
   const isDevMode =
-    !import.meta.env.PROD &&
-    import.meta.env.VITE_DASHBOARD_API_MODE !== "real";
+    !import.meta.env.PROD && import.meta.env.VITE_DASHBOARD_API_MODE !== "real";
 
   const [role, setRole] = React.useState<DevRole>("DEPARTMENT_OFFICER");
 

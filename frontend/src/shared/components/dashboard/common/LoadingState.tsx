@@ -3,7 +3,11 @@ export function LoadingState() {
     <div
       role="status"
       aria-label="Loading"
-      style={{ padding: "2rem", textAlign: "center", color: "var(--color-text-secondary)" }}
+      style={{
+        padding: "2rem",
+        textAlign: "center",
+        color: "var(--color-text-secondary)",
+      }}
     >
       <div
         style={{

@@ -1,9 +1,5 @@
 export type WorkOrderStatus =
-  | "READY"
-  | "BLOCKED"
-  | "IN_PROGRESS"
-  | "EVIDENCE_REVIEW"
-  | "COMPLETED";
+  "READY" | "BLOCKED" | "IN_PROGRESS" | "EVIDENCE_REVIEW" | "COMPLETED";
 
 export type Priority = "URGENT" | "HIGH" | "MEDIUM" | "LOW";
 
@@ -65,5 +61,7 @@ export interface ApiError {
 
 export interface DepartmentApi {
   getDepartmentOverview(): Promise<DepartmentOverview>;
-  getWorkOrders(filters?: WorkOrderFilters): Promise<PaginatedResponse<WorkOrderSummary>>;
+  getWorkOrders(
+    filters?: WorkOrderFilters,
+  ): Promise<PaginatedResponse<WorkOrderSummary>>;
 }

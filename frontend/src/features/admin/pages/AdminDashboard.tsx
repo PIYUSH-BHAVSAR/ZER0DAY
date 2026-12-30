@@ -24,7 +24,10 @@ export function AdminDashboard() {
 
   return (
     <div>
-      <PageHeader title="Admin Dashboard" subtitle="Grievance system analytics overview" />
+      <PageHeader
+        title="Admin Dashboard"
+        subtitle="Grievance system analytics overview"
+      />
       <DemoModeBanner />
 
       {error && <ErrorState message={error} onRetry={refetch} />}
@@ -38,12 +41,28 @@ export function AdminDashboard() {
           marginTop: "1rem",
         }}
       >
-        <MetricCard label="Total Grievances" value={data?.totalGrievances} loading={loading} />
-        <MetricCard label="Distinct Incidents" value={data?.distinctIncidents} loading={loading} />
+        <MetricCard
+          label="Total Grievances"
+          value={data?.totalGrievances}
+          loading={loading}
+        />
+        <MetricCard
+          label="Distinct Incidents"
+          value={data?.distinctIncidents}
+          loading={loading}
+        />
         <MetricCard label="Open" value={data?.open} loading={loading} />
         <MetricCard label="Closed" value={data?.closed} loading={loading} />
-        <MetricCard label="Human Review" value={data?.humanReview} loading={loading} />
-        <MetricCard label="Escalated" value={data?.escalated} loading={loading} />
+        <MetricCard
+          label="Human Review"
+          value={data?.humanReview}
+          loading={loading}
+        />
+        <MetricCard
+          label="Escalated"
+          value={data?.escalated}
+          loading={loading}
+        />
         <MetricCard label="At Risk" value={data?.atRisk} loading={loading} />
         <MetricCard label="Overdue" value={data?.overdue} loading={loading} />
       </div>

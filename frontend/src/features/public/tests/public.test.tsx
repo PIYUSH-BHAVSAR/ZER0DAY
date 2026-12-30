@@ -27,7 +27,9 @@ test("no PublicIssue fixture contains prohibited PII fields", () => {
 });
 
 test("PublicStatistics.dataScope contains synthetic or demo", () => {
-  expect(mockPublicStatistics.dataScope.toLowerCase()).toMatch(/synthetic|demo/);
+  expect(mockPublicStatistics.dataScope.toLowerCase()).toMatch(
+    /synthetic|demo/,
+  );
 });
 
 test("TransparencyPage renders with Transparency text", async () => {

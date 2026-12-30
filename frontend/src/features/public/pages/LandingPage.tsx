@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 
 export function LandingPage() {
   return (
-    <div style={{ maxWidth: "72rem", margin: "0 auto", padding: "2rem 1.5rem" }}>
+    <div
+      style={{ maxWidth: "72rem", margin: "0 auto", padding: "2rem 1.5rem" }}
+    >
       {/* Hero */}
       <section
         style={{
@@ -45,7 +47,14 @@ export function LandingPage() {
           ⚠ This is a hackathon prototype using synthetic demonstration data.
           Not an official government service.
         </div>
-        <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "0.75rem",
+            justifyContent: "center",
+            flexWrap: "wrap",
+          }}
+        >
           <Link
             to="/citizen"
             style={{
@@ -121,7 +130,13 @@ export function LandingPage() {
             }}
           >
             <h3 style={{ fontWeight: 700, marginBottom: "0.5rem" }}>Web App</h3>
-            <p style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)", marginBottom: "0.75rem" }}>
+            <p
+              style={{
+                fontSize: "0.875rem",
+                color: "var(--color-text-secondary)",
+                marginBottom: "0.75rem",
+              }}
+            >
               File and track complaints via the online portal.
             </p>
             <Link
@@ -144,8 +159,15 @@ export function LandingPage() {
               padding: "1.25rem",
             }}
           >
-            <h3 style={{ fontWeight: 700, marginBottom: "0.5rem" }}>Phone (IVR)</h3>
-            <p style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)" }}>
+            <h3 style={{ fontWeight: 700, marginBottom: "0.5rem" }}>
+              Phone (IVR)
+            </h3>
+            <p
+              style={{
+                fontSize: "0.875rem",
+                color: "var(--color-text-secondary)",
+              }}
+            >
               Service not configured — simulated only.
             </p>
           </div>
@@ -157,8 +179,15 @@ export function LandingPage() {
               padding: "1.25rem",
             }}
           >
-            <h3 style={{ fontWeight: 700, marginBottom: "0.5rem" }}>WhatsApp</h3>
-            <p style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)" }}>
+            <h3 style={{ fontWeight: 700, marginBottom: "0.5rem" }}>
+              WhatsApp
+            </h3>
+            <p
+              style={{
+                fontSize: "0.875rem",
+                color: "var(--color-text-secondary)",
+              }}
+            >
               Service not configured — simulated only.
             </p>
           </div>
@@ -188,11 +217,31 @@ export function LandingPage() {
           }}
         >
           {[
-            { n: 1, title: "Intake", desc: "Your complaint is received via web, phone, or WhatsApp." },
-            { n: 2, title: "AI Classification", desc: "The AI agent categorises the issue and assigns it to the right department." },
-            { n: 3, title: "Policy Check", desc: "Automated policy rules determine priority and SLA deadlines." },
-            { n: 4, title: "Department Work", desc: "The assigned department officer resolves the issue on the ground." },
-            { n: 5, title: "Citizen Confirmation", desc: "You confirm resolution — or reopen if the issue is not resolved." },
+            {
+              n: 1,
+              title: "Intake",
+              desc: "Your complaint is received via web, phone, or WhatsApp.",
+            },
+            {
+              n: 2,
+              title: "AI Classification",
+              desc: "The AI agent categorises the issue and assigns it to the right department.",
+            },
+            {
+              n: 3,
+              title: "Policy Check",
+              desc: "Automated policy rules determine priority and SLA deadlines.",
+            },
+            {
+              n: 4,
+              title: "Department Work",
+              desc: "The assigned department officer resolves the issue on the ground.",
+            },
+            {
+              n: 5,
+              title: "Citizen Confirmation",
+              desc: "You confirm resolution — or reopen if the issue is not resolved.",
+            },
           ].map(({ n, title, desc }) => (
             <li
               key={n}
@@ -221,8 +270,17 @@ export function LandingPage() {
               >
                 {n}
               </div>
-              <h3 style={{ fontWeight: 700, marginBottom: "0.25rem" }}>{title}</h3>
-              <p style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)" }}>{desc}</p>
+              <h3 style={{ fontWeight: 700, marginBottom: "0.25rem" }}>
+                {title}
+              </h3>
+              <p
+                style={{
+                  fontSize: "0.875rem",
+                  color: "var(--color-text-secondary)",
+                }}
+              >
+                {desc}
+              </p>
             </li>
           ))}
         </ol>
@@ -249,11 +307,12 @@ export function LandingPage() {
           AI and Human Oversight
         </h2>
         <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.6 }}>
-          The AI agents in this system make recommendations — they classify complaints,
-          suggest priorities, and propose resolutions. Human officers review and approve
-          all decisions for sensitive cases. No complaint is closed without either citizen
-          confirmation or a human review override. The system is designed to assist
-          government staff, not replace their judgment.
+          The AI agents in this system make recommendations — they classify
+          complaints, suggest priorities, and propose resolutions. Human
+          officers review and approve all decisions for sensitive cases. No
+          complaint is closed without either citizen confirmation or a human
+          review override. The system is designed to assist government staff,
+          not replace their judgment.
         </p>
       </section>
     </div>
