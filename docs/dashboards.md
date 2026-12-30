@@ -315,3 +315,58 @@ Frontend permission checks are UX-only; restricted review content stays redacted
 - `npx vitest run` — 7 test files, 58/58 tests passed (42 Phase 01–02 preserved, 16 Phase 03 added), 0 failed.
 - `npx vite build` — production build succeeded.
 - Protected paths (`frontend/src/features/citizen`, department, super-admin, public features, backend, contracts, package.json, lockfile, configs) unchanged versus commit `633cf06`.
+
+
+---
+
+## Phase 04 — Officer evidence capture and verification (Shweta, feature/shweta)
+
+### Functionality
+The Phase 02 "planned for Phase 04" evidence placeholder on `/department/work-orders/:id` is replaced with a live `EvidenceWorkspace` section. The `WorkOrderActions` SUBMIT_EVIDENCE chip now points to the workspace rather than a planned-feature note.
+
+**Evidence workspace** (`EvidenceWorkspace`) shows backend-provided requirements, before/after/citizen records, latest Verification Agent assessment, additional-evidence requests, evidence history and resolution eligibility. Officer stages are BEFORE/AFTER only — CITIZEN_VERIFICATION is read-only when returned by the backend.
+
+**Camera capture** (`CameraCapture`, `useCamera`): starts only after an explicit button press; requests `getUserMedia({ video: { facingMode: 'environment' }, audio: false })`; all MediaStream tracks are stopped on close, capture, error, permission denial or unmount; never auto-starts. Maps `NotAllowedError`, `NotFoundError`, `NotReadableError`, `SecurityError` to human-readable messages with a file-upload alternative. Requires HTTPS or localhost.
+
+**File upload** (`EvidenceFileUpload`): provisional demonstration limits JPEG/PNG/WebP ≤ 10 MB (labeled as provisional; backend validates independently). Original capture time for uploaded files stays Unknown unless reliably supplied by the backend — `file.lastModified` is not used as capture time.
+
+**Location consent** (`LocationCapture`, `useEvidenceLocation`): one-shot `getCurrentPosition` only after an explicit user action; permission rationale shown; denial never fabricates coordinates; no continuous tracking. Synthetic mock fixture coordinates are explicitly marked `source: "SYNTHETIC_MOCK"` and labeled in the UI.
+
+**Timestamps** are kept distinct: device capture time (CAMERA only), GPS capture time, file selection time (upload), server receipt time (from backend). The `describeCaptureTimestamp` utility separates camera vs upload contexts.
+
+**Submission** (`EvidenceCaptureDialog`): explicit preview and confirmation before uploading; pending lock prevents duplicate clicks; indeterminate progress (not fake 100%); success carries server receipt timestamp; validation/authorization/backend failure states; retry via dialog reopen. Object URLs are revoked on replace/cancel/unmount.
+
+**Before/after comparison** (`BeforeAfterComparison`): side-by-side grid, responsive stack, version selector for multiple submissions, missing-state handling. Earlier evidence is never replaced.
+
+**Verification assessment** (`VerificationAssessmentPanel`, `EvidenceCheckResults`): state labeled advisory and simulated; SUPPORTED ≠ proof of repair; suspicious signals ≠ confirmed fraud; check results (exact reuse PASSED/WARNING/FAILED, perceptual similarity with score, location distance/accuracy, timestamp consistency, visual repair) each carry a text label; unknown checks render UNKNOWN; no hidden model reasoning exposed.
+
+**Evidence history** (`EvidenceHistory`): reuses `EventTimeline`; AI_SYSTEM events distinguished from human actions; all prior records preserved.
+
+**Human evidence review** (`EvidenceReviewDialog`): permission-checked actions (ACCEPT_ASSESSMENT, REQUEST_ADDITIONAL_EVIDENCE, REFER_HUMAN_REVIEW, REJECT_INSUFFICIENT_EVIDENCE); reason required for rejection/additional-evidence; pending lock; refetch on success; rejecting evidence never rejects the grievance; self-approval rejected with NOT_PERMITTED.
+
+**Resolution reporting** (`ReportResolutionDialog`): gated by backend eligibility (dependencies, human approvals, evidence state); explicit confirmation with summary required; reporting returns AWAITING_CITIZEN_CONFIRMATION and does not close the grievance; citizen confirmation remains Arjan's backend-owned flow.
+
+### Camera and GPS browser requirements
+Camera: HTTPS or localhost, `getUserMedia` support, explicit permission. GPS: `navigator.geolocation` support, explicit one-shot permission. Both degrade gracefully to upload/no-location alternatives on permission denial or unsupported contexts.
+
+### Supported provisional upload formats
+JPEG, PNG, WebP ≤ 10 MB. These are demonstration limits — the real backend contract has not yet been confirmed and the backend independently validates uploaded bytes.
+
+### Mock verification scenarios (A–R)
+A WO-001 valid supported before/after + multiple history (R); B WO-001 exact-reuse simulated by fixture (WO-003 with FAILED exact check); C WO-003 perceptual/crop similarity WARNING; D WO-003 location mismatch FAILED (4200m); E WO-004 GPS permission denied in fixture metadata; F WO-004 unknown upload capture time; G WO-003 timestamp order WARNING; H WO-004 unclear evidence needing human review; I WO-004 additional-evidence request outstanding; J payload kind `invalid-format` → VALIDATION_ERROR; K payload kind `backend-failure` → BACKEND_ERROR; L WO-004 self-approval NOT_PERMITTED; M WO-007 supported evidence with outstanding dependency blocking reporting; N WO-005 resolution reported, AWAITING_CITIZEN_CONFIRMATION; O WO-002 citizen before record read-only + reuse permitted; P WO-006 informational with no physical evidence requirement; Q WO-002 expired/unavailable preview; R WO-001 two after submissions, both preserved.
+
+### Private evidence handling
+Evidence preview URLs use `demo://evidence/...` references (never public storage); expired previews render an explicit "unavailable" state. No image bytes, exact GPS or private URLs are stored in localStorage. Object URLs are revoked. Synthetic fixture coordinates are marked `SYNTHETIC_MOCK` in both the data and the rendered UI.
+
+### Pending backend contracts
+`POST /api/grievances/{id}/evidence`, `GET /api/work-orders/{id}/evidence`, `GET /api/evidence/{id}`, `GET /api/evidence/{id}/verification`, `POST /api/evidence/{id}/review`, `POST /api/work-orders/{id}/report-resolution`. All throw pending-contract errors in real mode.
+
+### Manual hardware testing
+Not performed in this Kiro session (no physical device or browser with camera/GPS access available in the sandbox). Camera capture and GPS consent hooks are correct web-API implementations but were only tested via unit mocks. Recommend manual browser testing on HTTPS or localhost before demo.
+
+### Phase 04 verification record
+- `npx tsc --noEmit` — exit 0.
+- `npx eslint src tests` — exit 0.
+- `npx vitest run` — 8 test files, 91/91 tests passed (58 prior phases preserved + 33 new Phase 04 tests), 0 failed.
+- `npx vite build` — success (chunk-size warning is a performance advisory only, not an error).
+- Protected paths unchanged vs commit `c93696d` — 0 diff lines on citizen, admin, super-admin, public features, backend, contracts, shared components, package.json, lockfile and configs.

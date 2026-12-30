@@ -107,13 +107,13 @@ export function WorkOrderActions({
           <span
             style={{
               padding: "0.5rem 0.875rem",
-              border: "1px dashed var(--color-border)",
+              border: "1px solid var(--color-border)",
               borderRadius: "0.375rem",
               fontSize: "0.875rem",
               color: "var(--color-text-secondary)",
             }}
           >
-            Evidence submission — planned for Phase 04
+            Evidence submission — scroll to the evidence workspace below
           </span>
         )}
         {allowed.length === 0 && (

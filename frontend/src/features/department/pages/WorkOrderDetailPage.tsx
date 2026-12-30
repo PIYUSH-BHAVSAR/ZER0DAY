@@ -27,6 +27,7 @@ import { TransferHistory } from "../components/details/TransferHistory";
 import { WorkOrderActions } from "../components/actions/WorkOrderActions";
 import { TransferDialog } from "../components/actions/TransferDialog";
 import { ProgressUpdateDialog } from "../components/actions/ProgressUpdateDialog";
+import { EvidenceWorkspace } from "../components/evidence/EvidenceWorkspace";
 
 const PROGRESS_OPTIONS: Record<string, WorkOrderStatus[]> = {
   IN_PROGRESS: ["EVIDENCE_REVIEW", "COMPLETED"],
@@ -216,6 +217,13 @@ export function WorkOrderDetailPage() {
           </SectionCard>
         </div>
       </div>
+
+      <SectionCard title="Evidence and verification workspace">
+        <EvidenceWorkspace
+          workOrderId={wo.id}
+          allowedActions={wo.allowedActions}
+        />
+      </SectionCard>
 
       <TransferDialog
         open={transferOpen}

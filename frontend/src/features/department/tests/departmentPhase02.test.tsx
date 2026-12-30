@@ -269,7 +269,7 @@ test("work order actions render only permitted actions", () => {
       lastResult={null}
     />,
   );
-  expect(evidenceHtml).toContain("planned for Phase 04");
+  expect(evidenceHtml).toContain("evidence workspace below");
 });
 
 test("human review card hides actions for restricted items and unauthorized roles", () => {

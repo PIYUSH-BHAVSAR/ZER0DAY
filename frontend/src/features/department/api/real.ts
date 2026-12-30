@@ -42,4 +42,24 @@ export const realAdapter: DepartmentApi = {
   async requestHumanReview() {
     throw pending("POST /api/work-orders/{id}/request-review (proposed)");
   },
+
+  async getEvidenceWorkspace() {
+    throw pending("GET /api/work-orders/{id}/evidence (proposed)");
+  },
+
+  async submitEvidence() {
+    throw pending("POST /api/grievances/{id}/evidence");
+  },
+
+  async submitEvidenceReview() {
+    throw pending("POST /api/evidence/{id}/review (proposed)");
+  },
+
+  async requestAdditionalEvidence() {
+    throw pending("POST /api/evidence/{id}/review (proposed)");
+  },
+
+  async reportResolution() {
+    throw pending("POST /api/work-orders/{id}/report-resolution (proposed)");
+  },
 };
