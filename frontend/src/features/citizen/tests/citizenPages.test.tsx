@@ -50,6 +50,23 @@ describe("citizen pages", () => {
       mode.useMockApi = true;
     }
   });
+  it("keeps local complaint input available offline while blocking tracking and backend actions", () => {
+    vi.stubGlobal("navigator", { onLine: false });
+    mode.useMockApi = false;
+    try {
+      const chat = render("/chat");
+      const track = render("/track");
+      expect(chat).toContain("Offline");
+      expect(chat).toContain("Describe the issue");
+      expect(track).toContain("Guest services are unavailable");
+      expect(track).toMatch(/<input[^>]*disabled/);
+      mode.useMockApi = true;
+      expect(render("/track")).toContain("Tracking updates need a connection");
+    } finally {
+      mode.useMockApi = true;
+      vi.unstubAllGlobals();
+    }
+  });
   it("offers direct guest entry and withholds details until tracking succeeds", () => {
     const home = render("");
     expect(home).toContain("Start conversation");
@@ -110,7 +127,11 @@ describe("citizen pages", () => {
       }),
     ).toMatchObject({
       simulated: true,
-      timeline: ["submitted", "assigned", "progress"],
+      timeline: expect.arrayContaining([
+        expect.objectContaining({ status: "registered" }),
+        expect.objectContaining({ status: "assigned" }),
+        expect.objectContaining({ status: "progress" }),
+      ]),
     });
   });
 });

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { confirmGrievance, getSession, sendMessage } from "../api/citizenApi";
 import {
   CitizenApiError,
@@ -13,12 +13,25 @@ import {
 import { manual } from "../contact";
 import { useMockApi } from "../api/config";
 import { translator, type Language } from "../i18n/labels";
+import {
+  allowedDraftFields,
+  localStore,
+  type LocalDraft,
+  type QueuedSubmission,
+} from "../offline/storage";
+import { cancelPending, syncConfirmed } from "../offline/sync";
 
 type Turn = { message: Message; reply?: string };
 type Stage = "collecting" | "contact" | "review" | "submitting" | "registered";
-type Warning = "stale" | "uncertain" | "refreshFailed" | "saveFailed";
+type Warning =
+  | "stale"
+  | "uncertain"
+  | "refreshFailed"
+  | "saveFailed"
+  | "offlineDraft"
+  | "saveBeforeQueue";
 
-export function useChat(language: Language) {
+export function useChat(language: Language, online = true) {
   const [choice, setChoice] = useState(manual);
   const [session, setSession] = useState<Session>();
   const [stage, setStage] = useState<Stage>("collecting");
@@ -26,6 +39,25 @@ export function useChat(language: Language) {
   const [text, setText] = useState("");
   const [attachments, setAttachments] = useState<AttachmentRef[]>([]);
   const [location, setLocation] = useState<DeviceLocation>();
+  const [localLocation, setLocalLocation] = useState<DeviceLocation>();
+  const [photos, setPhotos] = useState<{ file: File; ref: AttachmentRef }[]>(
+    [],
+  );
+  const [audio, setAudio] = useState<Blob>();
+  const [localDraft, setLocalDraft] = useState<LocalDraft>();
+  const [queued, setQueued] = useState<QueuedSubmission>();
+  const [localStatus, setLocalStatus] = useState<
+    | "idle"
+    | "saved"
+    | "saving"
+    | "failed"
+    | "reconnecting"
+    | "pending"
+    | "review_needed"
+  >("idle");
+  const [localConsent, setLocalConsent] = useState(false);
+  const [resumedLocal, setResumedLocal] = useState(false);
+  const [syncTick, setSyncTick] = useState(0);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState<Message>();
   const [editing, setEditing] = useState("");
@@ -34,8 +66,206 @@ export function useChat(language: Language) {
   const [attempt, setAttempt] = useState<Confirmation>();
   const busy = useRef(false);
   const generation = useRef(0);
-  const active = !!(turns.length || text || session);
+  const localId = useRef<string | undefined>(undefined);
+  const queuedSessionId = useRef<string | undefined>(undefined);
+  const syncing = useRef(false);
+  const onlineRef = useRef(online);
+  onlineRef.current = online;
+  const saveChain = useRef(Promise.resolve());
+  const active = !!(
+    turns.length ||
+    text ||
+    session ||
+    photos.length ||
+    audio ||
+    location
+  );
   const locked = !!attempt || stage === "submitting";
+
+  useEffect(() => {
+    let mounted = true;
+    void Promise.all([localStore.latestDraft(), localStore.queueEntry()])
+      .then(([draft, entry]) => {
+        if (!mounted) return;
+        setLocalDraft(draft);
+        localId.current = draft?.local_id;
+        setQueued(entry);
+        if (entry) setLocalStatus("review_needed");
+        else if (draft) setLocalStatus("saved");
+      })
+      .catch(() => {
+        if (mounted) setLocalStatus("failed");
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  async function saveLocalDraft() {
+    const now = new Date().toISOString();
+    const draft: LocalDraft = {
+      local_id: localId.current ?? crypto.randomUUID(),
+      text: text || String(session?.draft.description ?? ""),
+      language,
+      fields: session
+        ? allowedDraftFields(session.draft)
+        : (localDraft?.fields ?? {}),
+      revision: session?.revision,
+      schema_version: session?.schema_version,
+      photos,
+      location: localLocation,
+      audio,
+      created_at: localDraft?.created_at ?? now,
+      modified_at: now,
+    };
+    localId.current = draft.local_id;
+    setLocalStatus("saving");
+    try {
+      saveChain.current = saveChain.current
+        .catch(() => undefined)
+        .then(() => localStore.saveDraft(draft));
+      await saveChain.current;
+      setLocalDraft(draft);
+      setLocalConsent(true);
+      setLocalStatus(queued ? "pending" : "saved");
+      return draft;
+    } catch {
+      setLocalStatus("failed");
+      return undefined;
+    }
+  }
+  useEffect(() => {
+    if (!localConsent || receipt || queued) return;
+    const timer = window.setTimeout(() => {
+      void saveLocalDraft();
+    }, 400);
+    return () => window.clearTimeout(timer);
+  }, [
+    localConsent,
+    text,
+    language,
+    session,
+    photos,
+    location,
+    audio,
+    receipt,
+    queued,
+  ]);
+
+  function resumeLocal(): Language | undefined {
+    if (!localDraft || locked) return undefined;
+    generation.current++;
+    setSession(undefined);
+    setTurns([]);
+    setStage("collecting");
+    setText(localDraft.text || localDraft.fields.description || "");
+    setLocation(localDraft.location);
+    setLocalLocation(localDraft.location);
+    const restored = localDraft.photos;
+    setPhotos(restored);
+    setAttachments(restored.map(({ ref }) => ref));
+    setAudio(localDraft.audio);
+    setWarning("offlineDraft");
+    setResumedLocal(true);
+    setLocalConsent(true);
+    return localDraft.language;
+  }
+  async function deleteLocal() {
+    try {
+      const cancelled = queued ? await cancelPending(queued) : true;
+      await saveChain.current.catch(() => undefined);
+      if (localId.current) await localStore.deleteDraft(localId.current);
+      setLocalDraft(undefined);
+      setQueued(cancelled ? undefined : await localStore.queueEntry());
+      setLocalConsent(false);
+      setResumedLocal(false);
+      setLocalStatus(cancelled ? "idle" : "review_needed");
+      localId.current = undefined;
+      if (cancelled) {
+        queuedSessionId.current = undefined;
+        setAttempt(undefined);
+      }
+      return true;
+    } catch {
+      setLocalStatus("failed");
+      return false;
+    }
+  }
+  async function cancelQueue() {
+    if (!queued || !(await cancelPending(queued))) return false;
+    setQueued(undefined);
+    queuedSessionId.current = undefined;
+    setAttempt(undefined);
+    setLocalStatus(localDraft ? "saved" : "idle");
+    return true;
+  }
+  function retrySync() {
+    setSyncTick((value) => value + 1);
+  }
+
+  useEffect(() => {
+    if (!queued) return;
+    if (!online) {
+      setLocalStatus("pending");
+      return;
+    }
+    if (
+      !useMockApi ||
+      !session ||
+      queuedSessionId.current !== session.session_id
+    ) {
+      setLocalStatus("review_needed");
+      return;
+    }
+    if (
+      syncing.current ||
+      queued.status === "review_needed" ||
+      queued.attempts >= 3
+    )
+      return;
+    syncing.current = true;
+    setLocalStatus("reconnecting");
+    void syncConfirmed(queued, session, {
+      online,
+      onlineNow: () => onlineRef.current,
+      mock: useMockApi,
+      getSession,
+      confirm: confirmGrievance,
+    })
+      .then(async (result) => {
+        if (typeof result === "object") {
+          setReceipt(result.receipt);
+          setStage("registered");
+          setAttempt(undefined);
+          setQueued(undefined);
+          setLocalDraft(undefined);
+          setLocalConsent(false);
+          setResumedLocal(false);
+          setPhotos([]);
+          setAudio(undefined);
+          setLocalLocation(undefined);
+          localId.current = undefined;
+          queuedSessionId.current = undefined;
+          setLocalStatus("idle");
+        } else if (result === "review_needed") {
+          await localStore.deleteQueue(queued.client_submission_id);
+          setQueued(undefined);
+          setAttempt(undefined);
+          queuedSessionId.current = undefined;
+          setLocalStatus("review_needed");
+          await refresh(session.session_id);
+        } else if (result === "failed") {
+          setQueued(await localStore.queueEntry());
+          setLocalStatus("failed");
+        } else if (result === "busy" || result === "blocked") {
+          setLocalStatus("pending");
+        }
+      })
+      .catch(() => setLocalStatus("failed"))
+      .finally(() => {
+        syncing.current = false;
+      });
+  }, [online, queued?.client_submission_id, session?.session_id, syncTick]);
 
   function reset() {
     if (locked) return false;
@@ -49,12 +279,17 @@ export function useChat(language: Language) {
     setText("");
     setAttachments([]);
     setLocation(undefined);
+    setLocalLocation(undefined);
+    setPhotos([]);
+    setAudio(undefined);
     setFailed(undefined);
     setTurns([]);
     setEditing("");
     setReceipt(undefined);
     setWarning(undefined);
     setStage("collecting");
+    setLocalConsent(false);
+    setResumedLocal(false);
     return true;
   }
   function accept(next: Session) {
@@ -114,6 +349,10 @@ export function useChat(language: Language) {
         !(editing === "media" && (attachments.length || location)))
     )
       return;
+    if (!online) {
+      setWarning("offlineDraft");
+      return;
+    }
     const token = generation.current;
     const update: Message["update"] =
       session && (contact || editing)
@@ -182,6 +421,7 @@ export function useChat(language: Language) {
       stage !== "review" ||
       !session?.ready_for_confirmation ||
       !session.contact ||
+      queued ||
       receipt
     )
       return;
@@ -193,6 +433,41 @@ export function useChat(language: Language) {
       client_submission_id: crypto.randomUUID(),
     };
     setAttempt(payload);
+    if (!online) {
+      if (!localConsent) {
+        setAttempt(undefined);
+        setWarning("saveBeforeQueue");
+        busy.current = false;
+        return;
+      }
+      const draft = await saveLocalDraft();
+      if (!draft) {
+        setAttempt(undefined);
+        busy.current = false;
+        return;
+      }
+      const entry: QueuedSubmission = {
+        client_submission_id: payload.client_submission_id,
+        local_id: draft.local_id,
+        confirmed: { ...payload },
+        revision: payload.revision,
+        schema_version: payload.schema_version,
+        status: "pending",
+        attempts: 0,
+        created_at: new Date().toISOString(),
+      };
+      try {
+        await localStore.enqueue(entry);
+        queuedSessionId.current = session.session_id;
+        setQueued(entry);
+        setLocalStatus("pending");
+      } catch {
+        setLocalStatus("failed");
+        setAttempt(undefined);
+      }
+      busy.current = false;
+      return;
+    }
     setStage("submitting");
     setWarning(undefined);
     try {
@@ -200,6 +475,23 @@ export function useChat(language: Language) {
       setReceipt(result);
       setAttempt(undefined);
       setStage("registered");
+      setPhotos([]);
+      setAudio(undefined);
+      setLocalLocation(undefined);
+      setResumedLocal(false);
+      if (localId.current) {
+        const id = localId.current;
+        try {
+          await saveChain.current.catch(() => undefined);
+          await localStore.deleteDraft(id);
+          localId.current = undefined;
+          setLocalDraft(undefined);
+          setLocalConsent(false);
+          setLocalStatus("idle");
+        } catch {
+          setLocalStatus("failed");
+        }
+      }
     } catch (error) {
       setStage("review");
       if (
@@ -215,6 +507,21 @@ export function useChat(language: Language) {
   }
   return {
     choice,
+    online,
+    localDraft,
+    localStatus,
+    localConsent,
+    resumedLocal,
+    queued,
+    saveLocalDraft,
+    resumeLocal,
+    deleteLocal,
+    cancelQueue,
+    retrySync,
+    photos,
+    setPhotos,
+    audio,
+    setAudio,
     setChoice,
     retryRefresh,
     turns,
@@ -222,7 +529,10 @@ export function useChat(language: Language) {
     attachments,
     setAttachments,
     location,
-    setLocation,
+    setLocation(value: DeviceLocation | undefined) {
+      setLocation(value);
+      setLocalLocation(value);
+    },
     setText,
     loading,
     failed,

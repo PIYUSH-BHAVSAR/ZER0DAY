@@ -90,7 +90,34 @@ export type Grievance = Result & {
   description: string;
   category: string | null;
   department: string | null;
-  timeline: unknown[];
+  priority?: string | null;
+  registered_at?: string | null;
+  sla_deadline_at?: string | null;
+  escalation_level?: number | null;
+  timeline: {
+    event_id: string;
+    occurred_at: string;
+    status: string;
+    note?: string;
+  }[];
+  department_updates?: {
+    update_id: string;
+    occurred_at: string;
+    text: string;
+  }[];
+  information_requests?: {
+    request_id: string;
+    occurred_at: string;
+    question: string;
+    answered: boolean;
+  }[];
+  evidence?: {
+    evidence_id: string;
+    label: string;
+    received_at: string;
+    mime_type: string;
+  }[];
+  municipal_citations?: { title: string; page: number }[];
 };
 export type Categories = Result & {
   items: string[];
@@ -99,6 +126,12 @@ export type Categories = Result & {
   page_size: number;
 };
 export type Acknowledgement = Result & { accepted: boolean };
+export type ResolutionFeedback = {
+  resolved: boolean;
+  comment?: string;
+  attachments?: AttachmentRef[];
+  location?: DeviceLocation;
+};
 export interface CitizenApi {
   sendMessage(payload: Message): Promise<Session>;
   getSession(sessionId: string): Promise<Session>;
@@ -114,7 +147,7 @@ export interface CitizenApi {
   ): Promise<Acknowledgement>;
   submitFeedback(
     token: string,
-    payload: { resolved: boolean; comment?: string },
+    payload: ResolutionFeedback,
   ): Promise<Acknowledgement>;
 }
 

@@ -73,7 +73,7 @@ it("uses Sarvam speech independently of the mock grievance workflow", async () =
   const { speechMode, transcribeAudio } = await import("../api/speech");
   expect(speechMode).toBe("sarvam");
   const result = await transcribeAudio(
-    new Blob(["test"], { type: "audio/webm" }),
+    new Blob(["test"], { type: "audio/webm;codecs=opus" }),
     "hi",
     4,
   );
@@ -82,6 +82,7 @@ it("uses Sarvam speech independently of the mock grievance workflow", async () =
     "http://127.0.0.1:8000/api/speech/transcribe",
   );
   expect(fetch.mock.calls[0][1].headers["X-Language-Code"]).toBe("hi-IN");
+  expect(fetch.mock.calls[0][1].headers["Content-Type"]).toBe("audio/webm");
   expect(fetch.mock.calls[0][1].headers["X-Audio-Duration-Seconds"]).toBe("4");
   await expect(
     transcribeAudio(new Blob(["test"], { type: "audio/webm" }), "hi", 31),

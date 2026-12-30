@@ -12,6 +12,8 @@ import { useInstall } from "../pwa/InstallApp";
 import { Icon } from "./Icon";
 import { useChat } from "../hooks/useChat";
 import logo from "../pwa/civic.png";
+import { useConnectivity } from "../offline/connectivity";
+import { OfflinePanel } from "../offline/OfflinePanel";
 import "../citizen.css";
 
 const key = "citizen.language";
@@ -61,8 +63,15 @@ export function CitizenLayout() {
   const [language, setLanguage] = useState(preference);
   const t = translator(language);
   const install = useInstall();
-  const chat = useChat(language);
+  const { online, reconnected } = useConnectivity();
+  const chat = useChat(language, online);
   const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+    void navigator.serviceWorker
+      .register("/citizen/sw.js", { scope: "/citizen/" })
+      .catch(() => undefined);
+  }, []);
   useEffect(() => {
     const before = document.documentElement.lang;
     document.documentElement.lang = language;
@@ -130,7 +139,12 @@ export function CitizenLayout() {
             {t("prototype")}
           </span>
           {useMockApi && <strong>{t("demo")}</strong>}
+          <strong role="status">
+            {t(online ? "onlineStatus" : "offlineStatus")}
+          </strong>
+          {reconnected && <strong role="status">{t("reconnected")}</strong>}
         </div>
+        <OfflinePanel chat={chat} t={t} change={change} />
         <Outlet context={context} />
       </main>
       <footer className="cc-shell">

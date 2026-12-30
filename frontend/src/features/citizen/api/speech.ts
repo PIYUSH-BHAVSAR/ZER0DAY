@@ -89,14 +89,13 @@ export async function transcribeAudio(
     durationSeconds > 30
   )
     throw new Error("Recording must be under 30 seconds and 3 MB.");
-  if (
-    !["audio/webm", "audio/mp4", "audio/wav", "audio/ogg"].includes(audio.type)
-  )
+  const mime = audio.type.split(";", 1)[0];
+  if (!["audio/webm", "audio/mp4", "audio/wav", "audio/ogg"].includes(mime))
     throw new Error("Unsupported audio format.");
   const response = await request("speech/transcribe", {
     method: "POST",
     headers: {
-      "Content-Type": audio.type,
+      "Content-Type": mime,
       "X-Language-Code": providerLanguage[language],
       "X-Audio-Duration-Seconds": String(durationSeconds),
     },

@@ -34,6 +34,7 @@ export function Chat() {
   }, [stage]);
   const field = chat.editing || session?.missing_fields[0];
   const label = session?.review_fields?.find((f) => f.key === field)?.label;
+  const localInput = useMockApi || !chat.online;
   return (
     <section className="cc-panel cc-card cc-chat">
       <h1 tabIndex={-1} ref={heading}>
@@ -61,6 +62,7 @@ export function Chat() {
                   <button
                     type="button"
                     aria-label={t("speak")}
+                    disabled={!chat.online}
                     onClick={async () => {
                       try {
                         setSpeaking(true);
@@ -129,16 +131,17 @@ export function Chat() {
                   field ? fieldLabel(field, label ?? field, t) : t("type")
                 }
                 autoComplete="off"
-                disabled={!useMockApi || chat.loading}
+                disabled={!localInput || chat.loading}
                 value={chat.text}
                 onChange={(e) => chat.setText(e.target.value)}
               />
-              {useMockApi && <MediaInput />}
+              {localInput && <MediaInput />}
               <div className="flex flex-wrap items-center">
                 <button
                   className="cc-primary ml-auto"
                   disabled={
                     !useMockApi ||
+                    !chat.online ||
                     chat.loading ||
                     (!chat.text.trim() &&
                       !(

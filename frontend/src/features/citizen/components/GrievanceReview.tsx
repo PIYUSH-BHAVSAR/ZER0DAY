@@ -125,7 +125,9 @@ export function GrievanceReview() {
       {!editing && (
         <button
           disabled={
-            chat.stage === "submitting" || chat.warning === "refreshFailed"
+            chat.stage === "submitting" ||
+            chat.warning === "refreshFailed" ||
+            !!chat.queued
           }
           className="cc-primary"
           onClick={chat.submit}
@@ -133,9 +135,11 @@ export function GrievanceReview() {
           {t(
             chat.stage === "submitting"
               ? "submitting"
-              : chat.locked
-                ? "retry"
-                : "confirm",
+              : !chat.online
+                ? "queueSubmission"
+                : chat.locked
+                  ? "retry"
+                  : "confirm",
           )}
         </button>
       )}

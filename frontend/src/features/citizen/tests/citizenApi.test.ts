@@ -108,7 +108,7 @@ it("recovers a draft, checks review and returns one simulated case per submissio
     }),
   ).toMatchObject({
     simulated: true,
-    status: "assigned",
+    status: "registered",
   });
   expect(await api.getCategories()).toMatchObject({
     simulated: true,

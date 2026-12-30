@@ -8,14 +8,13 @@ export function MediaInput() {
   const { chat, language, t } = useCitizen();
   const [recording, setRecording] = useState(false),
     [seconds, setSeconds] = useState(0),
-    [audio, setAudio] = useState<Blob>(),
     [audioUrl, setAudioUrl] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
-  const [photos, setPhotos] = useState<
-    { file: File; url: string; ref: AttachmentRef }[]
-  >([]);
-  const photoUrls = useRef<string[]>([]);
+  const [photoPreviews, setPhotoPreviews] = useState<Record<string, string>>(
+    {},
+  );
+  const photoUrls = useRef(new Map<string, string>());
   const recorder = useRef<MediaRecorder | undefined>(undefined),
     stream = useRef<MediaStream | undefined>(undefined),
     timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
@@ -38,12 +37,27 @@ export function MediaInput() {
     },
     [],
   );
-  useEffect(
-    () => () => {
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
-    },
-    [audioUrl],
-  );
+  useEffect(() => {
+    if (!chat.audio) {
+      setAudioUrl("");
+      return;
+    }
+    const url = URL.createObjectURL(chat.audio);
+    setAudioUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [chat.audio]);
+  useEffect(() => {
+    const current = new Set(chat.photos.map(({ ref }) => ref.attachment_id));
+    for (const [id, url] of photoUrls.current)
+      if (!current.has(id)) {
+        URL.revokeObjectURL(url);
+        photoUrls.current.delete(id);
+      }
+    for (const { file, ref } of chat.photos)
+      if (!photoUrls.current.has(ref.attachment_id))
+        photoUrls.current.set(ref.attachment_id, URL.createObjectURL(file));
+    setPhotoPreviews(Object.fromEntries(photoUrls.current));
+  }, [chat.photos]);
   async function start() {
     setError("");
     try {
@@ -67,8 +81,7 @@ export function MediaInput() {
         media.getTracks().forEach((track) => track.stop());
         if (chunks.length) {
           const blob = new Blob(chunks, { type: r.mimeType });
-          setAudio(blob);
-          setAudioUrl(URL.createObjectURL(blob));
+          chat.setAudio(blob);
         }
       };
       r.onerror = () => {
@@ -97,16 +110,18 @@ export function MediaInput() {
   function cancel() {
     if (recorder.current) recorder.current.onstop = null;
     cleanup();
-    setAudio(undefined);
-    setAudioUrl("");
+    chat.setAudio(undefined);
   }
   async function transcribe() {
-    if (!audio) return;
+    if (!chat.audio || !chat.online) {
+      setError(t("offlineSpeech"));
+      return;
+    }
     setBusy(true);
     setError("");
     try {
       const result = await transcribeAudio(
-        audio,
+        chat.audio,
         language,
         Math.max(1, seconds),
       );
@@ -121,7 +136,7 @@ export function MediaInput() {
   async function add(files: FileList | null) {
     if (!files) return;
     setError("");
-    let count = chat.attachments.length;
+    let count = chat.photos.length;
     for (const file of Array.from(files)) {
       if (count >= 3) {
         setError(t("photoLimit"));
@@ -148,20 +163,15 @@ export function MediaInput() {
         device_timestamp: new Date().toISOString(),
         simulated: true,
       };
-      const url = URL.createObjectURL(file);
-      photoUrls.current.push(url);
       count++;
-      setPhotos((current) => [...current, { file, url, ref }]);
+      chat.setPhotos((current) => [...current, { file, ref }]);
       chat.setAttachments((current) => [...current, ref]);
     }
   }
   function remove(id: string) {
-    const target = photos.find((p) => p.ref.attachment_id === id);
-    if (target) {
-      URL.revokeObjectURL(target.url);
-      photoUrls.current = photoUrls.current.filter((url) => url !== target.url);
-    }
-    setPhotos((current) => current.filter((p) => p.ref.attachment_id !== id));
+    chat.setPhotos((current) =>
+      current.filter((p) => p.ref.attachment_id !== id),
+    );
     chat.setAttachments((current) =>
       current.filter((p) => p.attachment_id !== id),
     );
@@ -235,7 +245,11 @@ export function MediaInput() {
       {audioUrl && (
         <div>
           <audio controls src={audioUrl} aria-label={t("audioPreview")} />
-          <button type="button" disabled={busy} onClick={transcribe}>
+          <button
+            type="button"
+            disabled={busy || !chat.online}
+            onClick={transcribe}
+          >
             {busy ? t("loading") : t("transcribe")}
           </button>
           <button type="button" onClick={cancel}>
@@ -243,9 +257,16 @@ export function MediaInput() {
           </button>
         </div>
       )}
-      {photos.map((p) => (
+      {chat.photos.map((p) => (
         <div key={p.ref.attachment_id}>
-          <img width="100" height="80" src={p.url} alt={t("photoPreview")} />
+          {photoPreviews[p.ref.attachment_id] && (
+            <img
+              width="100"
+              height="80"
+              src={photoPreviews[p.ref.attachment_id]}
+              alt={t("photoPreview")}
+            />
+          )}
           <button type="button" onClick={() => remove(p.ref.attachment_id)}>
             {t("remove")}
           </button>

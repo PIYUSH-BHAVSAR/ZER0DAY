@@ -18,6 +18,7 @@ export function createMockCitizenApi(): CitizenApi {
     demoAccess.map(({ reference, code }) => [reference, code]),
   );
   const cases = new Map<string, Grievance>();
+  const feedbackTokens = new Map<string, { id: string; used: boolean }>();
 
   for (const item of demoCases)
     cases.set(item.grievance_id, { ...item, timeline: [...item.timeline] });
@@ -117,9 +118,16 @@ export function createMockCitizenApi(): CitizenApi {
         grievance_id,
         description,
         category: String(session.draft.category),
-        department: "Demo service desk",
-        status: "assigned",
-        timeline: ["submitted", "assigned"],
+        department: null,
+        status: "registered",
+        registered_at: result.submitted_at,
+        timeline: [
+          {
+            event_id: "registration-" + grievance_id,
+            occurred_at: result.submitted_at,
+            status: "registered",
+          },
+        ],
       });
       submissions.set(client_submission_id, { input, result });
       submitted.add(id);
@@ -158,8 +166,29 @@ export function createMockCitizenApi(): CitizenApi {
       return { simulated: true, accepted: true };
     },
     async submitFeedback(token, payload) {
-      if (!token.trim() || typeof payload.resolved !== "boolean")
-        fail("VALIDATION_ERROR");
+      const grant = feedbackTokens.get(token);
+      const record = grant && cases.get(grant.id);
+      if (!grant || grant.used || !record || typeof payload.resolved !== "boolean")
+        fail("INVALID_FEEDBACK_TOKEN");
+      if (record.status !== "resolved") fail("FEEDBACK_NOT_ELIGIBLE");
+      if (!payload.resolved && !payload.comment?.trim()) fail("VALIDATION_ERROR");
+      grant.used = true;
+      const eventAt = new Date().toISOString();
+      record.status = payload.resolved ? "resolved" : "in progress";
+      record.timeline.push({
+        event_id: "feedback-" + crypto.randomUUID(),
+        occurred_at: eventAt,
+        status: payload.resolved ? "resolved" : "reopened",
+        note: payload.resolved ? "Feedback accepted (simulation)." : "Dispute received (simulation).",
+      });
+      if (!payload.resolved) {
+        record.escalation_level = (record.escalation_level ?? 0) + 1;
+        record.department_updates = [...(record.department_updates ?? []), {
+          update_id: "feedback-update-" + crypto.randomUUID(),
+          occurred_at: eventAt,
+          text: "Dispute received for review (simulation).",
+        }];
+      }
       return { simulated: true, accepted: true };
     },
   };
