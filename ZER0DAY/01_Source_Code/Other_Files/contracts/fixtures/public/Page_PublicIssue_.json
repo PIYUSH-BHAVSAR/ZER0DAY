@@ -1,0 +1,15 @@
+{
+  "correlation_id": "req-Page_PublicIssue_",
+  "items": [
+    {
+      "area": "Demo district",
+      "category": "Water Supply",
+      "department": "Water Supply Department",
+      "status": "OPEN",
+      "elapsed_days": 1
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}

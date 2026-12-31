@@ -1,0 +1,7 @@
+{
+  "correlation_id": "req-AuthError.IDEMPOTENCY_CONFLICT",
+  "code": "IDEMPOTENCY_CONFLICT",
+  "message": "Submission ID already used with different content.",
+  "fields": {},
+  "retryable": false
+}

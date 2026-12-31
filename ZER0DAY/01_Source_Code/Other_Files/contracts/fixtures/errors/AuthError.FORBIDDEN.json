@@ -1,0 +1,7 @@
+{
+  "correlation_id": "req-AuthError.FORBIDDEN",
+  "code": "FORBIDDEN",
+  "message": "Access denied.",
+  "fields": {},
+  "retryable": false
+}

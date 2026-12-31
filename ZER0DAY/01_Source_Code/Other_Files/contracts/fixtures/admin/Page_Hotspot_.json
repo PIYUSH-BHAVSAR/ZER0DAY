@@ -1,0 +1,17 @@
+{
+  "correlation_id": "req-Page_Hotspot_",
+  "items": [
+    {
+      "area": "Demo Ward",
+      "category_id": "C003",
+      "distinct_incidents": 3,
+      "historical_ids": [
+        "synthetic-01"
+      ],
+      "hypothesis": null
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}

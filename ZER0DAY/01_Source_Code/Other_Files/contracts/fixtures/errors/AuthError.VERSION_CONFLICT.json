@@ -1,0 +1,7 @@
+{
+  "correlation_id": "req-AuthError.VERSION_CONFLICT",
+  "code": "VERSION_CONFLICT",
+  "message": "Refresh the work order.",
+  "fields": {},
+  "retryable": false
+}

@@ -1,0 +1,20 @@
+{
+  "correlation_id": "req-WorkResult",
+  "task": {
+    "task_id": "task-01",
+    "incident_id": "incident-01",
+    "department_id": "D002",
+    "owner_id": null,
+    "action": "Inspect and repair pipe",
+    "status": "IN_PROGRESS",
+    "priority": "HIGH",
+    "due_at": "2027-01-02T10:00:00Z",
+    "dependencies": [],
+    "allowed_actions": [
+      "UPDATE_PROGRESS",
+      "SUBMIT_EVIDENCE"
+    ],
+    "version": 2
+  },
+  "dispatch": "NOT_REQUIRED"
+}

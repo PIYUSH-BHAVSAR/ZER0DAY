@@ -1,0 +1,7 @@
+{
+  "correlation_id": "req-FeedbackResult",
+  "grievance_id": "case-01",
+  "status": "REOPENED",
+  "escalation_level": 1,
+  "due_at": null
+}

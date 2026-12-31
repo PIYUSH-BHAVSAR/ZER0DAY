@@ -1,0 +1,17 @@
+key	number	label_en	label_hi	label_mr	source
+112	112	Emergency response	आपातकालीन सेवा	आपत्कालीन सेवा	https://112.gov.in/faq
+100	100	Police	पुलिस	पोलीस	https://simhasthamahakumbh.maharashtra.gov.in/emergency-contacts
+101	101	Fire brigade	अग्निशमन दल	अग्निशमन दल	https://simhasthamahakumbh.maharashtra.gov.in/emergency-contacts
+108	108	Emergency ambulance	आपातकालीन एम्बुलेंस	आपत्कालीन रुग्णवाहिका	https://phd.maharashtra.gov.in/en/helpline/emergency-medical-service/
+102	102	Maternal and newborn referral transport	माता और नवजात रेफरल परिवहन	माता व नवजात संदर्भ वाहतूक	https://phd.maharashtra.gov.in/en/helpline/
+1098	1098	Child helpline	बाल हेल्पलाइन	बाल हेल्पलाइन	https://nanded.gov.in/en/helpline/
+181	181	Women helpline	महिला हेल्पलाइन	महिला हेल्पलाइन	https://www.wcd.gov.in/women/help
+1091	1091	Nanded women helpline	नांदेड़ महिला हेल्पलाइन	नांदेड महिला हेल्पलाइन	https://nanded.gov.in/en/helpline/
+1070	1070	Rescue and relief	बचाव और राहत	बचाव आणि मदत	https://nanded.gov.in/en/helpline/
+1071	1071	Air accident helpline	विमान दुर्घटना हेल्पलाइन	विमान अपघात हेल्पलाइन	https://nanded.gov.in/en/helpline/
+1072	1072	Train accident helpline	रेल दुर्घटना हेल्पलाइन	रेल्वे अपघात हेल्पलाइन	https://nanded.gov.in/en/helpline/
+1073	1073	Road accident helpline	सड़क दुर्घटना हेल्पलाइन	रस्ता अपघात हेल्पलाइन	https://nanded.gov.in/en/helpline/
+1077	1077	Disaster response	आपदा प्रबंधन	आपत्ती व्यवस्थापन	https://simhasthamahakumbh.maharashtra.gov.in/emergency-contacts
+nanded_control	02462-233577	Nanded district control room	नांदेड़ जिला नियंत्रण कक्ष	नांदेड जिल्हा नियंत्रण कक्ष	https://nanded.gov.in/en/helpline/
+nanded_disaster	02462-262626	Nanded municipal disaster management	नांदेड़ नगर आपदा प्रबंधन	नांदेड महानगरपालिका आपत्ती व्यवस्थापन	https://nanded.gov.in/en/helpline/
+1930	1930	Financial cyber fraud helpline	वित्तीय साइबर धोखाधड़ी हेल्पलाइन	आर्थिक सायबर फसवणूक हेल्पलाइन	https://www.cybercrime.gov.in/

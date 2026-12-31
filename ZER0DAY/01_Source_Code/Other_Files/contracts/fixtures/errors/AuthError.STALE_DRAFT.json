@@ -1,0 +1,9 @@
+{
+  "correlation_id": "req-AuthError.STALE_DRAFT",
+  "code": "STALE_DRAFT",
+  "message": "Review the current revision and confirm again.",
+  "fields": {
+    "revision": "Refresh draft"
+  },
+  "retryable": false
+}

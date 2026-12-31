@@ -1,0 +1,6 @@
+{
+  "expected_version": 1,
+  "command_id": "cmd-02",
+  "target_department_id": "D001",
+  "reason": "Request review of department scope"
+}

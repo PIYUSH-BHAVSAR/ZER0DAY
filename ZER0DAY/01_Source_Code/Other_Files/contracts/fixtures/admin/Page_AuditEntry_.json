@@ -1,0 +1,18 @@
+{
+  "correlation_id": "req-Page_AuditEntry_",
+  "items": [
+    {
+      "actor": "AI_SYSTEM",
+      "action": "PROPOSE_ROUTING",
+      "timestamp": "2026-12-30T10:00:00Z",
+      "correlation_id": "req-demo",
+      "result": "PENDING_REVIEW",
+      "policy_rule": null,
+      "confidence": null,
+      "trace_id": null
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}

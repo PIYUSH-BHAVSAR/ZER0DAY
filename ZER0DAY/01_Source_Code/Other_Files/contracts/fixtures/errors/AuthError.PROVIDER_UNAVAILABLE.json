@@ -1,0 +1,7 @@
+{
+  "correlation_id": "req-AuthError.PROVIDER_UNAVAILABLE",
+  "code": "PROVIDER_UNAVAILABLE",
+  "message": "Service temporarily unavailable.",
+  "fields": {},
+  "retryable": true
+}

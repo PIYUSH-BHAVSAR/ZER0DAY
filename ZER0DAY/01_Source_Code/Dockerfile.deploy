@@ -1,0 +1,24 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    INTAKE_UPLOAD_DIR=/srv/uploads \
+    HOME=/home/hackfusion
+
+WORKDIR /srv/backend
+COPY Backend/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY Backend/app ./app
+COPY Backend/migrations ./migrations
+COPY Backend/scripts ./scripts
+COPY Backend/alembic.ini ./
+COPY Database/data/seed /srv/data/seed
+COPY Database/data/municipal_pdfs /srv/data/municipal_pdfs
+
+RUN install -d -o 10001 -g 10001 /home/hackfusion /srv/uploads
+USER 10001:10001
+
+EXPOSE 8000
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port \"${PORT:-8000}\""]

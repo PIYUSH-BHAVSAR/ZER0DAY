@@ -1,0 +1,5 @@
+{
+  "correlation_id": "req-ReviewResult",
+  "review_id": "review-01",
+  "status": "AWAITING_INFO"
+}

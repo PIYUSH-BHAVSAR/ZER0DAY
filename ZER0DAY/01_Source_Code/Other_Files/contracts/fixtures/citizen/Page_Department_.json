@@ -1,0 +1,12 @@
+{
+  "correlation_id": "req-Page_Department_",
+  "items": [
+    {
+      "department_id": "D002",
+      "name": "Water Supply Department"
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}

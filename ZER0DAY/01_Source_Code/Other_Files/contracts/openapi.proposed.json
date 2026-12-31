@@ -1,0 +1,4871 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HackFusion proposals (offline review only)",
+    "version": "0.3.0-draft"
+  },
+  "servers": [
+    {
+      "url": "https://contracts.invalid"
+    }
+  ],
+  "paths": {
+    "/api/categories": {
+      "get": {
+        "operationId": "GET_api_categories",
+        "summary": "Proposed only Ã‚Â· authenticated",
+        "x-access": "authenticated",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Category_"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/departments": {
+      "get": {
+        "operationId": "GET_api_departments",
+        "summary": "Proposed only Ã‚Â· authenticated",
+        "x-access": "authenticated",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Department_"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/grievances": {
+      "get": {
+        "operationId": "GET_api_grievances",
+        "summary": "Proposed only Ã‚Â· owner or scoped staff",
+        "x-access": "owner or scoped staff",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_CaseSummary_"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/grievances/history": {
+      "get": {
+        "operationId": "GET_api_grievances_history",
+        "summary": "Proposed only Ã‚Â· scoped staff",
+        "x-access": "scoped staff",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Precedent_"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/grievances/{id}": {
+      "get": {
+        "operationId": "GET_api_grievances_id",
+        "summary": "Proposed only Ã‚Â· owner or scoped staff",
+        "x-access": "owner or scoped staff",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseView"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidents/{id}": {
+      "get": {
+        "operationId": "GET_api_incidents_id",
+        "summary": "Proposed only Ã‚Â· scoped staff",
+        "x-access": "scoped staff",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Incident"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/department/work-orders": {
+      "get": {
+        "operationId": "GET_api_department_work_orders",
+        "summary": "Proposed only Ã‚Â· scoped staff",
+        "x-access": "scoped staff",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_WorkOrder_"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-orders/{id}/status": {
+      "patch": {
+        "operationId": "PATCH_api_work_orders_id_status",
+        "summary": "Proposed only Ã‚Â· assigned staff",
+        "x-access": "assigned staff",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Progress"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-orders/{id}/transfer": {
+      "post": {
+        "operationId": "POST_api_work_orders_id_transfer",
+        "summary": "Proposed only Ã‚Â· authorized staff",
+        "x-access": "authorized staff",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Transfer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/grievances/{id}/evidence": {
+      "post": {
+        "operationId": "POST_api_grievances_id_evidence",
+        "summary": "Proposed only Ã‚Â· owner or authorized officer",
+        "x-access": "owner or authorized officer",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Evidence"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/feedback/{token}": {
+      "post": {
+        "operationId": "POST_api_feedback_token",
+        "summary": "Proposed only Ã‚Â· owner with feedback token",
+        "x-access": "owner with feedback token",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Feedback"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/reviews/{id}/actions": {
+      "post": {
+        "operationId": "POST_api_admin_reviews_id_actions",
+        "summary": "Proposed only Ã‚Â· scoped reviewer",
+        "x-access": "scoped reviewer",
+        "x-implemented": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewCommand"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mock-webhook": {
+      "post": {
+        "operationId": "POST_api_mock_webhook",
+        "summary": "Proposed only Ã‚Â· internal only",
+        "x-access": "internal only",
+        "x-implemented": false,
+        "security": [
+          {
+            "Internal": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            },
+            "headers": {
+              "X-Correlation-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MockAction"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Advance": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "days": {
+            "exclusiveMinimum": 0,
+            "maximum": 30,
+            "title": "Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "command_id",
+          "days"
+        ],
+        "title": "Advance",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/super-admin/Advance.json"
+        ]
+      },
+      "Analytics": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "start": {
+            "format": "date-time",
+            "title": "Start",
+            "type": "string"
+          },
+          "end": {
+            "format": "date-time",
+            "title": "End",
+            "type": "string"
+          },
+          "grievances": {
+            "minimum": 0,
+            "title": "Grievances",
+            "type": "integer"
+          },
+          "incidents": {
+            "minimum": 0,
+            "title": "Incidents",
+            "type": "integer"
+          },
+          "overdue": {
+            "minimum": 0,
+            "title": "Overdue",
+            "type": "integer"
+          },
+          "at_risk": {
+            "minimum": 0,
+            "title": "At Risk",
+            "type": "integer"
+          },
+          "completed": {
+            "minimum": 0,
+            "title": "Completed",
+            "type": "integer"
+          },
+          "mean_resolution_hours": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Resolution Hours"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "start",
+          "end",
+          "grievances",
+          "incidents",
+          "overdue",
+          "at_risk",
+          "completed",
+          "mean_resolution_hours"
+        ],
+        "title": "Analytics",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/admin/Analytics.json"
+        ]
+      },
+      "ApplyPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "exclusiveMinimum": 0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "command_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "preview_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Preview Id",
+            "type": "string"
+          },
+          "checksum": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Checksum",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_version",
+          "command_id",
+          "preview_id",
+          "checksum"
+        ],
+        "title": "ApplyPolicy",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/admin/ApplyPolicy.json"
+        ]
+      },
+      "AuditEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Actor",
+            "type": "string"
+          },
+          "action": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Action",
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "result": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Result",
+            "type": "string"
+          },
+          "policy_rule": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Rule"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "trace_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trace Id"
+          }
+        },
+        "required": [
+          "actor",
+          "action",
+          "timestamp",
+          "correlation_id",
+          "result",
+          "policy_rule",
+          "confidence",
+          "trace_id"
+        ],
+        "title": "AuditEntry",
+        "type": "object"
+      },
+      "AuthError": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "correlation_id": {
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "retryable": {
+            "title": "Retryable",
+            "type": "boolean"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "title": "Fields",
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "correlation_id",
+          "retryable"
+        ],
+        "title": "AuthError",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/errors/AuthError.FORBIDDEN.json",
+          "fixtures/errors/AuthError.IDEMPOTENCY_CONFLICT.json",
+          "fixtures/errors/AuthError.PROVIDER_UNAVAILABLE.json",
+          "fixtures/errors/AuthError.STALE_DRAFT.json",
+          "fixtures/errors/AuthError.VERSION_CONFLICT.json"
+        ]
+      },
+      "CaseSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "grievance_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Grievance Id",
+            "type": "string"
+          },
+          "reference": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Reference",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "REGISTERED",
+              "ASSIGNED",
+              "HUMAN_REVIEW",
+              "IN_PROGRESS",
+              "EVIDENCE_REVIEW",
+              "AWAITING_CITIZEN_CONFIRMATION",
+              "CLOSED",
+              "REOPENED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "title": "Submitted At",
+            "type": "string"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "department": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Department"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "grievance_id",
+          "reference",
+          "status",
+          "submitted_at",
+          "due_at",
+          "department"
+        ],
+        "title": "CaseSummary",
+        "type": "object"
+      },
+      "CaseView": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "grievance_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Grievance Id",
+            "type": "string"
+          },
+          "reference": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Reference",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "REGISTERED",
+              "ASSIGNED",
+              "HUMAN_REVIEW",
+              "IN_PROGRESS",
+              "EVIDENCE_REVIEW",
+              "AWAITING_CITIZEN_CONFIRMATION",
+              "CLOSED",
+              "REOPENED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "title": "Submitted At",
+            "type": "string"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "department": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Department"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeline": {
+            "items": {
+              "$ref": "#/components/schemas/TimelineEntry"
+            },
+            "title": "Timeline",
+            "type": "array"
+          },
+          "allowed_actions": {
+            "items": {
+              "enum": [
+                "ADD_EVIDENCE",
+                "GIVE_FEEDBACK"
+              ],
+              "type": "string"
+            },
+            "title": "Allowed Actions",
+            "type": "array"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "title": "Citations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "grievance_id",
+          "reference",
+          "status",
+          "submitted_at",
+          "due_at",
+          "department",
+          "timeline",
+          "allowed_actions",
+          "answer",
+          "citations"
+        ],
+        "title": "CaseView",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/CaseView.json"
+        ]
+      },
+      "Category": {
+        "additionalProperties": false,
+        "properties": {
+          "category_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "category": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Category",
+            "type": "string"
+          },
+          "subcategory": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Subcategory",
+            "type": "string"
+          },
+          "schema_version": {
+            "exclusiveMinimum": 0,
+            "title": "Schema Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category_id",
+          "category",
+          "subcategory",
+          "schema_version"
+        ],
+        "title": "Category",
+        "type": "object"
+      },
+      "ChannelMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "session_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          },
+          "message_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Message Id",
+            "type": "string"
+          },
+          "channel": {
+            "enum": [
+              "ivr",
+              "whatsapp"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "mr",
+              "hi",
+              "en"
+            ],
+            "title": "Language",
+            "type": "string"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "attachments": {
+            "items": {
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+              "type": "string"
+            },
+            "title": "Attachments",
+            "type": "array"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeviceLocation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "session_id",
+          "message_id",
+          "channel",
+          "language",
+          "text",
+          "attachments"
+        ],
+        "title": "ChannelMessage",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/ChannelMessage.json"
+        ]
+      },
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "page": {
+            "exclusiveMinimum": 0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "version": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document_id",
+          "title",
+          "page",
+          "version"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "ClockResult": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "effective_at": {
+            "format": "date-time",
+            "title": "Effective At",
+            "type": "string"
+          },
+          "processed": {
+            "minimum": 0,
+            "title": "Processed",
+            "type": "integer"
+          },
+          "escalated": {
+            "minimum": 0,
+            "title": "Escalated",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "effective_at",
+          "processed",
+          "escalated"
+        ],
+        "title": "ClockResult",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/super-admin/ClockResult.json"
+        ]
+      },
+      "Confirmation": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "exclusiveMinimum": 0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "schema_version": {
+            "exclusiveMinimum": 0,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "client_submission_id": {
+            "format": "uuid",
+            "title": "Client Submission Id",
+            "type": "string"
+          },
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "revision",
+          "schema_version",
+          "client_submission_id",
+          "confirmed"
+        ],
+        "title": "Confirmation",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/Confirmation.json"
+        ]
+      },
+      "DeliveryEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "REGISTERED",
+              "HUMAN_REVIEW",
+              "ASSIGNED",
+              "PROGRESS",
+              "DELAY",
+              "RESOLUTION_REPORTED",
+              "REOPENED",
+              "ESCALATED",
+              "CLOSED",
+              "REMINDER"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "grievance_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Grievance Id",
+            "type": "string"
+          },
+          "recipient_ref": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Recipient Ref",
+            "type": "string"
+          },
+          "channel": {
+            "enum": [
+              "sms",
+              "whatsapp",
+              "email",
+              "voice"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "mr",
+              "hi",
+              "en"
+            ],
+            "title": "Language",
+            "type": "string"
+          },
+          "template": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Template",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id",
+          "type",
+          "grievance_id",
+          "recipient_ref",
+          "channel",
+          "language",
+          "template",
+          "idempotency_key",
+          "due_at"
+        ],
+        "title": "DeliveryEvent",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/DeliveryEvent.json"
+        ]
+      },
+      "DeliveryOutcome": {
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ACCEPTED",
+              "DELIVERED",
+              "FAILED",
+              "UNKNOWN"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "SIMULATED",
+              "ACTUAL"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "provider_ref": {
+            "anyOf": [
+              {
+                "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Ref"
+          },
+          "retryable": {
+            "title": "Retryable",
+            "type": "boolean"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          }
+        },
+        "required": [
+          "event_id",
+          "status",
+          "mode",
+          "provider_ref",
+          "retryable",
+          "error_code"
+        ],
+        "title": "DeliveryOutcome",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/DeliveryOutcome.json"
+        ]
+      },
+      "Department": {
+        "additionalProperties": false,
+        "properties": {
+          "department_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Department Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "department_id",
+          "name"
+        ],
+        "title": "Department",
+        "type": "object"
+      },
+      "Dependency": {
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "BLOCKED",
+              "READY",
+              "IN_PROGRESS",
+              "EVIDENCE_REVIEW",
+              "COMPLETED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "status"
+        ],
+        "title": "Dependency",
+        "type": "object"
+      },
+      "DeviceLocation": {
+        "additionalProperties": false,
+        "properties": {
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Longitude",
+            "type": "number"
+          },
+          "accuracy_m": {
+            "minimum": 0,
+            "title": "Accuracy M",
+            "type": "number"
+          },
+          "device_timestamp": {
+            "format": "date-time",
+            "title": "Device Timestamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude",
+          "accuracy_m",
+          "device_timestamp"
+        ],
+        "title": "DeviceLocation",
+        "type": "object"
+      },
+      "Evidence": {
+        "additionalProperties": false,
+        "properties": {
+          "attachment_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Attachment Id",
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "BEFORE",
+              "AFTER",
+              "CITIZEN_VERIFICATION"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          },
+          "captured_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captured At"
+          }
+        },
+        "required": [
+          "attachment_id",
+          "stage",
+          "task_id",
+          "captured_at"
+        ],
+        "title": "Evidence",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/Evidence.json"
+        ]
+      },
+      "EvidenceResult": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "evidence_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "review_status": {
+            "enum": [
+              "PENDING",
+              "HUMAN_REVIEW"
+            ],
+            "title": "Review Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "evidence_id",
+          "received_at",
+          "review_status"
+        ],
+        "title": "EvidenceResult",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/EvidenceResult.json"
+        ]
+      },
+      "Feedback": {
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "RESOLVED",
+              "DISPUTED",
+              "CLARIFICATION"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Comment"
+          },
+          "attachments": {
+            "items": {
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+              "type": "string"
+            },
+            "title": "Attachments",
+            "type": "array"
+          }
+        },
+        "required": [
+          "event_id",
+          "decision",
+          "attachments"
+        ],
+        "title": "Feedback",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/Feedback.json"
+        ]
+      },
+      "FeedbackResult": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "grievance_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Grievance Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "REGISTERED",
+              "ASSIGNED",
+              "HUMAN_REVIEW",
+              "IN_PROGRESS",
+              "EVIDENCE_REVIEW",
+              "AWAITING_CITIZEN_CONFIRMATION",
+              "CLOSED",
+              "REOPENED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "escalation_level": {
+            "minimum": 0,
+            "title": "Escalation Level",
+            "type": "integer"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "grievance_id",
+          "status",
+          "escalation_level",
+          "due_at"
+        ],
+        "title": "FeedbackResult",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/FeedbackResult.json"
+        ]
+      },
+      "Hotspot": {
+        "additionalProperties": false,
+        "properties": {
+          "area": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Area",
+            "type": "string"
+          },
+          "category_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "distinct_incidents": {
+            "exclusiveMinimum": 0,
+            "title": "Distinct Incidents",
+            "type": "integer"
+          },
+          "historical_ids": {
+            "items": {
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+              "type": "string"
+            },
+            "title": "Historical Ids",
+            "type": "array"
+          },
+          "hypothesis": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hypothesis"
+          }
+        },
+        "required": [
+          "area",
+          "category_id",
+          "distinct_incidents",
+          "historical_ids",
+          "hypothesis"
+        ],
+        "title": "Hotspot",
+        "type": "object"
+      },
+      "Incident": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "incident_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "category_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "report_count": {
+            "exclusiveMinimum": 0,
+            "title": "Report Count",
+            "type": "integer"
+          },
+          "priority": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ],
+            "title": "Priority",
+            "type": "string"
+          },
+          "task_ids": {
+            "items": {
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+              "type": "string"
+            },
+            "title": "Task Ids",
+            "type": "array"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "policy_reason": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Policy Reason",
+            "type": "string"
+          },
+          "recommendation": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommendation"
+          },
+          "precedents": {
+            "items": {
+              "$ref": "#/components/schemas/Precedent"
+            },
+            "title": "Precedents",
+            "type": "array"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "incident_id",
+          "category_id",
+          "report_count",
+          "priority",
+          "task_ids",
+          "confidence",
+          "policy_reason",
+          "recommendation",
+          "precedents"
+        ],
+        "title": "Incident",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/department/Incident.json"
+        ]
+      },
+      "MockAction": {
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "grievance_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Grievance Id",
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "ASSIGN",
+              "ESCALATE",
+              "RESOLVE"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "department_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Department Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "grievance_id",
+          "action",
+          "department_id"
+        ],
+        "title": "MockAction",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/department/MockAction.json"
+        ]
+      },
+      "MockResult": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "request_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "SIMULATED",
+              "FAILED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "request_id",
+          "status"
+        ],
+        "title": "MockResult",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/department/MockResult.json"
+        ]
+      },
+      "Page_AuditEntry_": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuditEntry"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "exclusiveMinimum": 0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[AuditEntry]",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/admin/Page_AuditEntry_.json"
+        ]
+      },
+      "Page_CaseSummary_": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CaseSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "exclusiveMinimum": 0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[CaseSummary]",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/Page_CaseSummary_.json"
+        ]
+      },
+      "Page_Category_": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "exclusiveMinimum": 0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[Category]",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/Page_Category_.json"
+        ]
+      },
+      "Page_Department_": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Department"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "exclusiveMinimum": 0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[Department]",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/Page_Department_.json"
+        ]
+      },
+      "Page_Hotspot_": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Hotspot"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "exclusiveMinimum": 0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[Hotspot]",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/admin/Page_Hotspot_.json"
+        ]
+      },
+      "Page_Precedent_": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Precedent"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "exclusiveMinimum": 0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[Precedent]",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/department/Page_Precedent_.json"
+        ]
+      },
+      "Page_PublicIssue_": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PublicIssue"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "exclusiveMinimum": 0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[PublicIssue]",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/public/Page_PublicIssue_.json"
+        ]
+      },
+      "Page_ReviewItem_": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "exclusiveMinimum": 0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[ReviewItem]",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/admin/Page_ReviewItem_.json"
+        ]
+      },
+      "Page_WorkOrder_": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WorkOrder"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "exclusiveMinimum": 0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[WorkOrder]",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/department/Page_WorkOrder_.blocked.json",
+          "fixtures/department/Page_WorkOrder_.json"
+        ]
+      },
+      "PolicyPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "preview_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview Id"
+          },
+          "checksum": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Checksum",
+            "type": "string"
+          },
+          "affected_cases": {
+            "minimum": 0,
+            "title": "Affected Cases",
+            "type": "integer"
+          },
+          "affected_categories": {
+            "items": {
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+              "type": "string"
+            },
+            "title": "Affected Categories",
+            "type": "array"
+          },
+          "new_required_fields": {
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "New Required Fields",
+            "type": "array"
+          },
+          "errors": {
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Errors",
+            "type": "array"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "preview_id",
+          "checksum",
+          "affected_cases",
+          "affected_categories",
+          "new_required_fields",
+          "errors"
+        ],
+        "title": "PolicyPreview",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/admin/PolicyPreview.json"
+        ]
+      },
+      "PolicyResult": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "active_version": {
+            "exclusiveMinimum": 0,
+            "title": "Active Version",
+            "type": "integer"
+          },
+          "reconciled_cases": {
+            "minimum": 0,
+            "title": "Reconciled Cases",
+            "type": "integer"
+          },
+          "applied_at": {
+            "format": "date-time",
+            "title": "Applied At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "active_version",
+          "reconciled_cases",
+          "applied_at"
+        ],
+        "title": "PolicyResult",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/admin/PolicyResult.json"
+        ]
+      },
+      "PolicyUpload": {
+        "additionalProperties": false,
+        "properties": {
+          "staged_file_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Staged File Id",
+            "type": "string"
+          },
+          "expected_version": {
+            "exclusiveMinimum": 0,
+            "title": "Expected Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "staged_file_id",
+          "expected_version"
+        ],
+        "title": "PolicyUpload",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/admin/PolicyUpload.json"
+        ]
+      },
+      "Precedent": {
+        "additionalProperties": false,
+        "properties": {
+          "history_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "History Id",
+            "type": "string"
+          },
+          "similarity": {
+            "title": "Similarity",
+            "type": "number"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "rationale": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Rationale",
+            "type": "string"
+          }
+        },
+        "required": [
+          "history_id",
+          "similarity",
+          "resolution",
+          "rationale"
+        ],
+        "title": "Precedent",
+        "type": "object"
+      },
+      "Progress": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "exclusiveMinimum": 0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "command_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "START",
+              "UPDATE_PROGRESS",
+              "SUBMIT_EVIDENCE"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Note"
+          },
+          "evidence_ids": {
+            "default": [],
+            "items": {
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "expected_version",
+          "command_id",
+          "action"
+        ],
+        "title": "Progress",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/department/Progress.json"
+        ]
+      },
+      "PublicIssue": {
+        "additionalProperties": false,
+        "properties": {
+          "area": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Area",
+            "type": "string"
+          },
+          "category": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Category",
+            "type": "string"
+          },
+          "department": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Department",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "IN_PROGRESS",
+              "RESOLVED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "elapsed_days": {
+            "minimum": 0,
+            "title": "Elapsed Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "area",
+          "category",
+          "department",
+          "status",
+          "elapsed_days"
+        ],
+        "title": "PublicIssue",
+        "type": "object"
+      },
+      "PublicStats": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "visible_issues": {
+            "minimum": 0,
+            "title": "Visible Issues",
+            "type": "integer"
+          },
+          "resolved_issues": {
+            "minimum": 0,
+            "title": "Resolved Issues",
+            "type": "integer"
+          },
+          "synthetic": {
+            "title": "Synthetic",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "as_of",
+          "visible_issues",
+          "resolved_issues",
+          "synthetic"
+        ],
+        "title": "PublicStats",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/public/PublicStats.json"
+        ]
+      },
+      "Receipt": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "grievance_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Grievance Id",
+            "type": "string"
+          },
+          "reference": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Reference",
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "title": "Submitted At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "REGISTERED",
+              "ASSIGNED",
+              "HUMAN_REVIEW",
+              "AWAITING_CONFIRMATION"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "tracking_secret": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tracking Secret"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "grievance_id",
+          "reference",
+          "submitted_at",
+          "status"
+        ],
+        "title": "Receipt",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/citizen/Receipt.json"
+        ]
+      },
+      "ReviewCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "exclusiveMinimum": 0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "command_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "REQUEST_INFO",
+              "APPROVE_ROUTING",
+              "RETURN_FOR_REVIEW"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_version",
+          "command_id",
+          "action",
+          "reason"
+        ],
+        "title": "ReviewCommand",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/admin/ReviewCommand.json"
+        ]
+      },
+      "ReviewItem": {
+        "additionalProperties": false,
+        "properties": {
+          "review_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Review Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "version": {
+            "exclusiveMinimum": 0,
+            "title": "Version",
+            "type": "integer"
+          },
+          "allowed_actions": {
+            "items": {
+              "enum": [
+                "REQUEST_INFO",
+                "APPROVE_ROUTING",
+                "RETURN_FOR_REVIEW"
+              ],
+              "type": "string"
+            },
+            "title": "Allowed Actions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "review_id",
+          "reason",
+          "version",
+          "allowed_actions"
+        ],
+        "title": "ReviewItem",
+        "type": "object"
+      },
+      "ReviewResult": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "review_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Review Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "AWAITING_INFO",
+              "REVIEWED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "review_id",
+          "status"
+        ],
+        "title": "ReviewResult",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/admin/ReviewResult.json"
+        ]
+      },
+      "TechnicalHealth": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "demo_mode": {
+            "title": "Demo Mode",
+            "type": "boolean"
+          },
+          "jobs_pending": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jobs Pending"
+          },
+          "agent_calls": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Calls"
+          },
+          "tokens": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tokens"
+          },
+          "estimated_cost_usd": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Cost Usd"
+          },
+          "delivery_mode": {
+            "enum": [
+              "MOCK",
+              "REAL",
+              "UNAVAILABLE"
+            ],
+            "title": "Delivery Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "as_of",
+          "demo_mode",
+          "jobs_pending",
+          "agent_calls",
+          "tokens",
+          "estimated_cost_usd",
+          "delivery_mode"
+        ],
+        "title": "TechnicalHealth",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/super-admin/TechnicalHealth.json"
+        ]
+      },
+      "TimelineEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "REGISTERED",
+              "ASSIGNED",
+              "HUMAN_REVIEW",
+              "IN_PROGRESS",
+              "EVIDENCE_REVIEW",
+              "AWAITING_CITIZEN_CONFIRMATION",
+              "CLOSED",
+              "REOPENED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "status",
+          "summary"
+        ],
+        "title": "TimelineEntry",
+        "type": "object"
+      },
+      "Transfer": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "exclusiveMinimum": 0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "command_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "target_department_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Target Department Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_version",
+          "command_id",
+          "target_department_id",
+          "reason"
+        ],
+        "title": "Transfer",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/department/Transfer.json"
+        ]
+      },
+      "WorkOrder": {
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "incident_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "department_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Department Id",
+            "type": "string"
+          },
+          "owner_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Id"
+          },
+          "action": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Action",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "BLOCKED",
+              "READY",
+              "IN_PROGRESS",
+              "EVIDENCE_REVIEW",
+              "COMPLETED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ],
+            "title": "Priority",
+            "type": "string"
+          },
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/Dependency"
+            },
+            "title": "Dependencies",
+            "type": "array"
+          },
+          "allowed_actions": {
+            "items": {
+              "enum": [
+                "START",
+                "UPDATE_PROGRESS",
+                "SUBMIT_EVIDENCE",
+                "TRANSFER",
+                "REVIEW"
+              ],
+              "type": "string"
+            },
+            "title": "Allowed Actions",
+            "type": "array"
+          },
+          "version": {
+            "exclusiveMinimum": 0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "task_id",
+          "incident_id",
+          "department_id",
+          "owner_id",
+          "action",
+          "status",
+          "priority",
+          "due_at",
+          "dependencies",
+          "allowed_actions",
+          "version"
+        ],
+        "title": "WorkOrder",
+        "type": "object"
+      },
+      "WorkResult": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "pattern": "^[a-zA-Z0-9_.:-]{1,128}$",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "task": {
+            "$ref": "#/components/schemas/WorkOrder"
+          },
+          "dispatch": {
+            "enum": [
+              "NOT_REQUIRED",
+              "QUEUED",
+              "SIMULATED",
+              "FAILED",
+              "ACCEPTED"
+            ],
+            "title": "Dispatch",
+            "type": "string"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "task",
+          "dispatch"
+        ],
+        "title": "WorkResult",
+        "type": "object",
+        "x-fixtures": [
+          "fixtures/department/WorkResult.json"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "Internal": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Proposed service credential only. Never issue to browsers."
+      }
+    }
+  }
+}

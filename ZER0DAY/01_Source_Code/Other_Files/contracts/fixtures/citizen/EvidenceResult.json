@@ -1,0 +1,6 @@
+{
+  "correlation_id": "req-EvidenceResult",
+  "evidence_id": "evidence-01",
+  "received_at": "2026-12-30T10:00:00Z",
+  "review_status": "PENDING"
+}

@@ -1,0 +1,29 @@
+{
+  "correlation_id": "req-CaseView",
+  "grievance_id": "case-01",
+  "reference": "HF-DEMO-01",
+  "submitted_at": "2026-12-30T10:00:00Z",
+  "status": "ASSIGNED",
+  "department": {
+    "department_id": "D002",
+    "name": "Water Supply Department"
+  },
+  "due_at": "2027-01-02T10:00:00Z",
+  "timeline": [
+    {
+      "at": "2026-12-30T10:00:00Z",
+      "status": "REGISTERED",
+      "summary": "Report registered"
+    },
+    {
+      "at": "2026-12-30T10:02:00Z",
+      "status": "ASSIGNED",
+      "summary": "Assigned to the water supply team"
+    }
+  ],
+  "allowed_actions": [
+    "ADD_EVIDENCE"
+  ],
+  "answer": null,
+  "citations": []
+}

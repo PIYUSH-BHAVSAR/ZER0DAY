@@ -1,0 +1,11 @@
+{
+  "event_id": "event-01",
+  "type": "ASSIGNED",
+  "grievance_id": "case-01",
+  "recipient_ref": "recipient-01",
+  "channel": "sms",
+  "language": "en",
+  "template": "assignment",
+  "idempotency_key": "event-01-sms-01",
+  "due_at": "2026-12-30T10:00:00Z"
+}

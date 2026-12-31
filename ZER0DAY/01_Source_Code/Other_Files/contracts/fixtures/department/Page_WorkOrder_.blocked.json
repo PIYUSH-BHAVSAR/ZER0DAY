@@ -1,0 +1,26 @@
+{
+  "correlation_id": "req-Page_WorkOrder_.blocked",
+  "items": [
+    {
+      "task_id": "task-02",
+      "incident_id": "incident-01",
+      "department_id": "D001",
+      "owner_id": null,
+      "action": "Repair road after pipe work",
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "due_at": "2027-01-02T10:00:00Z",
+      "dependencies": [
+        {
+          "task_id": "task-01",
+          "status": "READY"
+        }
+      ],
+      "allowed_actions": [],
+      "version": 1
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}

@@ -1,0 +1,14 @@
+{
+  "correlation_id": "req-Page_Precedent_",
+  "items": [
+    {
+      "history_id": "synthetic-01",
+      "similarity": 0.78,
+      "resolution": "Inspect the damaged joint.",
+      "rationale": "Similar reported pipe damage. Cause remains unverified."
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}

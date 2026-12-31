@@ -1,0 +1,11 @@
+{
+  "correlation_id": "req-Analytics",
+  "start": "2026-12-01T00:00:00Z",
+  "end": "2026-12-30T10:00:00Z",
+  "grievances": 5,
+  "incidents": 4,
+  "overdue": 0,
+  "at_risk": 1,
+  "completed": 2,
+  "mean_resolution_hours": 24
+}

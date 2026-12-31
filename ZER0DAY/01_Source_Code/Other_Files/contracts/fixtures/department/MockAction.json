@@ -1,0 +1,6 @@
+{
+  "request_id": "mock-01",
+  "grievance_id": "case-01",
+  "action": "ASSIGN",
+  "department_id": "D002"
+}

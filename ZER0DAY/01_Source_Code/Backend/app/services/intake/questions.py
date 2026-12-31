@@ -1,0 +1,43 @@
+"""Ask one deterministic question in the selected conversation language."""
+
+QUESTIONS = {
+    "en": {
+        "duration": "How long has this been happening?",
+        "severity": "How severe is the problem?",
+        "affected_population": "How many people are affected?",
+        "attachments": "Please attach a photo of the issue.",
+        "description": "What problem are you reporting?",
+        "locality": "Which nearby landmark or area is affected? You can share your location or choose a map pin.",
+        "location_confirmation": "Is the problem near {locality}, {taluka}? Reply yes or no.",
+        "taluka": "Which taluka is that locality in?",
+        "urgency": "How urgent is this problem?",
+        "category_id_suggestion": "Can you tell me a little more about the problem?",
+        "review": "Please review the draft and tell me if anything needs correcting.",
+    },
+    "hi": {
+        "duration": "यह समस्या कब से है?",
+        "severity": "समस्या कितनी गंभीर है?",
+        "affected_population": "कितने लोग प्रभावित हैं?",
+        "attachments": "कृपया समस्या की तस्वीर जोड़ें।",
+        "description": "आप किस समस्या की शिकायत करना चाहते हैं?",
+        "locality": "समस्या के पास कौन-सा पहचान योग्य स्थान है? अपना स्थान साझा करें या नक्शे पर पिन चुनें।",
+        "location_confirmation": "क्या समस्या {locality}, {taluka} के पास है? हाँ या नहीं लिखें।",
+        "taluka": "यह इलाका किस तालुका में है?",
+        "urgency": "इस समस्या पर कितनी जल्दी ध्यान देने की जरूरत है?",
+        "category_id_suggestion": "क्या आप इस समस्या के बारे में थोड़ा और बता सकते हैं?",
+        "review": "कृपया मसौदा देखें और बताएं कि क्या सुधारना है।",
+    },
+    "mr": {
+        "duration": "ही समस्या किती दिवसांपासून आहे?",
+        "severity": "समस्या किती गंभीर आहे?",
+        "affected_population": "किती लोक प्रभावित आहेत?",
+        "attachments": "कृपया समस्येचा फोटो जोडा.",
+        "description": "तुम्हाला कोणत्या समस्येची तक्रार करायची आहे?",
+        "locality": "समस्येजवळ कोणती ओळखण्यासारखी खूण आहे? तुमचे स्थान शेअर करा किंवा नकाशावर खूण निवडा.",
+        "location_confirmation": "समस्या {locality}, {taluka} येथे आहे का? हो किंवा नाही लिहा.",
+        "taluka": "हा परिसर कोणत्या तालुक्यात आहे?",
+        "urgency": "या समस्येकडे किती लवकर लक्ष देणे आवश्यक आहे?",
+        "category_id_suggestion": "या समस्येबद्दल थोडी अधिक माहिती सांगाल का?",
+        "review": "कृपया मसुदा तपासा आणि काही दुरुस्ती असल्यास सांगा.",
+    },
+}

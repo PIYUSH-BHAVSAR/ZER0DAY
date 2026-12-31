@@ -1,0 +1,6 @@
+{
+  "expected_version": 1,
+  "command_id": "review-cmd",
+  "action": "REQUEST_INFO",
+  "reason": "Confirm service area"
+}

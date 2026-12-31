@@ -1,0 +1,11 @@
+{
+  "correlation_id": "req-PolicyPreview",
+  "preview_id": "preview-01",
+  "checksum": "synthetic-checksum",
+  "affected_cases": 1,
+  "affected_categories": [
+    "C003"
+  ],
+  "new_required_fields": [],
+  "errors": []
+}

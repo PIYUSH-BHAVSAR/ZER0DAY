@@ -1,0 +1,91 @@
+[
+  {
+    "file": "nwcmc-marathi-faq-2021.pdf",
+    "source": "https://nwcmc.gov.in/web/upload_files/website/img/header/FAQ-Marathi-22-11-2021.pdf",
+    "review_status": "approved",
+    "issuer": "Maharashtra State Commission for Right to Public Service",
+    "title": "Marathi RTS FAQ — scope and commencement",
+    "version": "reviewed-background-snapshot-2026-12-30",
+    "scope": "Maharashtra:RTS:faq-background-snapshot",
+    "effective_date": "2026-12-30",
+    "approved_at": "2026-12-30T01:45:26+00:00",
+    "reviewed_pages": "nwcmc-faq-reviewed-pages.json",
+    "review_note": "Foreword dated 2021-11-18; selected PDF page 4 questions 3–4. Historical background. Effective date is internal snapshot activation only."
+  },
+  {
+    "file": "maharashtra-right-to-services-act-2015.pdf",
+    "source": "https://maharashtra.gov.in/Site/Upload/Pdf/Maharashtra_Right_to_public_services_Act_2015.pdf",
+    "review_status": "approved",
+    "issuer": "Government of Maharashtra",
+    "title": "Maharashtra Right to Public Services Act, 2015 — section 1(1)–(3)",
+    "version": "2015-gazette-section-1",
+    "scope": "Maharashtra:RTS:background",
+    "effective_date": "2015-04-28",
+    "approved_at": "2026-12-30T01:41:50+00:00",
+    "reviewed_pages": "rts-act-2015-reviewed-pages.json"
+  },
+  {
+    "file": "maharashtra-right-to-services-rules-2016.pdf",
+    "source": "https://maharashtra.gov.in/Site/Upload/Pdf/RTS_Rules_Gazette.pdf",
+    "review_status": "approved",
+    "issuer": "Government of Maharashtra, General Administration Department",
+    "title": "Maharashtra RTS Rules 2016 — rule 1",
+    "version": "reviewed-background-snapshot-2026-12-30",
+    "scope": "Maharashtra:RTS:rules-background-snapshot",
+    "effective_date": "2026-12-30",
+    "approved_at": "2026-12-30T01:45:26+00:00",
+    "reviewed_pages": "rts-rules-reviewed-pages.json",
+    "review_note": "Gazette dated 2016-11-18; selected rule 1. Current amendments unverified. Effective date is internal snapshot activation only."
+  },
+  {
+    "file": "nwcmc-appellate-officers.pdf",
+    "source": "https://nwcmc.gov.in/web/upload_files/website/img/header/gazzette.pdf",
+    "review_status": "pending",
+    "review_note": "Directory includes personal contact details; current validity and publication date unverified. Excluded from indexing."
+  },
+  {
+    "file": "nwcmc-service-centers.pdf",
+    "source": "https://nwcmc.gov.in/web/upload_files/website/img/header/suvidhakendra.pdf",
+    "review_status": "pending",
+    "review_note": "Directory includes personal contact details; current validity and publication date unverified. Excluded from indexing."
+  },
+  {
+    "file": "nwcmc-citizen-charter-water.pdf",
+    "source": "https://nwcmc.gov.in/web/rti_files/Water.pdf",
+    "review_status": "approved",
+    "issuer": "Government of Maharashtra / NWCMC",
+    "title": "NWCMC Water Charter — reviewed complaint categories",
+    "version": "reviewed-background-snapshot-2026-12-30",
+    "scope": "NWCMC:Water:background-snapshot",
+    "effective_date": "2026-12-30",
+    "approved_at": "2026-12-30T01:45:26+00:00",
+    "reviewed_pages": "nwcmc-water-reviewed-pages.json",
+    "review_note": "Letter dated 2026-02-04; selected page 3 complaint labels. Current timelines unverified. Effective date is internal snapshot activation only."
+  },
+  {
+    "file": "nwcmc-citizen-charter-tax.pdf",
+    "source": "https://nwcmc.gov.in/web/rti_files/Tax.pdf",
+    "review_status": "approved",
+    "issuer": "NWCMC",
+    "title": "NWCMC Tax Charter — property transfer document list",
+    "version": "reviewed-background-snapshot-2026-12-30",
+    "scope": "NWCMC:Tax:background-snapshot",
+    "effective_date": "2026-12-30",
+    "approved_at": "2026-12-30T01:45:26+00:00",
+    "reviewed_pages": "nwcmc-tax-reviewed-pages.json",
+    "review_note": "Letter dated 2026-06-25; selected page 2 list. Current requirements and fees unverified. Effective date is internal snapshot activation only."
+  },
+  {
+    "file": "nwcmc-citizen-charter-sewerage.pdf",
+    "source": "https://nwcmc.gov.in/web/rti_files/Severage.pdf",
+    "review_status": "approved",
+    "issuer": "NWCMC",
+    "title": "NWCMC Water and Sewerage Charter — departmental services",
+    "version": "reviewed-background-snapshot-2026-12-30",
+    "scope": "NWCMC:Sewerage:background-snapshot",
+    "effective_date": "2026-12-30",
+    "approved_at": "2026-12-30T01:45:26+00:00",
+    "reviewed_pages": "nwcmc-sewerage-reviewed-pages.json",
+    "review_note": "Letter dated 2026-06-25; selected page 2 service labels. Current procedures unverified. Effective date is internal snapshot activation only."
+  }
+]

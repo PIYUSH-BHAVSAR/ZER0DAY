@@ -1,0 +1,8 @@
+{
+  "event_id": "event-01",
+  "status": "ACCEPTED",
+  "mode": "SIMULATED",
+  "provider_ref": null,
+  "retryable": false,
+  "error_code": null
+}

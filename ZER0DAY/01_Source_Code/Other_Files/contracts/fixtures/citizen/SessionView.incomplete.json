@@ -1,0 +1,24 @@
+{
+  "correlation_id": "req-SessionView.incomplete",
+  "assistant_message": "Which taluka is Demo Ward in?",
+  "draft": {
+    "original_text": "A water pipe has been leaking in Demo Ward for two days. About 20 homes are affected. Please repair it urgently.",
+    "description": "Leaking water pipe",
+    "category_id_suggestion": "C003",
+    "locality": "Demo Ward",
+    "taluka": null,
+    "duration": "2 days",
+    "urgency": "urgent",
+    "severity": null,
+    "affected_population": "20 homes",
+    "attachments": [],
+    "custom_fields": {}
+  },
+  "missing_fields": [
+    "taluka"
+  ],
+  "revision": 1,
+  "ready_to_confirm": false,
+  "session_id": "session-01",
+  "schema_version": 1
+}

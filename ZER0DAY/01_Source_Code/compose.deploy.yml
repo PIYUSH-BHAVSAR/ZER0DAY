@@ -1,0 +1,55 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hackfusion}
+      POSTGRES_USER: ${POSTGRES_USER:-hackfusion}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.deploy}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  init:
+    image: zer0day-api:local
+    build:
+      context: .
+      dockerfile: Dockerfile.deploy
+    env_file: ${ZER0DAY_ENV_FILE:-.env.deploy}
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-ec", "python -m alembic upgrade head && python -m scripts.seed"]
+
+  api:
+    image: zer0day-api:local
+    pull_policy: never
+    env_file: ${ZER0DAY_ENV_FILE:-.env.deploy}
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      PORT: "8000"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "${BACKEND_BIND:-127.0.0.1}:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - uploads:/srv/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  pgdata:
+  uploads:
+

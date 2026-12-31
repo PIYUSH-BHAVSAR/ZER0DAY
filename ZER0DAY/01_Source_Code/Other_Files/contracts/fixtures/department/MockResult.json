@@ -1,0 +1,5 @@
+{
+  "correlation_id": "req-MockResult",
+  "request_id": "mock-01",
+  "status": "SIMULATED"
+}

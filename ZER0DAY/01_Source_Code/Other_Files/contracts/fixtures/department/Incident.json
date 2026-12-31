@@ -1,0 +1,21 @@
+{
+  "correlation_id": "req-Incident",
+  "incident_id": "incident-01",
+  "category_id": "C003",
+  "report_count": 1,
+  "priority": "HIGH",
+  "task_ids": [
+    "task-01"
+  ],
+  "confidence": null,
+  "policy_reason": "Synthetic V1 routing example",
+  "recommendation": "Inspect the pipe.",
+  "precedents": [
+    {
+      "history_id": "synthetic-01",
+      "similarity": 0.78,
+      "resolution": "Inspect the damaged joint.",
+      "rationale": "Similar reported pipe damage. Cause remains unverified."
+    }
+  ]
+}

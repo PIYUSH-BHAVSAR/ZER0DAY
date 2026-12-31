@@ -1,0 +1,24 @@
+# Phase 04 Requirements — Officer Evidence Capture and Verification (concise)
+
+Owner: Shweta Kidile · Branch: feature/shweta · Scope: department feature evidence workflow only.
+
+## In scope
+- Evidence workspace section inside `/department/work-orders/:id` showing work-order/grievance references, current status, backend-provided evidence requirements, existing BEFORE/AFTER/CITIZEN_VERIFICATION records, pending verification, latest Verification Agent assessment, additional-evidence requests, evidence history and permitted actions (permission-aware; completed/blocked work orders rely on backend `allowedActions`, never frontend status alone).
+- Camera capture (`getUserMedia`, explicit start, rear-camera preference, preview, retake, cancel, stop; tracks stopped on close/capture/unmount/error/permission failure; no auto-start) and file upload alternative (selection, replace/remove, provisional limits JPEG/PNG/WebP ≤10 MB labeled as mock limits; client checks are UX-only). Recorded stages are BEFORE/AFTER — CITIZEN_VERIFICATION is read-only when returned by the backend.
+- Explicit GPS consent (`getCurrentPosition` only after a user action; permission rationale, accuracy, capture timestamp, retry, remove; denial never fabricates coordinates; no continuous tracking). Timestamps distinguish device capture time, GPS capture time, file selection time and server receipt time; uploaded-file capture time stays unknown when not reliably provided.
+- Submission requires explicit confirmation; pending lock (no duplicate clicks), indeterminate progress (never fake 100%), success receipt with server timestamp, validation/authorization/network error states and retry. Object URLs are revoked; no bytes/GPS persisted in localStorage.
+- Before/after comparison (side-by-side, responsive stacking, missing-state handling, prior evidence version selection; earlier evidence never overwritten), verification assessment panel (state, assessed refs, visible-change explanation, consistency, confidence labeled advisory, uncertainty, concerns, recommended next action, human-review requirement, timestamp; SUPPORTED ≠ proof, suspicion ≠ fraud), anti-spoofing check results (exact reuse, perceptual similarity/crop, location consistency with distance/accuracy, timestamp consistency, visual repair consistency; each PASSED/WARNING/FAILED/NOT_CHECKED/UNKNOWN), evidence history preserving earlier records, human evidence review dialog (permission-checked actions with confirmation, reason, pending, refetch; rejecting evidence never rejects the grievance; officers cannot approve their own evidence), additional-evidence requests, and resolution reporting gated by backend eligibility (dependencies, human approvals, evidence state) with explicit confirmation; reporting never closes the grievance — citizen confirmation remains Arjan's backend-owned flow.
+
+## Acceptance criteria (selected, testable)
+- WHEN camera/geolocation is unsupported or denied THEN alternative upload/no-location states render with explanatory copy and no fabricated metadata.
+- WHEN a camera stream closes, captures or errors THEN all tracks are stopped; the camera never starts on page load.
+- WHEN an uploaded file exceeds provisional limits or a disallowed type THEN validation errors render before submission; WHEN capture time is unknown THEN it displays Unknown rather than file selection time.
+- WHEN evidence is submitted THEN a pending lock prevents duplicate clicks and results carry `simulated: true` with a server-receipt timestamp in mock mode; invalid-format and backend-failure payload kinds return simulated validation/backend errors.
+- WHEN a reused/cropped image assessment exists THEN exact-reuse and perceptual-similarity checks render with explanations and related references; location mismatch renders backend distance/accuracy; unknown checks render UNKNOWN.
+- WHEN human review is attempted on officer-self-submitted evidence or an unauthorized action THEN the mock adapter rejects with NOT_PERMITTED; successful reviews change verification state and refetch.
+- WHEN resolution reporting is attempted while a dependency is outstanding or evidence is incomplete THEN it is blocked with explicit blockers; WHEN permitted THEN reporting returns awaiting-citizen-confirmation and the grievance reference/status is not auto-closed by the frontend.
+- WHEN real adapters are called THEN every evidence endpoint throws a pending-contract error and never returns mock data.
+- WHEN verification runs THEN tsc, eslint, vitest (58 prior + new tests) and vite build all exit 0, and citizen/admin/super-admin/public/backend/contracts modules remain untouched.
+
+## Out of scope
+Backend verification algorithms (SHA-256, perceptual hashing, OpenCV crop detection, geographic thresholds, multimodal inference), citizen-side capture and feedback screens (Arjan), evidence persistence design beyond the in-memory mock store, Phase 05 demo clock.

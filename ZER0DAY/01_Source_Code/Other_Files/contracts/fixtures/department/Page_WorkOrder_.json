@@ -1,0 +1,24 @@
+{
+  "correlation_id": "req-Page_WorkOrder_",
+  "items": [
+    {
+      "task_id": "task-01",
+      "incident_id": "incident-01",
+      "department_id": "D002",
+      "owner_id": null,
+      "action": "Inspect and repair pipe",
+      "status": "READY",
+      "priority": "HIGH",
+      "due_at": "2027-01-02T10:00:00Z",
+      "dependencies": [],
+      "allowed_actions": [
+        "START",
+        "TRANSFER"
+      ],
+      "version": 1
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}

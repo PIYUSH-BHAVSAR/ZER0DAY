@@ -1,0 +1,10 @@
+{
+  "correlation_id": "req-TechnicalHealth",
+  "as_of": "2026-12-30T10:00:00Z",
+  "demo_mode": true,
+  "jobs_pending": null,
+  "agent_calls": null,
+  "tokens": null,
+  "estimated_cost_usd": null,
+  "delivery_mode": "UNAVAILABLE"
+}

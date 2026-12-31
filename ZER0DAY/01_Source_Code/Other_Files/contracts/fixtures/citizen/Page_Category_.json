@@ -1,0 +1,14 @@
+{
+  "correlation_id": "req-Page_Category_",
+  "items": [
+    {
+      "category_id": "C003",
+      "category": "Water Supply",
+      "subcategory": "Pipeline leakage",
+      "schema_version": 1
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}

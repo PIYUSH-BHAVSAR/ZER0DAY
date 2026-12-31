@@ -1,0 +1,19 @@
+{
+  "correlation_id": "req-Page_CaseSummary_",
+  "items": [
+    {
+      "grievance_id": "case-01",
+      "reference": "HF-DEMO-01",
+      "submitted_at": "2026-12-30T10:00:00Z",
+      "status": "ASSIGNED",
+      "department": {
+        "department_id": "D002",
+        "name": "Water Supply Department"
+      },
+      "due_at": "2027-01-02T10:00:00Z"
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}
