@@ -20,11 +20,11 @@ ZER0DAY is a civic grievance prototype for Nanded. Residents report issues in En
 
 | No. | User role | Account name | Login ID | Panel | Password access |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | Reviewer | Demo Reviewer 1 | `reviewer.1@example.com` | [Reviewer sign-in](https://hackfusion-two.vercel.app/reviewer) | Request from the team |
-| 2 | Reviewer | Demo Reviewer 2 | `reviewer.2@example.com` | [Reviewer sign-in](https://hackfusion-two.vercel.app/reviewer) | Request from the team |
-| 3 | Department Officer | Water Supply demo officer | `deptwater@example.com` if provisioned | [Department sign-in](https://hackfusion-two.vercel.app/department/work-orders) | Request from the team |
-| 4 | Admin | Team-provisioned admin | Assigned by the team | [Admin sign-in](https://hackfusion-two.vercel.app/admin) | Request from the team |
-| 5 | Super Admin | Team-provisioned super admin | Assigned by the team | [Super-admin sign-in](https://hackfusion-two.vercel.app/super-admin) | Request from the team |
+| 1 | Reviewer | Demo Reviewer 1 | `reviewer.1@example.com` | [Reviewer sign-in](https://hackfusion-two.vercel.app/reviewer) |  iLTbzv8sBsLLBo8Giv-YD_BN      |
+| 2 | Reviewer | Demo Reviewer 2 | `reviewer.2@example.com` | [Reviewer sign-in](https://hackfusion-two.vercel.app/reviewer) | pass123 |
+| 3 | Department Officer | Water Supply demo officer | `deptwater@example.com` if provisioned | [Department sign-in](https://hackfusion-two.vercel.app/department/work-orders) | pass123 |
+| 4 | Admin | Team-provisioned admin | Assigned by the team | [Admin sign-in](https://hackfusion-two.vercel.app/admin) | pass123 |
+| 5 | Super Admin | Team-provisioned super admin | Assigned by the team | [Super-admin sign-in](https://hackfusion-two.vercel.app/super-admin) | pass123 |
 
 Citizen chat and the public dashboard open without a staff account. The team shares staff passwords privately with authorized evaluators.
 

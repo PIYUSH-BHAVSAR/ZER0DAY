@@ -1,59 +1,71 @@
-# ZER0DAY · HackFusion 4.0
+# HackFusion | Grievance redressal
 
-**Intelligent Agentic Grievance Redressal System**  
-Piyush Bhavsar, Arjan Pathan and Shweta Kidile
+A civic prototype for multilingual complaint intake, municipal work coordination and private follow-up. Phase 0 provides a running FastAPI process, OpenAPI, six React route placeholders and PostgreSQL infrastructure. Authentication, business tables, AI, retrieval, channel integrations, scheduling and dashboards remain planned. Do not enter citizen data.
 
-ZER0DAY is a civic grievance prototype for Nanded. Residents report issues in English, Hindi or Marathi. Municipal staff triage reports, assign work, review repair evidence, and monitor deadlines.
+## Layout and ownership
 
-## Live deployment
+Read [the contract](DEVELOPMENT_CONTRACT.md) section 3 for the directory map and [architecture](docs/architecture.md) for dependencies. One React application calls one FastAPI modular monolith. Only backend code accesses PostgreSQL with pgvector.
 
-| No. | Service | Link |
-| ---: | --- | --- |
-| 1 | Frontend | [Open the Vercel app](https://hackfusion-two.vercel.app/) |
-| 2 | Citizen chat | [Open citizen chat](https://hackfusion-two.vercel.app/citizen/chat) |
-| 3 | Public transparency | [Open the public dashboard](https://hackfusion-two.vercel.app/transparency) |
-| 4 | Public issues | [Browse the public issue list](https://hackfusion-two.vercel.app/public/issues) |
-| 5 | Backend API | [Open Swagger on Render](https://hackfusion-t3ai.onrender.com/docs) |
-| 6 | Backend health | [Check API health](https://hackfusion-t3ai.onrender.com/api/health) |
+- Piyush Bhavsar owns backend core, shared API, authorization, SQLAlchemy and Alembic, data, all business services, three agents, historical and municipal RAG, notifications, scheduled jobs, analytics, observability, Compose and CI.
+- Arjan Pathan owns frontend/src/features/citizen, backend/app/api/channels, backend/app/integrations/channels and channel tests. This covers offline, speech, IVR, WhatsApp, tracking, feedback UI and delivery adapters.
+- Shweta Kidile owns the React shell, shared client and department, admin, super-admin and public features including officer evidence, policy and GIS views. Coordinate transport changes with both consumers.
+- contracts/ holds generated API and fixture slots. data/ separates organizer seeds, approved PDFs and synthetic fixtures. docs/ and tests/e2e/ are coordinated across owners.
 
-## Staff demo access
+## Run with Docker
 
-| No. | User role | Account name | Login ID | Panel | Password access |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | Reviewer | Demo Reviewer 1 | `reviewer.1@example.com` | [Reviewer sign-in](https://hackfusion-two.vercel.app/reviewer) | Request from the team |
-| 2 | Reviewer | Demo Reviewer 2 | `reviewer.2@example.com` | [Reviewer sign-in](https://hackfusion-two.vercel.app/reviewer) | Request from the team |
-| 3 | Department Officer | Water Supply demo officer | `deptwater@example.com` if provisioned | [Department sign-in](https://hackfusion-two.vercel.app/department/work-orders) | Request from the team |
-| 4 | Admin | Team-provisioned admin | Assigned by the team | [Admin sign-in](https://hackfusion-two.vercel.app/admin) | Request from the team |
-| 5 | Super Admin | Team-provisioned super admin | Assigned by the team | [Super-admin sign-in](https://hackfusion-two.vercel.app/super-admin) | Request from the team |
+Use Git, Docker Desktop with Linux containers and Compose v2 or newer. Commands use PowerShell from the repository root. Run setup once. Preserve existing local settings.
 
-Citizen chat and the public dashboard open without a staff account. The team shares staff passwords privately with authorized evaluators.
+```powershell
+if (!(Test-Path .env)) {
+  (Get-Content .env.example) -replace '^POSTGRES_PASSWORD=$', ("POSTGRES_PASSWORD=" + [guid]::NewGuid().ToString("N")) | Set-Content -Encoding ascii .env
+}
+docker compose -p hackfusion-local config --quiet
+docker compose -p hackfusion-local up --build -d --wait
+docker compose -p hackfusion-local exec backend alembic current
+docker compose -p hackfusion-local exec db psql -U hackfusion -d hackfusion -c "SELECT extversion FROM pg_extension WHERE extname='vector'"
+Invoke-RestMethod http://localhost:8000/api/health
+```
 
-## Submission materials
+Open [frontend](http://localhost:5173), [Swagger](http://localhost:8000/docs) or [OpenAPI](http://localhost:8000/openapi.json). Health indicates API liveness only. Compose proxies /api through Vite to backend on port 8000. Rebuild after source changes. Stop with `docker compose -p hackfusion-local down`. PostgreSQL persists in a project volume. The vector extension initializes on first creation. Keep the same password for that volume.
 
-| No. | Material | Link |
-| ---: | --- | --- |
-| 1 | Demo video | [Watch the recorded walkthrough (3:27, MP4)](ZER0DAY/03_Demo/ZER0DAY_HackFusion_Demo.mp4) |
-| 2 | Presentation | [Open the PowerPoint](ZER0DAY/05_Presentation/Project_Presentation.pptx) |
-| 3 | Project overview | [Open the project overview PDF](ZER0DAY/02_Documentation/Project_Overview.pdf) |
-| 4 | System architecture | [Open the architecture diagram](ZER0DAY/02_Documentation/Architecture_Diagram.png) |
-| 5 | Technical documentation | [Read the implementation and seven extensions](ZER0DAY/02_Documentation/README.md) |
-| 6 | Public synthetic trace | [Open the Langfuse trace](https://cloud.langfuse.com/project/cmy961sfc01ruad0jxbcyp6rw/traces/d11b8c5faa4bebfac00c613800cb627b) |
-| 7 | Test cases | [Open the test cases PDF](ZER0DAY/04_Test_Cases/Test_Cases.pdf) |
-| 8 | Sample test data | [Browse the sample fixtures](ZER0DAY/04_Test_Cases/Sample_Test_Data) |
-| 9 | Demo notes | [Read the walkthrough and coverage notes](ZER0DAY/03_Demo/README.md) |
-| 10 | Screenshots | [Browse the demo screenshots](ZER0DAY/03_Demo/Screenshots) |
+For the citizen text demo, set `MOCK_INTEGRATIONS=false` in the root `.env`. Live intake returns `INTAKE_UNAVAILABLE` when `MOCK_INTEGRATIONS=true`. Keep `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM_EMAIL`, `WHATSAPP_PROVIDER`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`, and `WHATSAPP_VERIFY_TOKEN` empty when outbound delivery is not intended. The scheduler starts during API startup even if `SCHEDULER_ENABLED=false`, so that variable does not disable delivery. The email and WhatsApp adapters send only when their configuration checks pass. Set `VITE_API_BASE_URL` to the running API's `/api` path. When using the Vite proxy, set it to `/api` and set `API_PROXY_TARGET` to that API's origin before starting Vite.
 
-## Source and setup
+Use a different project name per checkout and unique DB_PORT, BACKEND_PORT and FRONTEND_PORT in .env when running stacks concurrently. For native clients connect to localhost on DB_PORT (5432 by default) using POSTGRES_DB, POSTGRES_USER and POSTGRES_PASSWORD. Native backend optionally accepts DATABASE_URL with postgresql+psycopg scheme. Never expose private configuration via VITE_ variables.
 
-| No. | Resource | Link |
-| ---: | --- | --- |
-| 1 | Frontend source | [Browse the React app](ZER0DAY/01_Source_Code/Frontend) |
-| 2 | Backend source | [Browse the FastAPI service](ZER0DAY/01_Source_Code/Backend) |
-| 3 | Database | [Browse database files and seed data](ZER0DAY/01_Source_Code/Database) |
-| 4 | Supporting files | [Browse contracts and supporting files](ZER0DAY/01_Source_Code/Other_Files) |
-| 5 | Local installation | [Open the installation guide](ZER0DAY/06_Setup_Instructions/Installation_Guide.md) |
-| 6 | Environment settings | [Open the environment reference](ZER0DAY/06_Setup_Instructions/Environment_Configuration.md) |
-| 7 | Dependencies | [Open the requirements file](ZER0DAY/06_Setup_Instructions/Requirements.txt) |
-| 8 | Backend deployment | [Open the Docker and Render guide](ZER0DAY/06_Setup_Instructions/Backend_Docker_Deployment.md) |
-| 9 | Frontend deployment | [Open the Vercel guide](ZER0DAY/06_Setup_Instructions/Frontend_Vercel_Deployment.md) |
+## Native development
 
+Install Python 3.11 and Node 24 with npm. Use the same root .env setup above. Stop any full stack first. For local changes use the database alone and two terminals. Align CORS_ORIGINS and frontend/.env with any custom host ports.
+
+```powershell
+docker compose -p hackfusion-local up -d --wait db
+Set-Location backend
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/alembic current
+.venv/Scripts/python -m uvicorn app.main:app --reload
+```
+
+```powershell
+Set-Location frontend
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+npm.cmd ci
+npm.cmd run dev
+```
+
+For liveness and placeholder-only work the database and Alembic commands can be skipped. All provider fields are reserved and may remain empty. No paid calls or scheduler run.
+
+## Checks and workflow
+
+```powershell
+Set-Location backend
+.venv/Scripts/ruff check .
+.venv/Scripts/ruff format --check .
+.venv/Scripts/python -m pytest
+.venv/Scripts/alembic heads
+Set-Location ../frontend
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+```
+
+Start feature/piyush-*, feature/arjan-*, feature/shweta-* or fix/* from updated develop once established. Request shared changes first. Approve [proposed interfaces](docs/api.md) with consumers before coding. Regenerate OpenAPI after authorized route changes with `.venv/Scripts/python -m scripts.openapi` in backend. Require passing checks and teammate review on PRs to develop. Promote reviewed releases to main. No automatic pushes or merges.
