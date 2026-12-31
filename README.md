@@ -16,6 +16,18 @@ ZER0DAY is a civic grievance prototype for Nanded. Residents report issues in En
 | 5 | Backend API | [Open Swagger on Render](https://hackfusion-t3ai.onrender.com/docs) |
 | 6 | Backend health | [Check API health](https://hackfusion-t3ai.onrender.com/api/health) |
 
+## Staff demo access
+
+| No. | User role | Account name | Login ID | Panel | Password access |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | Reviewer | Demo Reviewer 1 | `reviewer.1@example.com` | [Reviewer sign-in](https://hackfusion-two.vercel.app/reviewer) | Request from the team |
+| 2 | Reviewer | Demo Reviewer 2 | `reviewer.2@example.com` | [Reviewer sign-in](https://hackfusion-two.vercel.app/reviewer) | Request from the team |
+| 3 | Department Officer | Water Supply demo officer | `deptwater@example.com` if provisioned | [Department sign-in](https://hackfusion-two.vercel.app/department/work-orders) | Request from the team |
+| 4 | Admin | Team-provisioned admin | Assigned by the team | [Admin sign-in](https://hackfusion-two.vercel.app/admin) | Request from the team |
+| 5 | Super Admin | Team-provisioned super admin | Assigned by the team | [Super-admin sign-in](https://hackfusion-two.vercel.app/super-admin) | Request from the team |
+
+Citizen chat and the public dashboard open without a staff account. The team shares staff passwords privately with authorized evaluators.
+
 ## Submission materials
 
 | No. | Material | Link |
@@ -30,17 +42,6 @@ ZER0DAY is a civic grievance prototype for Nanded. Residents report issues in En
 | 8 | Sample test data | [Browse the sample fixtures](ZER0DAY/04_Test_Cases/Sample_Test_Data) |
 | 9 | Demo notes | [Read the walkthrough and coverage notes](ZER0DAY/03_Demo/README.md) |
 | 10 | Screenshots | [Browse the demo screenshots](ZER0DAY/03_Demo/Screenshots) |
-
-## Staff demo access
-
-| No. | Panel | Link | Demo login ID |
-| ---: | --- | --- | --- |
-| 1 | Reviewer | [Open reviewer sign-in](https://hackfusion-two.vercel.app/reviewer) | `reviewer.1@example.com` or `reviewer.2@example.com` |
-| 2 | Department Officer | [Open department sign-in](https://hackfusion-two.vercel.app/department/work-orders) | `deptwater@example.com` if the Water Supply demo account has been provisioned |
-| 3 | Admin | [Open admin sign-in](https://hackfusion-two.vercel.app/admin) | Team-provisioned admin account |
-| 4 | Super Admin | [Open super-admin sign-in](https://hackfusion-two.vercel.app/super-admin) | Team-provisioned super-admin account |
-
-The team provides staff passwords privately to authorized evaluators. Citizen and public views can be opened without a staff account.
 
 ## Source and setup
 
