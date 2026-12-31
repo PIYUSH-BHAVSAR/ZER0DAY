@@ -3,35 +3,56 @@
 **Intelligent Agentic Grievance Redressal System**  
 Piyush Bhavsar, Arjan Pathan and Shweta Kidile
 
-[Technical README](02_Documentation/README.md) · [Install and run](06_Setup_Instructions/Installation_Guide.md) · [Docker backend](06_Setup_Instructions/Backend_Docker_Deployment.md) · [Vercel frontend](06_Setup_Instructions/Frontend_Vercel_Deployment.md) · [Test cases](04_Test_Cases/Test_Cases.pdf) · [Presentation](05_Presentation/Project_Presentation.pptx)
+ZER0DAY is a civic grievance prototype for Nanded. Residents report issues in English, Hindi or Marathi. Municipal staff triage reports, assign work, review repair evidence, and monitor deadlines.
 
-ZER0DAY is a civic grievance prototype for an illustrative Nanded workflow. Residents describe an issue in English, Hindi or Marathi, review the structured report and confirm it. Municipal staff triage cases, coordinate work, verify repairs and monitor overdue tasks. Each resident retains a private case reference even when several reports share an incident.
+## Live deployment
 
-## Live demo
+| No. | Service | Link |
+| ---: | --- | --- |
+| 1 | Frontend | [Open the Vercel app](https://hackfusion-two.vercel.app/) |
+| 2 | Citizen chat | [Open citizen chat](https://hackfusion-two.vercel.app/citizen/chat) |
+| 3 | Public transparency | [Open the public dashboard](https://hackfusion-two.vercel.app/transparency) |
+| 4 | Public issues | [Browse the public issue list](https://hackfusion-two.vercel.app/public/issues) |
+| 5 | Backend API | [Open Swagger on Render](https://hackfusion-t3ai.onrender.com/docs) |
+| 6 | Backend health | [Check API health](https://hackfusion-t3ai.onrender.com/api/health) |
 
-- [Citizen and staff frontend](https://hackfusion-two.vercel.app/)
-- [Public transparency](https://hackfusion-two.vercel.app/transparency) and [public issues](https://hackfusion-two.vercel.app/public/issues) open without a staff account.
-- [Backend API documentation](https://hackfusion-t3ai.onrender.com/docs) and [API health](https://hackfusion-t3ai.onrender.com/api/health)
+## Submission materials
 
-### Staff demo access
+| No. | Material | Link |
+| ---: | --- | --- |
+| 1 | Demo video | [Watch the recorded walkthrough (3:27, MP4)](03_Demo/ZER0DAY_HackFusion_Demo.mp4) |
+| 2 | Presentation | [Open the PowerPoint](05_Presentation/Project_Presentation.pptx) |
+| 3 | Project overview | [Open the project overview PDF](02_Documentation/Project_Overview.pdf) |
+| 4 | System architecture | [Open the architecture diagram](02_Documentation/Architecture_Diagram.png) |
+| 5 | Technical documentation | [Read the implementation and seven extensions](02_Documentation/README.md) |
+| 6 | Public synthetic trace | [Open the Langfuse trace](https://cloud.langfuse.com/project/cmy961sfc01ruad0jxbcyp6rw/traces/d11b8c5faa4bebfac00c613800cb627b) |
+| 7 | Test cases | [Open the test cases PDF](04_Test_Cases/Test_Cases.pdf) |
+| 8 | Sample test data | [Browse the sample fixtures](04_Test_Cases/Sample_Test_Data) |
+| 9 | Demo notes | [Read the walkthrough and coverage notes](03_Demo/README.md) |
+| 10 | Screenshots | [Browse the demo screenshots](03_Demo/Screenshots) |
 
-| Panel | Demo login ID |
-| --- | --- |
-| [Reviewer](https://hackfusion-two.vercel.app/reviewer) | `reviewer.1@example.com` or `reviewer.2@example.com` |
-| [Department Officer](https://hackfusion-two.vercel.app/department/work-orders) | `deptwater@example.com` if the Water Supply demo account has been provisioned |
-| [Admin](https://hackfusion-two.vercel.app/admin) | Team-provisioned account with the admin role |
-| [Super Admin](https://hackfusion-two.vercel.app/super-admin) | Team-provisioned account with the super-admin role |
+## Staff demo access
 
-The team provides passwords privately to authorized evaluators. Use the Reviewer panel for the human-review demonstration.
+| No. | Panel | Link | Demo login ID |
+| ---: | --- | --- | --- |
+| 1 | Reviewer | [Open reviewer sign-in](https://hackfusion-two.vercel.app/reviewer) | `reviewer.1@example.com` or `reviewer.2@example.com` |
+| 2 | Department Officer | [Open department sign-in](https://hackfusion-two.vercel.app/department/work-orders) | `deptwater@example.com` if the Water Supply demo account has been provisioned |
+| 3 | Admin | [Open admin sign-in](https://hackfusion-two.vercel.app/admin) | Team-provisioned admin account |
+| 4 | Super Admin | [Open super-admin sign-in](https://hackfusion-two.vercel.app/super-admin) | Team-provisioned super-admin account |
 
-![System architecture](02_Documentation/Architecture_Diagram.png)
+The team provides staff passwords privately to authorized evaluators. Citizen and public views can be opened without a staff account.
 
-| Material | Location |
-| --- | --- |
-| Source | [Frontend](01_Source_Code/Frontend) · [Backend](01_Source_Code/Backend) · [Database](01_Source_Code/Database) · [Supporting files](01_Source_Code/Other_Files) |
-| Documentation | [Project overview](02_Documentation/Project_Overview.pdf) · [Architecture](02_Documentation/Architecture_Diagram.png) · [Technical README](02_Documentation/README.md) |
-| Demo | [Recorded walkthrough (3:27, MP4)](03_Demo/ZER0DAY_HackFusion_Demo.mp4) · [Demo notes](03_Demo/README.md) · [Screenshots](03_Demo/Screenshots) |
-| Deployment | [Frontend](https://hackfusion-two.vercel.app/) · [Backend API](https://hackfusion-t3ai.onrender.com/docs) |
-| Setup | [Installation](06_Setup_Instructions/Installation_Guide.md) · [Environment reference](06_Setup_Instructions/Environment_Configuration.md) · [Requirements](06_Setup_Instructions/Requirements.txt) |
-| Evaluation | [Test cases](04_Test_Cases/Test_Cases.pdf) · [Sample test data](04_Test_Cases/Sample_Test_Data) |
+## Source and setup
+
+| No. | Resource | Link |
+| ---: | --- | --- |
+| 1 | Frontend source | [Browse the React app](01_Source_Code/Frontend) |
+| 2 | Backend source | [Browse the FastAPI service](01_Source_Code/Backend) |
+| 3 | Database | [Browse database files and seed data](01_Source_Code/Database) |
+| 4 | Supporting files | [Browse contracts and supporting files](01_Source_Code/Other_Files) |
+| 5 | Local installation | [Open the installation guide](06_Setup_Instructions/Installation_Guide.md) |
+| 6 | Environment settings | [Open the environment reference](06_Setup_Instructions/Environment_Configuration.md) |
+| 7 | Dependencies | [Open the requirements file](06_Setup_Instructions/Requirements.txt) |
+| 8 | Backend deployment | [Open the Docker and Render guide](06_Setup_Instructions/Backend_Docker_Deployment.md) |
+| 9 | Frontend deployment | [Open the Vercel guide](06_Setup_Instructions/Frontend_Vercel_Deployment.md) |
 
