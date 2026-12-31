@@ -1,5 +1,7 @@
 # HackFusion | Grievance redressal
 
+[Open the ZER0DAY submission README](ZER0DAY/README.md)
+
 A civic prototype for multilingual complaint intake, municipal work coordination and private follow-up. Phase 0 provides a running FastAPI process, OpenAPI, six React route placeholders and PostgreSQL infrastructure. Authentication, business tables, AI, retrieval, channel integrations, scheduling and dashboards remain planned. Do not enter citizen data.
 
 ## Layout and ownership
